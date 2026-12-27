@@ -56,8 +56,8 @@ Object.assign(Q, {
   cams() { return Q.streams() >= 2; },
   talks:() => inTalks(),
 });
-Object.assign(SKILLOF, {rack:'carry', dect:'ladder'}); Object.assign(KINDMINI, {rack:['rack', 'crimp'], dect:['channels', 'hotline']});
-Object.assign(INCMINI, {plug:'tangle', tape:'crimp', teach:'crimp', badge:'tangle'}); Object.assign(INCSKILL, {plug:'cable', tape:'cable', teach:'cable', badge:'carry'});
+Object.assign(SKILLOF, {rack:'carry', dect:'ladder'}); Object.assign(KINDMINI, {rack:['rack', 'stack'], dect:['channels', 'hotline']});
+Object.assign(INCMINI, {plug:'tangle', tape:'wind', teach:'crimp', badge:'memo'}); Object.assign(INCSKILL, {plug:'cable', tape:'cable', teach:'cable', badge:'carry'});
 TODAY.racks = [() => Object.keys(S.voc.st).length, n => `Bring the C3VOC’s video racks to ${n} stages`];
 TODAY.ant = [() => Object.keys(S.poc.at).length, n => `Hang up ${n} phone antennas for the C3POC`];
 TODAY.rec = ['rec', n => `Get ${n} hours of talks on air today`];

@@ -104,16 +104,17 @@ function addAngels(n) { const f = shuf(Object.keys(folk()).filter(id => !S.angel
 /* ---------------- you ---------------- */
 const awake = () => S.sleep ? 0 : S.t - S.me.woke;
 const shaky = () => clampN(Math.max(0, S.me.jit - .25) * 1.2 + (awake() > 24 ? .25 : 0) + (S.me.energy < 15 ? .15 : 0), 0, 1);
-const COST = {rack:9, tangle:8, splice:8, crimp:7, clean:6, diff:8, channels:8, pipes:8, hotline:6, loophunt:7};
+const COST = {rack:9, tangle:8, splice:8, crimp:7, clean:6, diff:8, channels:8, pipes:8, hotline:6, loophunt:7, memo:7, border:7, wind:7, squirrel:7, serial:7, stack:7};
 /* more than one game fits most jobs; which one it is hangs on the job's number, so it stays the same while the job waits */
-const KINDMINI = {fritz:['hotline'], evpn:['diff'], trace:['tangle'], patch:['crimp', 'tangle', 'crimp', 'clean'], clean:['clean'], harden:['diff', 'loophunt'], tag:['pipes', 'diff'], ap:['channels'], place:['rack', 'crimp'], swap:['rack'], core:['rack'], pull:['rack'], strip:['rack'], svc:['pipes', 'diff'], bgp:['hotline', 'diff'], path:['pipes'], chore:['crimp', 'hotline', 'tangle']};
-const INCMINI = {call:'hotline', scrub:'hotline', fetch:'hotline', walk:'loophunt', look:'tangle', talk:'crimp', yolo:'rack', fuse:'loophunt', splice:'splice', swap:'rack', stack:'rack', boot:'pipes', more:'pipes', local:'pipes', bit:'diff', count:'diff', back:'diff', debug:'diff', join:'diff'};
+const KINDMINI = {fritz:['hotline'], evpn:['diff'], trace:['tangle', 'tangle', 'memo'], patch:['crimp', 'memo', 'tangle', 'clean'], clean:['clean'], harden:['diff', 'border', 'loophunt'], tag:['pipes', 'memo', 'diff'], ap:['channels', 'crimp'], place:['rack', 'serial', 'crimp'], swap:['rack', 'serial'], core:['rack', 'serial'], pull:['wind', 'rack', 'stack'], strip:['wind', 'stack', 'rack'], svc:['pipes', 'diff', 'serial'], bgp:['border', 'hotline', 'diff'], path:['pipes', 'border'], chore:['crimp', 'stack', 'hotline', 'wind', 'tangle']};
+const INCMINI = {call:'hotline', scrub:'border', fetch:'hotline', walk:'loophunt', look:'tangle', talk:'hotline', yolo:'stack', fuse:'loophunt', splice:'splice', nut:'squirrel', chili:'squirrel', swap:'rack', stack:'rack', boot:'serial', more:'serial', local:'border', bit:'border', count:'diff', back:'diff', debug:'diff', join:'diff',
+  flip:'serial', label:'memo', carry:'stack', gps:'channels', cpu:'rack', chat:'hotline', read:'hotline', mirror:'clean', rack:'tangle', button:'hotline', story:'hotline', keep:'border', cap:'border', run:'serial', remote:'serial', pool:'border', deed:'memo', four:'serial', stay:'serial', restore:'memo', first:'memo'};
 /* on the first day you are fresh: hands-on work costs less */
 const costOf = m => Math.round((COST[m] || 8) * (dayIdx() ? 1 : .6));
 const hasMini = m => typeof MINI === 'undefined' || !MINI || MINI[m];
 function miniOf(j) {
   const n = +String(j.id).replace(/\D/g, '') || 0;
-  const l = j.kind === 'inc' ? [j.mini || INCMINI[j.k] || 'diff'] : j.kind === 'link' ? j.via === 'local' ? ['crimp', 'tangle'] : ['splice', 'tangle', 'clean'] : j.kind === 'chore' && j.deploy ? ['diff', 'pipes', 'loophunt'] : KINDMINI[j.kind], m = l && l[n % l.length];
+  const l = j.kind === 'inc' ? [j.mini || INCMINI[j.k] || 'diff'] : j.kind === 'link' ? j.via === 'local' ? ['crimp', 'tangle'] : ['splice', 'tangle', 'clean'] : j.kind === 'chore' && j.deploy ? ['serial', 'diff', 'pipes', 'loophunt'] : KINDMINI[j.kind], m = l && l[n % l.length];
   return m && hasMini(m) ? m : m && ['diff', 'crimp', 'tangle'].find(hasMini);
 }
 const lvlOf = m => clampN(1 + Math.floor(dayIdx() / 3.4) + (((S.stats.minis || {})[m] || 0) > 4 ? 1 : 0), 1, 5);

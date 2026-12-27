@@ -23,7 +23,7 @@ in the order given in `build.js`.
 | `teams.js` | the video team, the phone team, pulled cables |
 | `friends.js` | the other long-standing teams and their favours |
 | `content.js`, `more.js`, `again.js`, `story.js` | texts |
-| `mini.js` | the hands-on tasks |
+| `mini.js`, `mini2.js` | the hands-on tasks |
 | `map.js`, `crowd.js`, `art.js`, `ui.js` | what you see and hear |
 
 The game stays in the player's browser (`localStorage`). The big screen next to hall A4 loads the public picture of

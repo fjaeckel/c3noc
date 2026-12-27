@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0]
+
+- Six new hands-on games: Patch from memory, Route border control, Over under, Shoo the squirrel, Talk to the console and Stack the crates.
+- Following a cable is harder now: it goes through a patch panel and changes colour, and later there are covers and swapped ports. Mark a cable with tape to keep track of it.
+- Jobs and incidents share fewer games, so the same one comes up less often.
+
 ## [1.0.1]
 
 - Zoom in on the big Pixelpings screen, or open it in the NOC dashboard, and it shows the canvas live.
