@@ -722,7 +722,7 @@ const H = {
   stickOn(id) { const r = act('stickOn', id); if (!r.err) { sfx('tape'); if (r.out) toast({msg:r.out, kind:'good'}); } },
   beg(k) { if (!act('beg', k).err) { sfx('mate'); closeModal(); } },
   pals:() => { H.tab('core'); setTimeout(() => { const e = document.querySelector('[data-k="pals"]'); if (e) e.scrollIntoView({block:'start'}); }, 60); },
-  menu:() => openModal('menu'), dash:() => { U.px = false; openModal('dash'); }, px:() => { U.px = !U.px; render(); }, help:() => openModal('help'), angels:() => openModal('angels'), review:() => { U.slide = 0; openModal('review'); }, lounge:() => openModal('party'), party:how => { sfx('tap'); const r = act('party', how); if (r && r.done) { U.slide = 0; confetti(); openModal('review'); } else render(true); }, incident:id => openModal('inc', id),
+  menu:() => openModal('menu'), dash:() => { U.px = false; openModal('dash'); }, px:() => { U.px = !U.px; render(); }, help:() => openModal('help'), angels:() => openModal('angels'), review:() => { U.slide = 0; openModal('review'); }, lounge:() => openModal('party'), reload:v => { try { sessionStorage.setItem('c3noc-upd', v); } catch (e) { /* private mode */ } save(); location.reload(); }, updLater:() => { upd.quiet = Date.now() + 36e5; const e = $('upd'); if (e) e.remove(); }, party:how => { sfx('tap'); const r = act('party', how); if (r && r.done) { U.slide = 0; confetti(); openModal('review'); } else render(true); }, incident:id => openModal('inc', id),
   incmap(t, id) { closeModal(); pick(t, id, true); },
   tab(k, toggle) { const same = U.open && !U.sel && U.tab === k; if (toggle && isPhone() && same) U.open = false; else { if (isPhone()) { U.sel = null; endLink(); map('draw'); } U.open = true; U.tab = k; } render(); if (!same) top($('left')); },
   close() { if (U.sel) { endLink(); U.sel = null; U.swap = null; map('draw'); } else U.open = false; $('left').classList.remove('full'); $('panel').classList.remove('full'); render(); },
@@ -816,11 +816,25 @@ const drag = sheet => {
   h.addEventListener('pointercancel', () => { s = null; sheet.style.transform = ''; });
 };
 
+/* ---------- a newer version is live ---------- */
+const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+const upd = {at:0, quiet:0};
+/* looks every half hour and when somebody comes back to the tab; never in the middle of a hands-on game */
+const lookForNew = async () => {
+  const now = Date.now(); if (!/^http/.test(location.protocol) || document.hidden || now < upd.quiet || now - upd.at < 6e4 || $('upd')) return; upd.at = now;
+  let v = ''; try { const r = await fetch('version.json', {cache:'no-store'}); v = r.ok ? (await r.json()).version : ''; } catch (e) { return; }   // offline: the game does not mind
+  if (!/^\d+\.\d+\.\d+$/.test(v) || !newer(v, APP) || $('upd')) return;
+  let tried = null; try { tried = sessionStorage.getItem('c3noc-upd'); } catch (e) { /* private mode */ } if (tried === v) { upd.quiet = now + 6e5; try { sessionStorage.removeItem('c3noc-upd'); } catch (e) { /* private mode */ } return; }   // reloaded for it already, and the old page came back: give it ten minutes
+  if (document.documentElement.classList.contains('mini-on')) { upd.at = 0; return; }
+  const e = document.createElement('div'); e.id = 'upd'; e.className = 'card'; e.setAttribute('role', 'status'); e.innerHTML = `<div class="grow"><div class="nm">There is a new version</div><div class="tx">Kaktus has deployed ${v}. Reload to get it. Your game stays exactly where it is.</div></div><div class="btns">${btn('Reload', 'reload', [v], 'pink')}${btn('Later', 'updLater', [], 'ghost')}</div>`; document.body.append(e);
+};
+
 /* ---------- boot ---------- */
 const init = () => {
   U.hadSave = hasSave();
   try { if (typeof SFX !== 'undefined' && localStorage.getItem('c3noc-mute')) SFX.mute(true); } catch (e) { /* private mode */ }
   G.on = on; G.start();
+  setTimeout(lookForNew, 4000); setInterval(lookForNew, 6e4 * 30); document.addEventListener('visibilitychange', lookForNew);
   U.booted = true; U.open = !isPhone(); U.resume = 0; U.before = S.speed || 1;
   themeColor(); listen(); map('init', $('map'));
   const sp = S.speed; if (sp) act('speed', 0); U.resume = sp; U.modal = {k:'start'};
@@ -831,6 +845,6 @@ const init = () => {
 };
 /* How much of the screen the sheets cover, for whoever centres the map: px from each side. */
 const insets = () => { const r = {l:0, t:64, r:0, b:0}, W = innerWidth, Hh = innerHeight; for (const id of ['left', 'panel', 'tabbar']) { const el = $(id); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue; if (b.width > W * .8) r.b = Math.max(r.b, Hh - b.top); else if (b.left < W / 3) r.l = Math.max(r.l, b.right); else r.r = Math.max(r.r, W - b.left); } return r; };
-return Object.assign(U, {init, on, pick, linkTo, render, toast, openModal, closeModal, insets, H, esc});
+return Object.assign(U, {init, on, upd, lookForNew, pick, linkTo, render, toast, openModal, closeModal, insets, H, esc});
 })();
 if (typeof document !== 'undefined' && typeof G !== 'undefined' && document.getElementById('map')) UI.init();

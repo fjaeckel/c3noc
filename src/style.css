@@ -516,3 +516,8 @@ button.goal{cursor:pointer}
 @keyframes disco{to{background-position:400% 0}}
 @media (max-height:480px){.disco .scene,.disco::after{display:none}.disco .floor{position:static}}
 .tubes{margin:12px 0}
+
+/* ---------- a new version is out ---------- */
+#upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--st) + 10px);z-index:60;width:min(470px,calc(100% - 20px));display:flex;gap:10px;align-items:center;padding:10px 13px;background:var(--tyel)}
+#upd .tx{font-size:13px;line-height:1.35;font-weight:700}#upd .btns{margin:0;flex:none;flex-wrap:nowrap}html.mini-on #upd{display:none}
+@media (max-width:430px){#upd{flex-direction:column;align-items:stretch}#upd .btns .b{flex:1}}

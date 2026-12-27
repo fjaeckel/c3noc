@@ -52,5 +52,7 @@ jobs:
       - run: npx playwright install --with-deps chromium-headless-shell
       - run: node build.js
       - run: node test/click.js ${{ matrix.size }}
+      - if: matrix.size == '390 844'
+        run: node test/update.js
       - if: matrix.size != '844 390'
         run: node test/minis.js ${{ matrix.size }} 2

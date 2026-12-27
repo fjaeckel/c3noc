@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1]
+
+- When a new version is out while you play, the game tells you and offers to reload. Your saved game stays.
+
 ## [1.2.0]
 
 - On the evening of day 2, Sternkäfer comes to the NOC with limes, ice and rum. Say yes for everybody, and the next morning is a slow one.
