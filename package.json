@@ -1,0 +1,17 @@
+{
+  "name": "c3noc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build the congress network: a free fan game in the style of Series of Tubes",
+  "homepage": "https://c3noc.seriesoftub.es",
+  "license": "MIT",
+  "author": "Frederic Jung",
+  "scripts": {
+    "build": "node build.js",
+    "test": "npm run build && node test/bot.js 2 good && node test/bot.js 3 normal && node test/fuzz.js 1 1 && node test/click.js 390 844",
+    "play": "sh test/runs.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

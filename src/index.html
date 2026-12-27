@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#57C4E5">
+<meta name="description" content="A free browser game: build the network of a hacker congress with loaned gear and volunteers. A fan game, not run by the CCC or C3NOC.">
+<meta property="og:title" content="c3noc: build the congress network">
+<meta property="og:description" content="Seven days, one Fritten!Box, a truck of borrowed switches and a lot of mate. A free fan game in the style of Series of Tubes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://c3noc.seriesoftub.es/">
+<meta property="og:image" content="https://c3noc.seriesoftub.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>c3noc: a fan game about the congress network</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4F9A'/%3E%3Cpath d='M6 24c0-7 4-12 11-12h5' fill='none' stroke='%231E2640' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M6 24c0-7 4-12 11-12h5' fill='none' stroke='%23FFD23F' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='12' r='5' fill='%23fff' stroke='%231E2640' stroke-width='2.5'/%3E%3C/svg%3E">
+<script>try{var th=localStorage.getItem('c3noc-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<!--FONTS-->
+<!--CSS-->
+</head>
+<body>
+<svg id="map" role="application" aria-label="Map of the halls"></svg>
+<a id="wall" href="https://pixelpings.ffmuc.net/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="The Pixelpings screen next to hall A4: one ping, one pixel. Opens pixelpings.ffmuc.net"><canvas width="576" height="324"></canvas></a>
+<header id="hud" aria-label="Status"></header>
+<aside id="left" class="card closed" aria-label="Work"><div class="grab" aria-hidden="true"></div><div class="body"></div></aside>
+<aside id="panel" class="card" aria-label="Details" hidden><div class="grab" aria-hidden="true"></div><div class="body"></div></aside>
+<div id="mapctl" aria-label="Map controls"></div>
+<div id="hint" hidden></div>
+<section id="now" class="card" aria-label="What next" hidden></section>
+<div id="nap" hidden role="status"></div>
+<nav id="tabbar" aria-label="Main"></nav>
+<div id="modal" hidden><div class="card" id="modalCard" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>This game needs JavaScript.</noscript>
+<!--JS-->
+</body>
+</html>

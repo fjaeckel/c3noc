@@ -1,0 +1,180 @@
+/* The map (map.js). World units: 4 per metre. Colours of the ground and the halls live here; the rest is the game's palette. */
+:root{
+  --m-ground:#CBE8B4; --m-grid:#5E9A4A; --m-yard:#E3E8D6; --m-road:#C9D0DC; --m-roadl:#fff;
+  --m-a:#FFF6DE; --m-b:#E9F3FF; --m-c:#FFEAF3; --m-t:#FFF; --m-stripe:#FFC9DD; --m-f:#FFF0C2;
+  --m-table:#E7C48F; --m-tline:#9C7340; --m-seat:#9AA6C8; --m-shade:rgba(30,38,64,.18); --m-hatch:#7F8BB0;
+  --m-wood:#B9834E; --m-leaf:#6CC24F; --m-leaf2:#9BE07A; --m-conc:#E4E8F2; --m-pop:#F4F7FF; --m-halo:#fff; --m-tube:#8F7BFF;
+  --m-text:#1E2640; --m-text2:#55608A; --m-shadow:#1E2640;
+}
+:root.dark{
+  --m-ground:#1C3040; --m-grid:#7FB0C9; --m-yard:#263B4C; --m-road:#33465C; --m-roadl:#7D90AB;
+  --m-a:#46506F; --m-b:#3B5078; --m-c:#573F68; --m-t:#4A5273; --m-stripe:#7A4668; --m-f:#5E5847;
+  --m-table:#8D7252; --m-tline:#2A2030; --m-seat:#8492BC; --m-shade:rgba(0,0,0,.35); --m-hatch:#7885AB;
+  --m-wood:#7D5A3A; --m-leaf:#35804A; --m-leaf2:#4FA05F; --m-conc:#98A3BF; --m-pop:#B9C4E2; --m-halo:#121C2E; --m-tube:#9C8BFF;
+  --m-text:#F0F4FF; --m-text2:#B7C3E2; --m-shadow:#070B16;
+}
+.c3map{background:var(--m-ground);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:block;overflow:hidden;font-family:var(--display)}
+.c3map.dragging,#map.dragging{cursor:grabbing}
+.c3map text{text-anchor:middle;font-family:var(--display);pointer-events:none}
+.c3map .halls,.c3map [data-t]{cursor:pointer}
+.c3map.dragging *{cursor:grabbing}
+.c3map [data-t]:focus{outline:none}
+
+/* scenery */
+.c3map .grid{fill:none;stroke:var(--m-grid);stroke-width:1.5;opacity:.13}
+.c3map .grid.g2{opacity:.28}
+.c3map .g-t{font-size:26px;font-weight:700;fill:var(--m-grid);opacity:.75}
+.c3map .yard{fill:var(--m-yard);stroke:var(--m-grid);stroke-opacity:.35;stroke-width:3;stroke-linejoin:round}
+.c3map .road{fill:none;stroke:var(--m-road);stroke-width:62}
+.c3map .road-l{fill:none;stroke:var(--m-roadl);stroke-width:4;stroke-dasharray:26 24}
+.c3map .rail-bed,.c3map .rail,.c3map .rail-tie{fill:none}
+.c3map .rail-bed{stroke:var(--m-yard);stroke-width:34}
+.c3map .rail-tie{stroke:var(--m-wood);stroke-width:22;stroke-dasharray:5 13}
+.c3map .rail{stroke:var(--m-text2);stroke-width:12}
+.c3map .rail>rect{paint-order:stroke}
+.c3map .motto{font-size:52px;font-weight:800;fill:var(--m-grid);opacity:.8}
+.c3map .ln{stroke:var(--edge);stroke-width:.75;stroke-linejoin:round;stroke-linecap:round}
+.c3map .ln.thin{stroke-width:.5}
+.c3map .ln.fat{stroke-width:1.5}
+.c3map .nf{fill:none}
+.c3map .shd{fill:var(--m-shade)}
+.c3map .glow{fill:var(--sun);opacity:.18}
+.c3map .tiny{font-weight:800;fill:#1E2640}
+.c3map .beam{fill:var(--sun);opacity:.25}
+
+/* halls */
+.c3map .h-shadow{fill:var(--m-shadow)}
+.c3map .h-floor{fill:var(--m-a)}
+.c3map .f-B{fill:var(--m-b)} .c3map .f-C{fill:var(--m-c)} .c3map .f-T{fill:var(--m-t)} .c3map .f-F{fill:var(--m-f)}
+.c3map .h-line,.c3map .h-sel{fill:none;stroke:var(--edge);stroke-width:9;stroke-linejoin:round}
+.c3map .h-sel{stroke:var(--me);stroke-width:6;opacity:0}
+.c3map .hall.sel .h-line{stroke-width:18}
+.c3map .hall.sel .h-sel{opacity:1}
+.c3map .halls [data-t]:focus-visible .h-sel{opacity:1;stroke-width:8;stroke-dasharray:18 10}
+.c3map .h-hatch{fill:url(#mHatch);display:none}
+.c3map .hatch-l{stroke:var(--m-hatch);stroke-width:7;opacity:.4}
+.c3map .closed .h-hatch{display:inline}
+.c3map .closed .h-decor{opacity:.28}
+.c3map .hall.l1 .h-floor{fill:var(--m-c)}
+.c3map .hall.ghost .h-shadow,.c3map .hall.ghost .h-decor,.c3map .hall.ghost .h-hatch{display:none}
+.c3map .hall.ghost .h-line{stroke-width:4;stroke:var(--m-text2);opacity:.6}
+.c3map .hall.ghost .h-floor{fill-opacity:.45}
+.c3map .hall.l1.ghost .h-floor{fill-opacity:0}
+.c3map .hall.l1.ghost .h-line{stroke-width:3;stroke-dasharray:10 9;opacity:.32}
+.c3map .tbl{fill:var(--m-table);stroke:var(--m-tline);stroke-width:1.8;stroke-linejoin:round}
+.c3map .lap{fill:none;stroke:#3A4668;stroke-width:4.4}
+.c3map .seat,.c3map .chair{fill:none;stroke:var(--m-seat);stroke-width:5;stroke-linecap:round}
+.c3map .chair{stroke-width:6.4;opacity:.75}
+.c3map .stripe{fill:var(--m-stripe)}
+.c3map .wall{fill:none;stroke:var(--edge);stroke-width:5;stroke-linecap:round}
+.c3map .labs{pointer-events:none}
+.c3map .h-t{font-weight:800;fill:var(--m-text);stroke:var(--m-halo);stroke-width:9;paint-order:stroke;stroke-linejoin:round;letter-spacing:-.01em}
+.c3map .h-s,.c3map .h-o{font-weight:700;fill:var(--m-text2);stroke:var(--m-halo);stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+.c3map .h-o,.c3map .h-lock{display:none}
+.c3map .closed .h-o,.c3map .closed .h-lock{display:inline}
+.c3map .closed .h-s{display:none}
+.c3map .closed .h-t{fill:var(--m-text2)}
+.c3map .labs .ghost{display:none}
+
+/* tubes: --w in metres × 4 */
+.c3map .lk{--w:8px;--c:var(--m-tube)}
+.c3map .lk.w100{--w:14px} .c3map .lk.w40{--w:10.8px} .c3map .lk.w10{--w:8px} .c3map .lk.w1{--w:5.2px} .c3map .lk.bb{--w:20px} .c3map .lk.ub{--w:13px}
+.c3map .lk.low{--c:var(--ok)} .c3map .lk.mid{--c:var(--warn)} .c3map .lk.hot{--c:var(--bad)} .c3map .lk.down{--c:#A3ADC4}
+.c3map .lk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.c3map .lk .t-s{stroke:none}
+.c3map .lk .t-o{stroke:var(--edge);stroke-width:calc(var(--w) + 6px)}
+.c3map .lk .t-c{stroke:var(--c);stroke-width:var(--w);transition:stroke .4s}
+.c3map .lk .t-h{stroke:#fff;stroke-opacity:.42;stroke-width:calc(var(--w)*.24);transform:translate(0,calc(var(--w)*-.2))}
+.c3map .lk .t-f{stroke:none}
+.c3map .lk.flow .t-f{stroke:#fff;stroke-width:calc(var(--w)*.5);stroke-dasharray:.1 34;animation:m-flow 1.1s steps(16) infinite}
+.c3map .lk.flow.hot .t-f{animation-duration:.6s}
+.c3map .lk.bk .t-c{stroke-dasharray:14 13;stroke-linecap:butt}
+.c3map .lk.bk .t-o{stroke-width:calc(var(--w) + 5px)}
+.c3map .lk.bk .t-h{stroke:none}
+.c3map .lk.ghost .t-o{stroke:var(--m-text2);stroke-width:7px;stroke-dasharray:15 17;opacity:.6}
+.c3map .lk.ghost .t-c,.c3map .lk.ghost .t-h{stroke:none}
+.c3map .lk.far{opacity:.2}
+.c3map .lk.sel .t-s,.c3map .lk:focus-visible .t-s{stroke:var(--me);stroke-width:calc(var(--w) + 20px)}
+.c3map .cross path{stroke:#fff;stroke-width:3}
+@keyframes m-flow{to{stroke-dashoffset:34.1}}   /* towards a, the lower end: people come here to download */
+
+/* markers keep their size on screen */
+.c3map .ns{transform:scale(var(--ns,1))}
+.c3map .co>.ns{transform:scale(var(--nc,1))}
+.c3map .pop>.ns,.c3map .un>.ns{transform:scale(var(--np,1))}
+.c3map .ol{stroke:var(--edge);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.c3map .ol.th{stroke-width:2.2}
+.c3map .ol.nf{fill:none}
+.c3map .shb{fill:var(--m-shadow)}
+.c3map .slot{fill:var(--paper);fill-opacity:.9;stroke:var(--ink);stroke-width:2.8;stroke-dasharray:6 4.4}
+.c3map .plus{fill:none;stroke:var(--me);stroke-width:4;stroke-linecap:round}
+.c3map .pop .plus{stroke:var(--me)}
+.c3map .shut .slot{fill-opacity:.45;stroke-width:2.2;opacity:.65}
+.c3map .face{fill:var(--edge)}
+.c3map .ports{fill:none;stroke:var(--edge);stroke-width:3.4;stroke-dasharray:3.4 2.6}
+.c3map .leds{fill:none;stroke:#5CF2A5;stroke-width:3;stroke-dasharray:3 3}
+.c3map .dot{fill:#A3ADC4}
+.c3map .q-ok .dot{fill:var(--ok)} .c3map .q-warn .dot{fill:var(--sun)} .c3map .q-bad .dot{fill:var(--bad)}
+.c3map .q-off .sw,.c3map .q-bad .sw{filter:none}
+.c3map .q-off .sw>.ol{fill:#C9D0DF!important}
+.c3map .ap text,.c3map .bub text{font-size:11px;font-weight:800;fill:#1E2640}
+.c3map .bub text{font-size:12px}
+.c3map .ap circle{fill:#1E2640}
+.c3map .arc{fill:none;stroke:#1E2640;stroke-width:1.7;stroke-linecap:round}
+.c3map .q-off .ap{opacity:.6}
+.c3map .halo{fill:none;stroke:var(--sun);stroke-width:2}
+.c3map .n-t{font-size:13.5px;font-weight:700;fill:var(--m-text);stroke:var(--m-halo);stroke-width:4.5;paint-order:stroke;stroke-linejoin:round;display:none}
+.c3map.names .n-t,.c3map .nd.sel .n-t,.c3map .n-core,.c3map .n-pop,.c3map .target .n-t,.c3map .nd:focus-visible .n-t{display:inline}
+.c3map .n-core{font-weight:800;font-size:14.5px} .c3map .n-pop{font-weight:800;font-size:19px}
+.c3map .up-b{fill:var(--paper)} .c3map .up-t{font-size:16.5px;font-weight:700;fill:var(--ink)}
+.c3map .un.empty .up-b{stroke-dasharray:7 6} .c3map .un.empty .shb{display:none} .c3map .un.empty .up-t{fill:var(--ink2)}
+.c3map .up-w{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round}
+.c3map .pop-off{opacity:.55}
+.c3map .ring{fill:none;stroke:none}
+.c3map .nd.sel .ring{fill:var(--me);fill-opacity:.25;stroke:var(--me);stroke-width:4}
+.c3map .nd:focus-visible .ring{stroke:var(--me);stroke-width:4;stroke-dasharray:7 5}
+.c3map .un.sel .up-b,.c3map .un:focus-visible .up-b{stroke:var(--me);stroke-width:4.5}
+.c3map .far{opacity:.42}
+.c3map .nd.far .hot,.c3map .nd.far .ring{transform:scale(.62)}
+.c3map .nd.far .n-t{display:none}
+@media (hover:hover){.c3map .nd:hover .hot{transform:scale(1.1)}.c3map .nd.far:hover{opacity:.85}.c3map .nd.far:hover .hot{transform:scale(.72)}.c3map .nd:not(.far):hover .n-t{display:inline}}
+.c3map .hot{transition:transform .12s}
+
+/* picking an uplink target */
+.c3map.linking,#map.linking{cursor:crosshair}
+.c3map.linking .scenery,.c3map.linking .halls{opacity:.55}
+.c3map.linking .labs{opacity:.5}
+.c3map.linking [data-y="alarm"]{opacity:.15}
+.c3map.linking .lk,.c3map.linking .nd:not(.target):not(.from){opacity:.18}
+.c3map .target .ring{fill:var(--ok);fill-opacity:.35;stroke:var(--ok);stroke-width:5}
+.c3map .from .ring{fill:var(--me);fill-opacity:.25;stroke:var(--me);stroke-width:4;stroke-dasharray:8 5}
+
+/* trouble */
+.c3map .al{pointer-events:none}
+.c3map .al-r{fill:none;stroke:var(--bad);stroke-width:5}
+.c3map .al-l{fill:none;stroke:var(--bad);stroke-width:27;stroke-opacity:.55;stroke-linecap:round;stroke-linejoin:round}
+.c3map .al-h{fill:var(--bad);fill-opacity:.18;stroke:var(--bad);stroke-width:12;stroke-linejoin:round}
+.c3map .al-i path+path{fill:none;stroke:#1E2640;stroke-width:3.4;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .c3map .al-r{animation:m-ring 1.6s ease-out infinite}
+  .c3map .al-r.two{animation-delay:.8s}
+  .c3map .al-l,.c3map .al-h{animation:m-pulse 1.2s ease-in-out infinite alternate}
+  .c3map .target .ring{animation:m-pulse .8s ease-in-out infinite alternate}
+  .c3map .work{animation:m-bob 1s steps(6) infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){.c3map .lk.flow .t-f{animation:none}.c3map .hot,.c3map .lk .t-c{transition:none}.c3map .al-r.two{display:none}}
+.c3map.paused .t-f,.c3map.paused .work,.c3map.dragging .t-f{animation-play-state:paused!important}
+@keyframes m-ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes m-pulse{from{opacity:1}to{opacity:.35}}
+@keyframes m-bob{to{transform:translateY(-3px)}}
+
+/* the coach points at a place */
+.c3map .point{pointer-events:none}
+.c3map .p-r{fill:none;stroke:var(--me);stroke-width:5}
+.c3map .p-a{fill:var(--sun)}
+@media (prefers-reduced-motion:no-preference){.c3map .p-r{animation:m-ring 1.5s ease-out infinite}.c3map .p-a{animation:m-hop .7s ease-in-out infinite alternate}}
+@keyframes m-hop{to{transform:translateY(-9px)}}
+
+#wall{position:fixed;left:0;top:0;transform-origin:0 0;touch-action:none;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wall canvas{display:block;width:100%;height:100%;border-radius:3px;pointer-events:none}
+#wall:focus-visible{outline:5px solid var(--me);outline-offset:3px}
