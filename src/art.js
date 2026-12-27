@@ -383,6 +383,11 @@ const ART = (() => {
   /* one picture for every sticker in story.js: a word picks one from the list above, the rest are drawn for it */
   const mini = (x, y, s, c, m) => G(x, y, s, 0, sw(0, 0, c, m));
   const PINS = {
+    onair:['round', '#C9C3FF', () => P('M14 -8L31 -18V14L14 4Z', '#8FA0C4', 3) + R(-27, -18, 42, 30, 7, '#33405F', 3.4) + eyes(-8, -5, 7, 4.4) + smile(-8, 3, 5) + C(-20, -25, 5, RD, 2.8) + cap2(28, '2160', '#D92C40', 14, 50)],
+    ringring:['sq', '#FFE3A3', () => L('M-19 -30a14 14 0 0 0 0 17M19 -30a14 14 0 0 1 0 17', GN, 5) + L('M0 -20V-6', O, 5) + C(0, -23, 6, SU, 3) + R(-20, -8, 40, 24, 8, PK, 3.4) + eyes(0, 1, 7, 4.4) + smile(0, 9, 5) + cap2(31, '1212', O, 13, 46)],
+    pulled:['tri', '#FFD23F', () => cable('M0 -8Q-24 2 -30 24', '#4C8DFF', 6) + G(9, -6, 1, 35, R(-9, -11, 18, 20, 4, W, 3) + L('M-4 -11v-6M4 -11v-6', O, 3.4) + eyes(0, -1, 4, 3)) + cap2(29, 'DO NOT', '#D92C40', 11, 48)],
+    teach:['hexf', '#C5F3E1', () => halo(9).replace('rotate(-7 50 9)', 'translate(-33 -36) scale(.66) rotate(-7 50 9)') + R(-20, -20, 40, 34, 9, '#4C8DFF', 3.4) + eyes(0, -7, 8, 5) + smile(0, 3, 6) + G(13, 9, 1, -28, R(-13, -4.5, 26, 9, 4, '#FFDCC2', 2.6) + R(-4, -4.5, 8, 9, 1, '#F2B98C', 1.6)) + cap2(28, 'MY FAULT', O, 9, 44)],
+    neighbours:['round', '#FFD9EC', () => mini(-17, 4, .5, GN) + mini(17, 4, .5, SU) + mini(0, -14, .5, '#4C8DFF') + cap2(28, 'NEIGHBOURS', O, 8.5, 54)],
     'all-nighter':'owl', dish:'dish', 'dry-6':'desert', hardened:'padlock', 'ap-150':'wifi', 'trust-nobody':'trace', 'peak-50':'rocket', 'broke-3':'oops', 'handy-10':'diy', loved:'heart', clean:'shower', rested:'snore', 'shifts-20':'halo', 'loops-5':'loop', 'gertrud-4000':'gertrud', 'tube-isp':'tube', steve:'steve',
     'all-spots':['sq', '#D8F5C4', () => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const x = (i % 3 - 1) * 20, y = (Math.floor(i / 3) - 1) * 20; return R(x - 8, y - 8, 16, 16, 4, [GN, '#4C8DFF', PK, SU][i * 5 % 4], 2.6) + (i === 4 ? eyes(x, y, 3.4, 2.6) : L(`M${x - 3.5} ${y}l2.5 3l5-6`, W, 2.8)); }).join('')],
     'all-upstreams':['burst', '#FF9CC4', () => C(0, 7, 21, '#3E9BFF', 3.4) + S('M-17 0Q-9 -10 1 -8Q6 -1 -2 2Q-7 11 -12 9Q-19 7 -17 0ZM5 11Q15 6 17 14Q12 24 5 23Q0 17 5 11Z', '#7BDB6C') + eyes(0, 5, 7, 4.4) + smile(0, 13, 5) + P('M-13 -9L1 -37L13 -9Q0 -15 -13 -9Z', SU, 3) + C(1, -37, 3.6, W, 2.4) + L('M-5 -17L5 -22M-9 -11L10 -15', PK, 2.6)],

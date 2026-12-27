@@ -60,6 +60,8 @@ const workers = () => { const c = coreAwake(); return [...(c > 0 ? ['flausch'] :
 function pace(id, j) {
   const w = who(id), h = S.t % 24, t = w.trait; let p = (w.skill === skillOf(j) ? 1.5 : 1) * (1 + .07 * Math.min(5, crewOf(id).lvl));
   p *= t === 'fast' ? 1.3 : t === 'thorough' ? .8 : t === 'night' ? (h >= 20 || h < 6 ? 1.5 : h < 13 ? .7 : 1) : t === 'early' ? (h >= 5 && h < 13 ? 1.4 : h >= 20 ? .7 : 1) : t === 'legend' ? (S.mate > 0 ? 2 : .5) : 1;
+  if (j.kind !== 'desk') p *= 1 + .06 * Q.phones();   // an angel who can be called does not have to be found first
+  p *= Q.helped(skillOf(j));
   return p * (1 - .06 * S.angels.filter(a => a.id !== id && who(a.id).trait === 'chatty').length);
 }
 function schedule() {
@@ -191,7 +193,7 @@ function headlines(y) {
 let morningOf;   // whose morning is stored: reading 60 kB back for every menu would be silly
 const hasRedo = () => { if (morningOf === undefined) morningOf = (recall('c3noc-day') || {}).seed ?? null; return morningOf === S.seed; };
 function newDay(d) {
-  judge(); const m = S.me, six = m.slept >= 5.5 && m.meals >= 2 && m.shw === d; if (six) { S.vou += 1; mood(2); S.stats.six++; say('6-2-1 kept yesterday: ' + vary('six'), 'good', true); stick('621'); }
+  judge(); thanks(); const m = S.me, six = m.slept >= 5.5 && m.meals >= 2 && m.shw === d; if (six) { S.vou += 1; mood(2); S.stats.six++; say('6-2-1 kept yesterday: ' + vary('six'), 'good', true); stick('621'); }
   const y = {}, b = S.goals.base; for (const k of ['solved', 'missed', 'fixed', 'handy', 'loops', 'shifts', 'tb']) y[k] = Math.round((S.stats[k] || 0) - (b[k] || 0)); y.net = S.goals.nn ? Math.round(S.goals.net / S.goals.nn * 100) : null; y.goals = S.goals.list.filter(g => g.done).length; y.six = six;
   /* what is over keeps its title only, so the save stays small */
   for (const i of S.inc) if (i.state !== 'open' && S.t - (i.end || 0) > 3) { i.acts = []; i.aff = []; for (const k of ['puzzle', '_bad', 'text', 'x']) delete i[k]; } for (const t of S.tickets) if (!['open', 'work'].includes(t.state)) { delete t.text; delete t.opts; }

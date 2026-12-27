@@ -171,6 +171,12 @@ const BEATS = [
   {label:'All right, have your tubes', sub:'1 hour of paperwork', out:'Robin hugs you, then the wall. The first capsule for the NOC arrives before you have signed.', fx:{hours:1, mood:4, set:['tube']}},
   {label:'Run one of our fibers through them', sub:'Saves a drum', out:'It is the nicest duct in the building. Twice an hour a capsule overtakes your light, says Robin. You let them have it.', fx:{stock:{drum:1}, mood:1, set:['tube']}},
   {label:'Take them down', sub:'3 hours, and you feel watched', out:'The wall looks naked without them. People stop and ask you what happened to the tubes, so quietly, as if at a bedside.', fx:{hours:3, mood:-3, stock:{ap:2}}}]},
+{id:'voc0', arc:'zoom', who:'voc', from:45, to:62, p:4, title:'0', text:'A person with a headset and three camera bags stops in front of the plan. They point at the five stages, one after the other.\n“0. 0. 0. 0. 0.”\n“That is Zoom from the C3VOC,” whispers Flausch. “They film every talk. Each stage needs a video rack, and each rack needs us. In return, their cameras see everything.”', opts:[
+  {label:'Promise them five stages', sub:'You find them in the Core list', out:'Zoom looks at you for a long time. “1080,” they say softly. It is a beginning.', fx:{mood:3}},
+  {label:'“Everything?”', out:'Zoom turns a screen around. It shows you, last night, asleep on a crate, in very good quality. “2160.”', fx:{mood:2, energy:4}}]},
+{id:'poc0', arc:'phones', who:'poc', from:50, to:70, p:4, title:'You have reached the C3POC', text:'“Hello, my name is Ring-Ring, and I am calling from the C3POC,” says a person who is standing in front of you with six antennas under one arm. “We give everybody a phone number. For that, these have to hang in six halls, and each of them would like a port.”', opts:[
+  {label:'“Put them through”', sub:'You find them in the Core list', out:'“Thank you. An angel with a phone is an angel you do not have to look for.” They give you a handset. It rings at once. It is Ring-Ring.', fx:{mood:3}},
+  {label:'“What was my number again?”', out:'“1212, like every year. Before you ask: yes, people will call it about the toilets.”', fx:{mood:2}}]},
 {id:'voc1', arc:'zoom', who:'voc', from:54, to:82, p:1, title:'1080', text:'Zoom from the video team stands in the door.\n“1080.”\nYou nod carefully.\n“1080?” You shake your head, to be on the safe side. Zoom takes a deep breath and spreads both arms.\n“2160.”', opts:[
   {label:'“2160,” you say warmly', sub:'Whatever it was, you promised it', out:'Zoom shakes your hand with both of theirs. From the graph you learn that it was a full day of test streams.', fx:{mood:4, load:['a4s',2,24]}},
   {label:'Ask Flausch to translate', sub:'1 hour', out:'They want a second cable. Flausch adds that Zoom speaks perfect English and just finds it too compressed.', fx:{hours:1, mood:3}},
@@ -574,6 +580,11 @@ const BEATS = [
 ];
 
 const STICKERS = [
+{id:'onair', n:'2160', t:'150 hours of talks on air. Zoom said a number that nobody had heard before.'},
+{id:'ringring', n:'1212', t:'All six phone antennas are up. You can be reached now. There is no way back.'},
+{id:'pulled', n:'DO NOT UNPLUG', t:'Five cables have been pulled out by nice people who did not mean it.'},
+{id:'neighbours', n:'Good neighbours', t:'Six teams have done you a favour. You brought mate each time, and somehow they all knew your name already.'},
+{id:'teach', n:'I broke it once', t:'Showed an angel how to repair what they had just broken. That is how everybody here started.'},
 {id:'cyber', n:'CYBER', t:'You picked up ten CYBER stickers. After each one you said that it was the last.', if:S => !!(S && S.cy && S.cy.found >= 10)},
 {id:'cybercyber', n:'CYBER CYBER', t:'23 CYBER stickers on your gear. It is now the most secure network in the building, visually.'},
 {id:'cyber-job', n:'Copies: 4 294 967 295', t:'Found out who had ordered the CYBER stickers. It was a test page.'},

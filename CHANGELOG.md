@@ -3,3 +3,7 @@
 ## [1.0.0]
 
 - Build the network of a hacker congress: seven days of build-up, four days of congress, one night of teardown.
+- The C3VOC brings video racks to five stages and the C3POC hangs up six phone antennas. Both depend on your network, and both help you back.
+- Ten more long-standing teams live on the map, from the LOC to the Seidenstraße. Bring them online, and ask one of them for a favour each day.
+- The stages, bars, helpdesks and teams stand where the real congress map has them, on the same grid.
+- Angels and visitors pull out cables by accident. Plug them back in, tape them down, or turn the culprit into an angel.

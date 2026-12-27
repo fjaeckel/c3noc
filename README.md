@@ -7,7 +7,7 @@ mate, food vouchers and volunteers.
 Play it at **https://c3noc.seriesoftub.es**, on a phone or a computer. It lives there around 40C3 and goes away some
 time after. The real thing, all year round, is [Series of Tubes](https://seriesoftub.es).
 
-This is a fan game. It is not run by the CCC or the C3NOC. The map of the halls is our own simplified drawing. The names of
+This is a fan game. It is not run by the CCC or the C3NOC. The map of the halls is our own simplified drawing; who sits where, and the grid squares, follow the public map at [40c3.c3nav.de](https://40c3.c3nav.de). The names of
 vendors and networks are puns; the real gear at the congress comes from pools such as [eventinfra.org](https://eventinfra.org/equipment).
 
 ## How it is made
@@ -20,6 +20,8 @@ in the order given in `build.js`.
 | `data.js` | halls, spots, switches, stock, services, all numbers to tune |
 | `engine.js` | the network, jobs, tickets, incidents, saves |
 | `life.js` | people, food, sleep, visitors, goals |
+| `teams.js` | the video team, the phone team, pulled cables |
+| `friends.js` | the other long-standing teams and their favours |
 | `content.js`, `more.js`, `again.js`, `story.js` | texts |
 | `mini.js` | the hands-on tasks |
 | `map.js`, `crowd.js`, `art.js`, `ui.js` | what you see and hear |

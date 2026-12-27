@@ -25,8 +25,8 @@ const MAP = (() => {
 
   /* ---------- where the labels go: [text, x, y, size, sub, rotation, outside the hall?] ---------- */
   const LAB = {
-    A4:['A4', 152, 359, 19], AX:['Central Entrance', 201.5, 306, 6.1, '', -42], A1:['A1', 268, 236, 24], TT:['Food tent', 237, 182, 8, '', 51],
-    A2:['A2', 189, 184, 14], B1:['B1', 365, 266, 17, 0, 0, 1], B2:['B2', 470, 266, 17, 0, 0, 1], B3:['B3', 546, 266, 17, 0, 0, 1],
+    A4:['A4', 152, 359, 19], AX:['Central Entrance', 201.5, 306, 6.1, '', -42], A1:['A1', 249, 211, 22], TT:['Food tent', 237, 182, 8, '', 51],
+    A2:['A2', 164, 205, 12], B1:['B1', 365, 266, 17, 0, 0, 1], B2:['B2', 470, 266, 17, 0, 0, 1], B3:['B3', 546, 266, 17, 0, 0, 1],
     B4:['B4', 623, 253, 17, 0, 0, 1], B7:['B7', 480, 144, 17, 0, 0, 1], FE:['East', 702, 269, 15, 0, 0, 1],
     A4U:['A4 up', 152, 370, 14, 0, 0, 1], C1:['Central up', 294, 332, 10, 0, 0, 1], B1U:['B1 up', 367, 266, 15, 0, 0, 1], B2U:['B2 up', 471, 266, 15, 0, 0, 1],
     B3U:['B3 up', 547, 266, 15, 0, 0, 1], B4U:['B4 up', 623, 256, 15, 0, 0, 1], FEU:['East up', 696, 269, 14, 0, 0, 1],
@@ -38,7 +38,7 @@ const MAP = (() => {
     q:[226, 360], y0:[262, 350], y1:[340, 350], y2:[414, 350], y3:[470, 350], y4:[546, 350], y5:[581, 350], y6:[623, 350], y7:[692, 348],
     c0:[414, 276], c1:[424, 256], a0:[236, 317], a1:[212, 294], a2:[184, 268], a3:[181, 246], e0:[256, 318], e1:[276, 298]};
   const EDGES = 'cw-y0 q-y0 y0-y1 y1-y2 y2-y3 y3-y4 y4-y5 y5-y6 y6-y7 y7-ce y2-c0 c0-c1 cw-a0 a0-a1 a1-a2 a2-a3 cw-e0 a0-e0 e0-y0 e0-e1'.split(' ').map(e => e.split('-'));
-  const GATES = {A4:['cw', 'q'], A4U:['cw', 'a0'], AX:['a1', 'e1'], C1:['e1'], A1:['a1', 'e0'], TT:['a3'], A2:['a3'], B1:['y1', 'y2'], B1U:['y1', 'y2'], B2:['y2', 'y3'],
+  const GATES = {A4:['cw', 'q'], A4U:['cw', 'a0'], AX:['e0', 'e1'], C1:['e1'], A1:['a1', 'e0'], TT:['a3'], A2:['a3'], B1:['y1', 'y2'], B1U:['y1', 'y2'], B2:['y2', 'y3'],
     B2U:['y3'], B3:['y4'], B3U:['y4'], B4:['y5', 'y6'], B4U:['y5', 'y6'], B7:['c1'], FE:['ce', 'y7'], FEU:['ce', 'y7']};
   const adj = {}; for (const [a, b] of EDGES) { (adj[a] = adj[a] || []).push(b); (adj[b] = adj[b] || []).push(a); }
   const nd = (a, b) => hyp(a[0] - b[0], a[1] - b[1]);
@@ -152,18 +152,18 @@ const MAP = (() => {
     A4:() => { const u = [.777, .63], v = [.63, -.777], o = [129, 396];  // u along the stage, v away from it
       const at2 = (a, b) => [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b];
       return seats('A4', [...span(8, i => [at2(-27, 21 + i * 5), at2(-3, 21 + i * 5)]), ...span(8, i => [at2(3, 21 + i * 5), at2(27, 21 + i * 5)]), ...span(6, i => [at2(-27, 66 + i * 5), at2(-3, 66 + i * 5)]), ...span(6, i => [at2(3, 66 + i * 5), at2(27, 66 + i * 5)])]) + put(o[0] - 3, o[1] + 2, 1, G.stage(48, 'var(--me)'), -39); },
-    AX:() => put(181, 281, .8, G.queue, -42) + man(188, 272, 1) + man(193, 276, 3) + put(247, 336, .8, G.angel) + man(290, 268, 4),
-    A1:() => tables('A1', {keep:[[242, 258, 13], [230, 254, 9]]}) + put(242, 252, .85, G.rocket) + man(234, 256, 5, 1) + man(288, 250, 0) + man(252, 208, 2) + put(309, 194, .9, G.angel),
+    AX:() => put(275, 292, .8, G.queue, -51) + man(188, 272, 1) + man(196, 284, 3) + put(247, 336, .8, G.angel) + man(290, 268, 4),
+    A1:() => tables('A1', {keep:[[238, 262, 12], [229, 272, 9]]}) + put(238, 257, .85, G.rocket) + put(227, 271, .7, G.bar, 51) + man(246, 258, 5, 1) + man(288, 250, 0) + man(262, 236, 2) + put(309, 194, .9, G.angel),
     TT:() => { const [a, b, c, d] = D.HALLS.TT.poly, l = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; let s = '';
       for (let i = 0; i < 12; i += 2) s += polyD([l(a, d, i / 12), l(b, c, i / 12), l(b, c, (i + 1) / 12), l(a, d, (i + 1) / 12)]);
-      return `<path class="stripe" d="${s}"/>` + tables('TT', {round:1, sx:10, sy:9, keep:[[237, 182, 14], [229, 192, 8], [245, 172, 8]]}); },
-    A2:() => tables('A2', {round:1, sx:11, sy:10}) + put(213, 148, .8, G.bar, 34) + put(170, 214, .9, G.ball) + man(178, 212, 0, 1) + man(163, 207, 3, 1),
-    B1:() => tables('B1', {only:p => p[0] < 398 && p[1] > 306, round:1, keep:[[351, 318, 14]]}) + put(349, 316, .95, G.pit) + put(391, 292, .85, G.bar) + man(343, 296, 4) + man(377, 289, 2),
-    B2:() => tables('B2', {keep:[[492, 312, 8]]}) + put(494, 310, .8, G.gear) + man(453, 303, 1) + man(484, 296, 5),
-    B3:() => tables('B3', {sx:11, only:p => p[1] < 300}) + put(531, 320, .8, G.pot) + put(562, 320, .8, G.pot) + put(546, 288, .8, G.angel),
-    B4:() => tables('B4') + man(622, 300, 0) + man(596, 296, 3),
-    B7:() => `<path class="wall" d="M${P([440, 198])}L${P([500, 198])}"/>` + seats('B7', [...span(9, i => [[459 + i * 5, 205], [459 + i * 5, 234]]), ...span(9, i => [[459 + i * 5, 164], [459 + i * 5, 192]])], 9.5) + put(509, 219, .9, G.stage(28, 'var(--t2)'), 90) + put(509, 178, .9, G.stage(28, 'var(--cdn)'), 90) + put(418, 230, .8, G.tree) + put(446, 226, .8, G.tree),
-    FE:() => put(684, 308, .85, G.queue) + put(684, 303, .85, G.queue) + man(679, 293, 2) + man(683, 317, 0) + man(690, 316, 4) + man(722, 292, 3),
+      return `<path class="stripe" d="${s}"/>` + tables('TT', {round:1, sx:10, sy:9, keep:[[237, 182, 14], [229, 192, 8], [245, 172, 8], [206, 208, 14]]}); },
+    A2:() => tables('A2', {round:1, sx:11, sy:10}) + put(192, 190, .8, G.bar, 51) + put(214, 146, .9, G.ball) + man(207, 146, 0, 1) + man(219, 151, 3, 1),
+    B1:() => tables('B1', {only:p => p[0] < 398 && p[1] > 306, round:1, keep:[[351, 318, 14]]}) + put(349, 316, .95, G.pit) + put(376, 297, .85, G.bar) + man(343, 296, 4) + man(377, 289, 2),
+    B2:() => tables('B2', {keep:[[492, 312, 8], [486, 288, 7]]}) + put(494, 310, .8, G.gear) + put(486, 287, .7, G.bar) + man(453, 303, 1) + man(484, 296, 5),
+    B3:() => tables('B3', {sx:11, only:p => p[1] < 300}) + put(531, 320, .8, G.pot) + put(562, 320, .8, G.pot) + put(534, 288, .8, G.angel),
+    B4:() => tables('B4', {keep:[[608, 284, 9]]}) + put(608, 284, .8, G.bar) + man(622, 300, 0) + man(596, 296, 3),
+    B7:() => `<path class="wall" d="M${P([440, 198])}L${P([500, 198])}"/>` + seats('B7', [...span(9, i => [[459 + i * 5, 205], [459 + i * 5, 234]]), ...span(9, i => [[459 + i * 5, 164], [459 + i * 5, 192]])], 9.5) + put(509, 219, .9, G.stage(28, 'var(--t2)'), 90) + put(509, 178, .9, G.stage(28, 'var(--cdn)'), 90) + put(414, 233, .8, G.tree) + put(442, 226, .8, G.bar),
+    FE:() => put(708, 303, .85, G.queue) + put(708, 298, .85, G.queue) + man(679, 317, 2) + man(702, 311, 0) + man(690, 319, 4) + man(722, 292, 3),
     A4U:() => seats('A4U', span(4, i => [[174 + i * 3.6, 318 - i * 4.6], [190 + i * 3.6, 330 - i * 4.6]]), 8) + tables('A4U', {only:p => p[0] > 205, round:1}) + man(200, 337, 2),
     C1:() => tables('C1', {round:1, only:p => p[0] > 290}) + put(257, 325, .8, G.queue, 51) + man(282, 279, 0) + man(263, 299, 3) + put(239, 344, .8, G.angel),
     B1U:() => put(350, 318, .9, G.cloud) + put(396, 296, .9, G.cloud) + put(378, 292, .7, G.cloud) + put(362, 311, .85, G.angel) + put(394, 318, .85, G.angel) + put(343, 302, .85, G.angel) + put(398, 309, .75, G.angel),
@@ -180,21 +180,22 @@ const MAP = (() => {
   function sceneryMarkup() {
     const g = []; const x0 = -200, x1 = 1100, y0 = -90, y1 = 690; let a = '', b = '';
     for (let x = x0; x <= x1; x += 20) (x % 40 ? a += `M${P([x, y0])}V${Y(y1)}` : b += `M${P([x, y0])}V${Y(y1)}`);
-    for (let y = y0 + 10; y <= y1; y += 20) (y % 40 ? a += `M${P([x0, y])}H${X(x1)}` : b += `M${P([x0, y])}H${X(x1)}`);
+    for (let y = y0 - 2; y <= y1; y += 20) ((y - 8) % 40 ? a += `M${P([x0, y])}H${X(x1)}` : b += `M${P([x0, y])}H${X(x1)}`);
     g.push(`<path class="grid" d="${a}"/><path class="grid g2" d="${b}"/>`);
-    for (let i = 0; i < 18; i++) for (const y of [131, 461]) g.push(`<text class="g-t" x="${X(100 + i * 40)}" y="${Y(y) + 10}">${String.fromCharCode(65 + i)}</text>`);
-    for (let i = 0; i < 8; i++) for (const x of [87, 804]) g.push(`<text class="g-t" x="${X(x)}" y="${Y(180 + i * 40) + 10 + 80}">${8 - i}</text>`);
+    /* the same grid squares as on the real map: columns 11 to 45, rows C to Q, 20 metres each */
+    for (let i = 0; i < 18; i++) for (const y of [131, 461]) g.push(`<text class="g-t" x="${X(110 + i * 40)}" y="${Y(y) + 10}">${11 + i * 2}</text>`);
+    for (let i = 0; i < 8; i++) for (const x of [87, 804]) g.push(`<text class="g-t" x="${X(x)}" y="${Y(158 + i * 40) + 10}">${String.fromCharCode(81 - i * 2)}</text>`);
     for (const [n, p] of D.YARDS) g.push(`<path class="yard" d="${polyD(p)}"/>`);
-    g.push(`<path class="road" d="M${P([60, 372])}Q${P([84, 330])} ${P([112, 268])}T${P([196, 122])}"/><path class="road-l" d="M${P([60, 372])}Q${P([84, 330])} ${P([112, 268])}T${P([196, 122])}"/>`);
+    g.push(`<path class="road" d="M${P([60, 372])}Q${P([84, 330])} ${P([104, 262])}T${P([160, 122])}"/><path class="road-l" d="M${P([60, 372])}Q${P([84, 330])} ${P([104, 262])}T${P([160, 122])}"/>`);
     const rx = 400, rw = 246, ry = 418, rh = 36, oval = `<rect x="${X(rx)}" y="${Y(ry)}" width="${rw * K}" height="${rh * K}" rx="${rh * K / 2}"/>`;   // Model Citizens get a model railway
     g.push(`<g class="rail-bed">${oval}</g><g class="rail-tie">${oval}</g><g class="rail">${oval}</g>`);
     g.push(`<text class="motto" x="${X(523)}" y="${Y(396)}">Model Citizens</text>` + put(480, 417, 1, G.train) + put(622, 388, .8, G.tree) + put(425, 394, .7, G.tree));
     for (const [x, y, s] of [[118, 330, 1], [108, 350, .8], [130, 300, 1.1], [150, 268, .9], [92, 410, 1], [112, 437, .9], [170, 425, 1], [318, 164, 1], [334, 152, .8], [346, 184, .9], [350, 236, 1], [398, 186, .9], [420, 160, .8], [540, 182, 1], [560, 200, .8], [548, 214, .9], [600, 210, .9], [640, 226, 1], [672, 236, .85], [690, 214, 1], [752, 270, .9], [768, 250, 1], [745, 226, .8], [776, 345, .9], [764, 360, .7], [380, 384, .9], [664, 424, 1], [680, 402, .8], [368, 428, .8]]) g.push(put(x, y, s, G.tree));
     for (const [x, y] of [[386, 370], [600, 370], [738, 286], [140, 232]]) g.push(put(x, y, 1, G.lamp));
-    g.push(put(374, 172, 1, G.tower), put(508, 247, 1, G.truck('#FF8A3D')), put(576, 240, 1.05, G.truck('#22C47A')), put(664, 374, 1, G.lorry));
+    g.push(put(374, 172, 1, G.tower), put(436, 264, 1, G.truck('#FF8A3D')), put(433, 250, 1.05, G.truck('#22C47A')), put(664, 374, 1, G.lorry));
     { const [x, y, w, h] = WALL, r = (a, b, c, d, f, q = 1.4) => `<rect class="ln" x="${X(a)}" y="${Y(b)}" width="${c * K}" height="${d * K}" rx="${q * K}" style="fill:${f}"/>`;      // the frame; the picture itself is #wall
       g.push(`<ellipse class="shd" cx="${X(x + w / 2)}" cy="${Y(y - h - 6.4)}" rx="${w * K * .46}" ry="${1.6 * K}"/>` + r(x + 8, y - h, 2.4, 6.6, '#AEB9D2', .4) + r(x + w - 10.4, y - h, 2.4, 6.6, '#AEB9D2', .4) + r(x - 1.6, y + 1.6, w + 3.2, h + 3.2, '#1E2640', 2) + r(x + w / 2 - 15, y + 7.4, 30, 7, 'var(--sun)', 1.6) + `<text x="${X(x + w / 2)}" y="${Y(y + 2.2)}" text-anchor="middle" font-size="${4.6 * K}" class="tiny">PIXELPINGS</text>` + man(x - 5, y - h - 5, 1, 1) + man(x + w + 4, y - h - 5.6, 4)); }
-    [[501, 243, 0], [518, 243, 2], [566, 235, 5], [571, 234, 0], [744, 306, 1], [750, 298, 0], [757, 312, 4], [742, 318, 3], [338, 222, 4], [160, 280, 2], [392, 250, 5]].forEach(p => g.push(man(p[0], p[1], p[2], p[0] % 2)));
+    [[447, 263, 0], [450, 249, 2], [444, 252, 5], [566, 232, 0], [744, 306, 1], [750, 298, 0], [757, 312, 4], [742, 318, 3], [338, 222, 4], [160, 280, 2], [392, 250, 5]].forEach(p => g.push(man(p[0], p[1], p[2], p[0] % 2)));
     return g.join('');
   }
 
@@ -239,6 +240,8 @@ const MAP = (() => {
     else { const v = (D.MODELS[w.model] || {}).v, who = CROWD.of(id);
       h += `<g class="sw">${CROWD.body(who, CROWD.COL[v] || '#C6D0E4', w.dead ? 'dead' : w.on === false ? 'nap' : 'ok', {cyber:S.cy.on[id]})}</g><circle class="ol dot" cx="25" cy="-11" r="6"/>`;
       if (w.ap) h += `<g class="ap" transform="translate(-20 17)"><rect class="ol th" x="-11" y="-9" width="${w.ap > 9 ? 30 : 25}" height="15" rx="7.5" style="fill:#fff"/><path class="arc" d="M-7.4-2.4q3.4-3.4 6.8 0M-5.6-.2q1.6-1.6 3.2 0"/><circle cx="-4" cy="2" r="1.2"/><text x="${w.ap > 9 ? 9 : 6.6}" y="2.6">${+w.ap}</text></g>`;
+      if (X2.cam != null) h += `<g class="cam ${X2.cam ? 'live' : 'off'}" transform="translate(-27 -15)"><path class="ol th" d="M8-3l8-5v13L8 0z" style="fill:#8FA0C4"/><rect class="ol th" x="-10" y="-8" width="19" height="14" rx="3.5" style="fill:#33405F"/><circle class="rec" cx="-3.5" cy="-1" r="3.2"/></g>`;
+      if (X2.ant != null) h += `<g class="dect ${X2.ant ? 'live' : 'off'}" transform="translate(-25 -14)"><path d="M-6-7a8.6 8.6 0 0 0 0 11M6-7a8.6 8.6 0 0 1 0 11" class="w"/><path class="ol nf th" d="M0-1v9"/><circle class="ol th" cy="-2" r="4" style="fill:var(--sun)"/></g>`;
       if (w.hard) h += '<path class="ol th" d="M20 5l7 2.4v5q0 5.6-7 8.4-7-2.8-7-8.4v-5z" style="fill:var(--ok)"/><path d="M16.8 12.6l2.6 2.6 4-4.6" style="fill:none;stroke:#fff;stroke-width:2.2"/>'; }
     if (X2.job) h += `<g transform="translate(0 ${w ? -23 : -16})">${worker(X2.job)}</g>`;
     if (X2.tk) h += bubble(X2.job ? 18 : -6, w ? -29 : -26, X2.tk > 1 ? X2.tk : '!');
@@ -308,7 +311,7 @@ const MAP = (() => {
     const here = Object.values(D.SPOTS).filter(s => s.lvl === lvl), list = Object.values(D.SPOTS).map(s => { const far = s.lvl !== lvl; let off;
       if (far) { let b = null, bd = 16; for (const o of here) { const d = nd(o.at, s.at); if (d < bd) { bd = d; b = o; } }   // step aside for the marker on this floor
         if (b) { const d = bd || 1; off = bd < 1 ? [30, -24] : [Math.round((s.at[0] - b.at[0]) / d * 34), Math.round(-(s.at[1] - b.at[1]) / d * 34)]; } }
-      return add('spot', s.id, s.at, spotClass(s.id), spotAria(s.id), spotMarkup(s.id, {open:Q.isOpen(s.hall), job:jobs[s.id], tk:tk[s.id]}), {off, far}); });
+      return add('spot', s.id, s.at, spotClass(s.id), spotAria(s.id), spotMarkup(s.id, {open:Q.isOpen(s.hall), job:jobs[s.id], tk:tk[s.id], cam:S.voc && S.voc.st[s.id] ? Q.stream(s.id) : null, ant:S.poc && S.poc.at[s.id] ? Q.dect(s.id) : null}), {off, far}); });
     const far = list.filter((_, i) => nodes[i].far), near = list.filter((_, i) => !nodes[i].far);
     sync('far', far); sync('nodes', near);
     sync('cores', [...Object.keys(D.CORES).map(c => add('core', c, at(c), coreClass(c), `${D.CORES[c].n}, ${S.cores[c] ? 'running' : c === 'cw' && S.fb === 1 ? 'the Fritten!Box stands in for it' : 'not installed yet'}`, coreMarkup(c), {r:D.CORES[c].edge ? 74 : 42, big:1, pop:D.CORES[c].edge})),
@@ -347,19 +350,21 @@ const MAP = (() => {
       svg.classList.toggle('names', k * K >= 2.55); svg.classList.toggle('subs', k * K >= 1.7); } }
   const paint = () => { if (!raf) raf = requestAnimationFrame(apply); };
   /* The part of the screen no panel covers: HUD on top, drawers beside it on desktop, sheet and tab bar below on phones. */
-  function free() { const r = {l:0, t:70, r:size.w, b:size.h};
+  function free(calmly) { const r = {l:0, t:70, r:size.w, b:size.h};
     for (const id of ['left', 'panel', 'tabbar']) { const e = document.getElementById(id); if (!e || e.hidden) continue; const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) continue; const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
       const x = b.left - size.l, y = b.top - size.t, x2 = x + b.width, y2 = y + b.height; if (x2 <= 0 || x >= size.w || y >= size.h || y2 <= 0) continue;
-      if (b.width > size.w * .7) { if (y > size.h * .25) r.b = Math.min(r.b, y); } else if (x2 < size.w / 2) r.l = Math.max(r.l, x2); else if (x > size.w / 2) r.r = Math.min(r.r, x); }
+      if (b.width > size.w * .7) { if (y > size.h * .25) r.b = Math.min(r.b, y); } else if (x + x2 < size.w) r.l = Math.max(r.l, x2); else r.r = Math.min(r.r, x); }
     const mc = document.getElementById('mapctl'), mb = mc && mc.getBoundingClientRect(); if (mb && mb.height && mb.top - size.t > size.h * .5) r.b = Math.min(r.b, mb.top - size.t);
+    if (calmly && size.w > 900 && size.h >= 500) { r.b = Math.min(r.b, size.h - 196); return r; }   // the card below comes and goes, the overview stays where it is
+    if (calmly && size.h < 500 && size.w > size.h) { r.l += Math.min(330, size.w * .42); return r; }
     const nw = document.getElementById('now'), nb = nw && !nw.hidden && nw.getBoundingClientRect(); if (nb && nb.height && nb.top - size.t > size.h * .45) { if (size.h < 500 && size.w > size.h) r.l = Math.max(r.l, nb.right - size.l); else r.b = Math.min(r.b, nb.top - size.t); }
-    if (r.r - r.l < 240) { r.l = 0; r.r = size.w; } return r; }
+    if (r.r - r.l < 120) { r.l = 0; r.r = size.w; } return r; }
   const fitK = (f, b, pad = 10) => Math.min((f.r - f.l - pad * 2) / ((b.x1 - b.x0) * K), (f.b - f.t - pad * 2) / ((b.y1 - b.y0) * K));
   const kMin = () => Math.min(fitK({l:0, t:70, r:size.w, b:size.h}, BOX) * .55, .4), kMax = 2.4;
   function bound(v) { v.k = clamp(v.k, kMin(), kMax); const mx = size.w * .42, my = size.h * .42;
     v.x = clamp(v.x, mx - X(BOX.x1) * v.k, size.w - mx - X(BOX.x0) * v.k); v.y = clamp(v.y, my - Y(BOX.y0) * v.k, size.h - my - Y(BOX.y1) * v.k); return v; }
   function show(b, f, k) { const cx = (X(b.x0) + X(b.x1)) / 2, cy = (Y(b.y0) + Y(b.y1)) / 2; return bound({k, x:(f.l + f.r) / 2 - cx * k, y:(f.t + f.b) / 2 - cy * k}); }
-  function home() { const f = free(), phone = size.w <= 760 && size.h > size.w;
+  function home() { const f = free(true), phone = size.w <= 760 && size.h > size.w;
     if (!phone && size.h >= 500) return show(BOX, f, fitK(f, BOX));
     const b = {x0:94, x1:362, y0:134, y1:460}, k = phone ? (f.r - f.l) / ((b.x1 - b.x0) * K) : Math.max(.38, fitK(f, BOX)), v = show(b, f, k), tall = (b.y1 - b.y0) * K * k;
     if (!phone) v.x = f.l + 14 - X(b.x0) * k;
@@ -371,6 +376,13 @@ const MAP = (() => {
     anim = requestAnimationFrame(step); }
   function zoomAt(f, px, py, ms) { const k = clamp(view.k * f, kMin(), kMax), r = k / view.k, to = {k, x:px - (px - view.x) * r, y:py - (py - view.y) * r}; moved = true;
     if (ms) return fly(to, ms); cancelAnimationFrame(anim); Object.assign(view, bound(to)); paint(); }
+  /* Slide just far enough that this place is not under a panel, a card or a thumb. */
+  function reveal(t, id) { if (!svg) return; const o = {spot:D.SPOTS, core:D.CORES, hall:D.HALLS}[t], n = o && o[id]; if (!n || n.lvl != null && t !== 'core' && n.lvl !== lvl) return; let q = t === 'core' ? at(id) : n.at;
+    if (t === 'hall') { const xs = n.poly.map(p => p[0]), ys = n.poly.map(p => p[1]); q = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; } if (!q) return;
+    const f = free(), px = view.x + X(q[0]) * view.k, py = view.y + Y(q[1]) * view.k, mx = Math.min(56, (f.r - f.l) / 2), mt = Math.min(72, (f.b - f.t) / 2), mb = Math.min(48, (f.b - f.t) / 2);
+    const dx = clamp(px, f.l + mx, f.r - mx) - px, dy = clamp(py, f.t + mt, f.b - mb) - py; if (Math.abs(dx) > 1 || Math.abs(dy) > 1) fly({k:view.k, x:view.x + dx, y:view.y + dy}, 320); }
+  let settled = '';
+  function settle(sel) { const k = sel ? sel.type + ':' + sel.id : ''; if (k === settled) return; settled = k; setTimeout(() => { if (k !== settled || !svg) return; if (sel) reveal(sel.type, sel.id); else if (!moved && (size.w > 900 || size.w > size.h)) fly(home()); }, 30); }
   function focus(type, id) { let p, b;
     if (type === 'spot' && D.SPOTS[id]) { const s = D.SPOTS[id]; if (s.lvl !== lvl) level(s.lvl); p = s.at; }
     else if (type === 'core' && D.CORES[id]) p = at(id);
@@ -451,8 +463,8 @@ const MAP = (() => {
   function screen(t, id) { const o = {spot:D.SPOTS, core:D.CORES, hall:D.HALLS}[t], n = o && o[id]; if (!n || !svg || (t !== 'core' && n.lvl !== lvl)) return null; const x = size.l + view.x + X(n.at[0]) * view.k, y = size.t + view.y + Y(n.at[1]) * view.k; return x < 0 || y < 0 || x > size.w || y > size.h ? null : [x, y]; }
   /* the coach's finger */
   let pointed = '';
-  function point(t, id) { const k = t ? t + ':' + id : ''; if (k === pointed || !svg) return; pointed = k; const o = t && {spot:D.SPOTS, core:D.CORES}[t], n = o && o[id]; if (n && n.lvl !== lvl) level(n.lvl);
+  function point(t, id) { const k = t ? t + ':' + id : ''; if (k === pointed || !svg) return; pointed = k; const o = t && {spot:D.SPOTS, core:D.CORES}[t], n = o && o[id]; if (n && n.lvl != null && n.lvl !== lvl) level(n.lvl); if (n) setTimeout(() => pointed === k && reveal(t, id), 60);
     sync('hand', n ? [{k:'hand', html:`<g class="ns"><circle class="p-r" r="30"/><g transform="translate(0 ${t === 'core' ? -44 : -34})"><path class="p-a ol" d="M-9-26H9V-10H18L0 8-18-10H-9z"/></g></g>`, a:{class:'point', transform:`translate(${P(n.at)})`}}] : []); }
   function linking(id) { linkFrom = id || null; valid = linkFrom ? new Set((Q.targets(id) || []).map(t => t.b)) : null; if (!svg) return; svg.classList.toggle('linking', !!linkFrom); draw(); }
-  return {wallLoad, wallLive:() => wallLive, init, draw, tick, screen, point, focus, level, zoom, linking, home:() => { moved = false; fly(home()); }};
+  return {wallLoad, wallLive:() => wallLive, init, draw, tick, screen, point, focus, settle, level, zoom, linking, home:() => { moved = false; fly(home()); }};
 })();

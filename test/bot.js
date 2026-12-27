@@ -1,7 +1,7 @@
 /* Headless player: node test/bot.js SEED good|normal|lazy|awful [v|pace] [save files prefix]. Plays a whole game through ACT, minis are rolled by skill. */
 const fs = require('fs'), vm = require('vm'), path = require('path'), root = path.join(__dirname, '..', 'src');
 const seed = +process.argv[2] || 1, skill = process.argv[3] || 'good', verbose = process.argv[4] === 'v', saves = process.argv[5];
-const src = ['data', 'content', 'more', 'again', 'story', 'engine','life'].filter(f => { try { new vm.Script(fs.readFileSync(`${root}/${f}.js`, 'utf8')); return true; } catch (e) { return false; } }).map(f => fs.readFileSync(`${root}/${f}.js`, 'utf8')).join('\n') + '\n;this.X={D,C,G,Q,ACT,get S(){return S},get R(){return R},newGame,sane,who,INCT,save}';
+const src = ['data', 'content', 'more', 'again', 'story', 'engine', 'life', 'teams', 'friends'].filter(f => { try { new vm.Script(fs.readFileSync(`${root}/${f}.js`, 'utf8')); return true; } catch (e) { return false; } }).map(f => fs.readFileSync(`${root}/${f}.js`, 'utf8')).join('\n') + '\n;this.X={D,C,G,Q,ACT,get S(){return S},get R(){return R},newGame,sane,who,INCT,save}';
 const mem = {}, ls = {getItem:k => mem[k] ?? null, setItem:(k, v) => { mem[k] = String(v); }}, ctx = {console, localStorage:ls}; const X = vm.runInNewContext(src + '\n;this.X', ctx), {D, G, Q, ACT} = X, errs = {}, ev = {};
 let rs = seed * 7919; const rnd = () => (rs = (rs * 16807 + 11) % 2147483647) / 2147483647, good = skill === 'good', lazy = skill === 'lazy', awful = skill === 'awful', normal = skill === 'normal';
 const PC = {}, short = {mate:0, food:0}; let lastNew = 9;
@@ -39,6 +39,8 @@ function turn() {
           let v = (core ? 6 : 3) + (['ok', 'other', 'dirty'].includes(r.known) ? 3 : -1) - (off ? 5 : 0) + (sp >= s.w * 1.5 ? 2 : 0) - (r.via === 'drum' ? 2 : 0) - (sp === 100 && s.id !== 'yol' ? 3 : 0) - (core ? 0 : Q.chain(t.b).length * 1.2) - (sp === 1 ? 4 : 0); if (!good) v += rnd() * 4; if (!best || v > best.v) best = {v, b:t.b, o:{via:r.via, pair:r.pair, speed:sp}}; } if (best) a('link', s.id, best.b, best.o); }
       if (w.built && w.ap < s.ap && !busy('ap', s.id)) { const m = D.MODELS[w.model], n = Math.min(s.ap, w.ap + Q.left('ap'), m.poe || Q.feeder(s.hall, 1) ? 99 : w.ap + Q.left('inj')); if (n > w.ap) a('ap', s.id, n); }
       if ((good || normal && rnd() < .5 || lazy && rnd() < .12) && w.built && !w.hard && D.MODELS[w.model].hard && Q.online(s.id) && !busy('harden', s.id)) a('harden', s.id); }
+    if (!lz && S.t > 45) { for (const id in D.STAGES) if (Q.online(id) && !S.voc.st[id] && !busy('rack', id)) a('rack', id); if (Object.keys(S.poc.at).length < 6 && !busy2('dect') && Q.dectNext().length) a('dect'); }
+    if (!lz && S.fav.day !== S.day && S.mate > 8) { const f = Q.friendsUp().filter(id => !Q.friendWhy(id)); if (f.length) a('favour', f[S.day % f.length]); }
     if (good) for (const p of S.pairs) if (S.jobs.length < 8 && p.st === '?' && !p.used && Q.isOpen(p.hall) && Object.values(D.SPOTS).some(s => s.hall === p.hall && !Q.online(s.id)) && !busy('trace', p.id)) a('trace', p.id);
   }
   for (const t of S.tickets) if (t.state === 'open' && !(lazy && S.t - t.start < 3) && !(awful && rnd() < .97)) { if (t.kind === 'choice') a('ticket', t.id, good ? 0 : Math.floor(rnd() * t.opts.length)); else if (t.kind === 'vlan') { if (t.spots.every(Q.online) && !S.jobs.some(j => j.vid === t.vid)) a('tagPath', t.vid); } else if (Q.online(t.spots[0])) ACT.ticket(t.id, 'do'); }
