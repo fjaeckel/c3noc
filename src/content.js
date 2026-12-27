@@ -284,6 +284,10 @@ CHAT: [
 {ph:'tear',t:'We count optics. We count again. We get a different number, and we like the first one better.'},
 {ph:'tear',t:'A visitor asks why the wifi is gone. The access point is under my arm.'},
 {ph:'tear',t:'Gaffer tape remembers everything.'},
+{ph:'tear',t:'Storage hall: Netzwerg has rejected a box because it was “emotionally a different box”.'},
+{ph:'tear',t:'Kassiopeia has been counting power cords since nine. The shell says: DO NOT TALK TO ME.'},
+{ph:'tear',t:'Black clasp, short range. Blue clasp, long range. No clasp: somebody stood on it.'},
+{ph:'tear',t:'An angel at the storage hall asks if the c3lounge is already open. It never closed.'},
 {ph:'tear',t:'Heaven is still sending angels at 4 in the morning. We do not deserve Heaven.'},
 {ph:'tear',t:'We found Steve’s other end. It was not connected to anything.'},
 {ph:'tear',t:'Last crate, last beer, and somebody already says “next year”.'},
@@ -325,7 +329,7 @@ HELP: [
 {h:'VLANs go all the way', p:'A VLAN is a private network for one team. It works only if every switch on the way from the core to the team carries it, and Purrs do that by themselves once EVPN runs. Miss one in the middle and everything behind it is cut off. You can tag exactly the path, which takes a crew some time, or tag it everywhere in an instant. The second way is quick, but then one loop in that VLAN is felt in every hall. Small switches forget VLANs after the fourth, and the one from someone’s bag knows none. If you move an uplink, check the VLANs again.'},
 {h:'Wifi and power', p:'Access points get data and power through the same cable. That is power over ethernet, or PoE. A Purr does it for its whole hall and the halls next door. A Disco or a Hippie only does it for its own spot. Everywhere else each access point needs a power injector, and you have only a few. The wifi is IPv6-mostly: old addresses are reached through NAT64, so keep that running, along with DHCP and DNS. RADIUS lets people into the encrypted wifi with any name and any password. That is on purpose.'},
 {h:'Loops and hardening', p:'If someone plugs a cable into the network twice, packets run in circles and a whole hall drowns in its own echo. Others bring a router that hands out wrong addresses, or a laptop that thinks it is the gateway. Hardening a switch turns on loop protection, DHCP snooping and RA guard: the port of the culprit goes off and the rest of the hall never notices. It takes a little time for each switch. The one from someone’s bag cannot be hardened. Do it before the doors open.'},
-{h:'Teardown', p:'The event ends on 30 December at 18:00 and the truck leaves on 31 December at 08:00. Pack the leaves first: the switches at the ends of the chains. If you pull one in the middle, everything behind it goes dark. Some places still work at night: stage “access”, the lounge bar, the angel kitchen, CERT and Heaven keep their network until they are done. The gear is borrowed, so what misses the truck counts against you. Save some vouchers and beer for this night. You will need both.'},
+{h:'Teardown', p:'The event ends on 30 December at 18:00 and the truck leaves on 31 December at 08:00. Pack the leaves first: the switches at the ends of the chains. If you pull one in the middle, everything behind it goes dark. Some places still work at night: stage “access”, the lounge bar, the angel kitchen, CERT and Heaven keep their network until they are done. Whatever you pack lands in the storage hall, where it has to be counted, sorted into the right box and strapped to pallets. That goes on by itself, but faster if you help. The gear is borrowed, so what misses the truck counts against you. And afterwards everybody goes to the c3lounge. Save some vouchers and beer for this night. You will need both.'},
 ],
 
 REVIEW: {
@@ -347,7 +351,8 @@ lines:[
  s=>`Tickets solved: ${(s&&s.solved)||0}. Tickets missed: ${(s&&s.missed)||0}. Toasters online: we do not talk about it.`,
  s=>`Loops plugged in by visitors: ${(s&&s.loops)||0}. Loops plugged in by us: no comment.`,
  s=>`Fiber pairs traced: ${(s&&s.traced)||0}. Labels we believe now: none.`,
- s=>s&&s.lost?`Pieces of gear that missed the truck: ${s.lost}. If you find one, it blinks.`:'Pieces of gear that missed the truck: none. The loan pool cannot believe it.'],
+ s=>s&&s.lost?`Pieces of gear that missed the truck: ${s.lost}. If you find one, it blinks.`:'Pieces of gear that missed the truck: none. The loan pool cannot believe it.',
+ s=>`Pieces counted and sorted in the storage hall: ${(s&&s.counted)||0}. Optics missing: one. We know who has it.`],
 thanks:'Thank you to every angel who carried, crimped, climbed, cooked and cared. All of this was you.',
 },
 

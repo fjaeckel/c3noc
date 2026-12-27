@@ -33,8 +33,8 @@ function makePairs() {
 }
 /* every field of a game with its starting value: a new field goes in here, and old saves get it from here too */
 const blank = seed => ({v:VERSION, seed, rng:seed | 0, seq:0, t:D.T0, phase:'build', speed:1, mood:70, angels:[], vou:D.START.vou, mate:D.START.mate, beer:D.START.beer, jobs:[], fb:0, evpn:0, cores:{}, paths:{}, ups:{}, sw:{}, links:[], pairs:[], svc:{}, vlans:{}, tickets:[], inc:[],
-    stats:{peak:0, peakAt:0, solved:0, missed:0, loops:0, traced:0, moodSum:0, moodN:0, appPeak:0, tb:0, lost:0, thirsty:0, work:0, shifts:0, early:0, packed:0, fixed:0, handy:0, perfect:0, mateDry:0, foodDry:0, crises:0, broke:0, slept:0, showers:0, sips:0, six:0, runs:0, dishes:0, beats:0, goals:0, given:0, allnight:0, rec:0, black:0, calls:0, pulled:0, minis:{}}, log:[], adj:{}, px:{}, tp:{}, ax:{}, loads:[], hist:[], plan:[], iplan:[], hole:{}, day:0, last:D.T0,
-    me:{energy:85, jit:0, woke:D.T0 - 1, ate:D.T0 - 1, shw:0, meals:0, slept:6}, crew:{}, off:{}, offer:{t:0, ids:[]}, flags:{}, seen:{}, visit:null, nextVisit:D.T0 + .4, owed:0, dry:{mate:0, food:0, mst:0, fst:0}, rot:{}, daily:{run:0, dish:0, beg:0, loan:0}, sleep:0, nap:0, skip:0, pend:null, stk:{}, cy:{n:1, found:0, loose:[], on:{}, next:D.T0 + .5}, shirts:null, papers:[], voc:{st:{}, dark:{}, tape:{}}, poc:{at:{}, tape:{}, quiet:0}, fav:{day:-1, next:0, on:{}, met:{}}, goals:null, morning:null});
+    stats:{peak:0, peakAt:0, solved:0, missed:0, loops:0, traced:0, moodSum:0, moodN:0, appPeak:0, tb:0, lost:0, thirsty:0, work:0, shifts:0, early:0, packed:0, fixed:0, handy:0, perfect:0, mateDry:0, foodDry:0, crises:0, broke:0, slept:0, showers:0, sips:0, six:0, runs:0, dishes:0, beats:0, goals:0, given:0, allnight:0, rec:0, black:0, calls:0, pulled:0, counted:0, minis:{}}, log:[], adj:{}, px:{}, tp:{}, ax:{}, loads:[], hist:[], plan:[], iplan:[], hole:{}, day:0, last:D.T0,
+    me:{energy:85, jit:0, woke:D.T0 - 1, ate:D.T0 - 1, shw:0, meals:0, slept:6}, crew:{}, off:{}, offer:{t:0, ids:[]}, flags:{}, seen:{}, visit:null, nextVisit:D.T0 + .4, owed:0, dry:{mate:0, food:0, mst:0, fst:0}, rot:{}, daily:{run:0, dish:0, beg:0, loan:0}, sleep:0, nap:0, skip:0, pend:null, stk:{}, cy:{n:1, found:0, loose:[], on:{}, next:D.T0 + .5}, shirts:null, papers:[], voc:{st:{}, dark:{}, tape:{}}, poc:{at:{}, tape:{}, quiet:0}, fav:{day:-1, next:0, on:{}, met:{}}, dep:{wait:0, ok:0, strap:0}, party:{n:0, bye:0, done:0, say:-1}, goals:null, morning:null});
 function newGame(seed) {
   seed = +seed | 0; S = blank(seed);
   S.pairs = makePairs();
@@ -67,7 +67,7 @@ function repair(x) {
   if (![0, 1, 2].includes(x.fb)) x.fb = o(x.ups) && Object.keys(x.ups).length ? 2 : o(x.cores) && Object.keys(x.cores).length || o(x.sw) && Object.keys(x.sw).length ? 1 : 0;
   if (![0, 1].includes(x.evpn)) x.evpn = o(x.vlans) && Object.keys(x.vlans).length ? 1 : 0;
   const b = blank(num(x.seed) ? x.seed : 1), fill = (a, d) => { for (const k in d) if (d[k] === null ? a[k] === undefined : kindOf(a[k]) !== kindOf(d[k])) a[k] = d[k]; };
-  const lostPairs = !Array.isArray(x.pairs) || !x.pairs.length, fresh = ['day', 'rng'].filter(k => !num(x[k])); const noTeams = !o(x.voc); fill(x, b); for (const k of ['stats', 'me', 'dry', 'daily', 'cy', 'offer', 'voc', 'poc', 'fav']) fill(x[k], b[k]);
+  const lostPairs = !Array.isArray(x.pairs) || !x.pairs.length, fresh = ['day', 'rng'].filter(k => !num(x[k])); const noTeams = !o(x.voc); if (x.phase === 'over') { if (!o(x.party)) x.party = {done:1}; if (!o(x.dep)) x.dep = {ok:(x.stats || {}).packed}; } fill(x, b); for (const k of ['stats', 'me', 'dry', 'daily', 'cy', 'offer', 'voc', 'poc', 'fav', 'dep', 'party']) fill(x[k], b[k]);
   if (noTeams) for (let t = Math.max(x.t + 4, 62); t < D.CLOSE - 4; t += 19) x.iplan.push(['pulled', t]);   // games from before people pulled cables
   x.t = clampN(x.t, D.T0, D.TRUCK + 1); if (!['build', 'event', 'tear', 'over'].includes(x.phase)) x.phase = x.t < D.OPEN ? 'build' : x.t < D.CLOSE ? 'event' : 'tear'; if (![0, 1, 2, 4].includes(x.speed)) x.speed = 1; if (fresh.includes('day')) x.day = clampN(Math.floor((x.t - 9) / 24), 0, 10); if (fresh.includes('rng')) x.rng = Math.floor(x.t * 1000);
   for (const k of ['vou', 'mate', 'beer', 'owed']) x[k] = Math.max(0, x[k]); x.mood = clampN(x.mood, 0, 100); x.me.energy = clampN(x.me.energy, 0, 100);
@@ -95,6 +95,7 @@ function sane(x) {
   const o = v => v && typeof v === 'object' && !Array.isArray(v), a = Array.isArray, num = Number.isFinite;
   if (!o(x) || x.v !== VERSION || !['build','event','tear','over'].includes(x.phase) || ![0, 1, 2].includes(x.fb) || ![0, 1].includes(x.evpn) || ![x.t, x.rng, x.seq, x.mood, x.vou, x.mate, x.beer, x.day, x.speed].every(num)) return false;
   if (!['cores','paths','ups','sw','svc','vlans','stats','adj','px','tp','ax','hole','me','crew','off','offer','flags','seen','dry','daily','stk','goals','cy'].every(k => o(x[k])) || !a(x.cy.loose) || !o(x.cy.on) || ![x.cy.n, x.cy.found, x.cy.next].every(num) || !Object.values(x.cy.on).every(num) || !x.cy.loose.every(c => o(c) && [c.x, c.y, c.r, c.id].every(num)) || !['angels','jobs','links','pairs','tickets','inc','log','loads','hist','plan','iplan','papers'].every(k => a(x[k]))) return false;
+  if (![x.dep, x.party].every(o) || ![x.dep.wait, x.dep.ok, x.dep.strap, x.party.bye, x.party.done, x.party.say].every(num) || !PARTY[x.party.n]) return false;
   if (![x.voc, x.poc].every(v => o(v) && o(v.tape)) || !o(x.voc.st) || !o(x.voc.dark) || !o(x.poc.at) || !Object.keys(x.voc.st).every(k => D.STAGES[k]) || !Object.keys(x.poc.at).every(k => D.DECT.includes(k))) return false;
   if (!o(x.fav) || ![x.fav.day, x.fav.next].every(num) || ![x.fav.on, x.fav.met].every(m => o(m) && Object.keys(m).every(k => D.FRIENDS[k] && num(m[k])))) return false;
   const end = b => D.SPOTS[b] || b === 'cw' || b === 'ce', tpl = id => C.TICKETS.some(t => t.id === id);
@@ -260,22 +261,22 @@ const Q = {
       const bad = Object.values(D.SPOTS).map(s => ({s, v:Q.quality(s.id) * (R.cov[s.id] || 0)})).filter(x => x.v < .85).sort((a, b) => a.v - b.v).slice(0, 6);
       for (const {s} of bad) L.push({k:'fix-' + s.id, done:false, text:`${s.n}: ${Q.why(s.id) || 'Not at its best.'}`, spot:s.id}); if (!bad.length) L.push({k:'calm', done:true, text:'Everything is up. Do not say it out loud.'});
     } else if (S.phase === 'tear') {
-      add('tear', Q.gear().out === 0); for (const h in D.HALLS) { const ss = Object.keys(S.sw).filter(x => D.SPOTS[x].hall === h); if (!ss.length) continue; const k = ss.map(x => D.SPOTS[x].keep || 0).filter(x => x > S.t); L.push({k:'strip-' + h, done:false, text:`${hallN(h)}: ${ss.length} ${ss.length > 1 ? 'switches' : 'switch'} to pack${k.length ? `, one is needed until ${clockOf(Math.max(...k))}` : ''}`, hall:h, spot:ss[0]}); }
+      add('tear', Q.gear().out === 0); if (S.dep.wait) L.push({k:'sort', done:false, text:`The storage hall: ${S.dep.wait} pieces to count and sort`}); for (const h in D.HALLS) { const ss = Object.keys(S.sw).filter(x => D.SPOTS[x].hall === h); if (!ss.length) continue; const k = ss.map(x => D.SPOTS[x].keep || 0).filter(x => x > S.t); L.push({k:'strip-' + h, done:false, text:`${hallN(h)}: ${ss.length} ${ss.length > 1 ? 'switches' : 'switch'} to pack${k.length ? `, one is needed until ${clockOf(Math.max(...k))}` : ''}`, hall:h, spot:ss[0]}); }
     }
     return L;
   },
   gear() { const sw = Object.values(S.sw), out = sw.length + sw.reduce((a, w) => a + w.ap + (w.inj || 0), 0) + S.links.length + S.links.filter(l => l.via === 'drum').length + ['cw', 'ce'].filter(c => S.cores[c]).length; return {out, packed:S.stats.packed, total:out + S.stats.packed}; },
   score() {
-    const s = S.stats, h = S.shirts, net = s.moodN ? s.moodSum / s.moodN : 0, given = h ? Object.keys(h.given).length : 0, tk = s.solved + s.missed ? s.solved / (s.solved + s.missed) : 0, g = Q.gear(), back = g.total ? g.packed / g.total : 0, drink = s.work ? 1 - s.thirsty / s.work : 1;
+    const s = S.stats, h = S.shirts, net = s.moodN ? s.moodSum / s.moodN : 0, given = h ? Object.keys(h.given).length : 0, tk = s.solved + s.missed ? s.solved / (s.solved + s.missed) : 0, g = Q.gear(), back = g.total ? (g.packed * .6 + Math.min(S.dep.ok, g.packed) * .4) / g.total : 0, drink = s.work ? 1 - s.thirsty / s.work : 1;
     const rows = [{n:'The network during the event', v:Math.round(clampN((net - .66) / .31, 0, 1) * 40), max:40, note:`${Math.round(net * 100)} % of what people needed`}, {n:'Tickets', v:Math.round(clampN((tk - .4) / .56, 0, 1) * 20), max:20, note:`${s.solved} solved, ${s.missed} missed`}, {n:'Mood', v:Math.round(S.mood * .1), max:10, note:`${Math.round(S.mood)} of 100 at the end`},
-      {n:'Gear back on the truck', v:Math.round(back * 10), max:10, note:g.out ? `${g.out} pieces stayed behind` : 'Everything came home'}, {n:'Fed and watered', v:Math.round(clampN(1 - (s.mateDry + s.foodDry) / 40, 0, 1) * 6 + clampN(drink, 0, 1) * 4), max:10, note:s.mateDry + s.foodDry > 1 ? `${Math.round(s.mateDry)} hours without mate, ${Math.round(s.foodDry)} without food` : 'Nobody went thirsty or hungry'},
+      {n:'Gear back on the truck', v:Math.round(back * 10), max:10, note:g.out ? `${g.out} pieces stayed behind` : uncounted() + S.dep.wait ? `All there, but ${uncounted() + S.dep.wait} pieces were never counted` : 'Everything came home, counted and in the right box'}, {n:'Fed and watered', v:Math.round(clampN(1 - (s.mateDry + s.foodDry) / 40, 0, 1) * 6 + clampN(drink, 0, 1) * 4), max:10, note:s.mateDry + s.foodDry > 1 ? `${Math.round(s.mateDry)} hours without mate, ${Math.round(s.foodDry)} without food` : 'Nobody went thirsty or hungry'},
       {n:'Angel shirts', v:h ? Math.round(clampN(given / 14, 0, 1) * 6 + (h.base ? given / h.base : 0) * 4) : 0, max:10, note:h ? `${given} handed out${h.queue.length ? `, ${h.queue.length} still waiting in line` : ''}` : 'None yet'}], total = rows.reduce((a, r) => a + r.v, 0);
     return {total, grade:(C.REVIEW.grades.find(g => total >= g.min) || {}).name || '', rows};
   },
 };
 
 /* ---------------- jobs ---------------- */
-const CALM = ['inc', 'chore', 'pull', 'strip', 'desk'];
+const CALM = ['inc', 'chore', 'pull', 'strip', 'desk', 'sort', 'strap'];
 const NETBOGGED = ['place', 'swap', 'link', 'harden', 'trace', 'patch', 'tag', 'ap'];
 function job(kind, label, dur, o = {}) { const j = {id:nid('j'), kind, label, dur:dur *= CALM.includes(kind) ? 1 : D.WORK, left:dur, run:false, ...o}; if (NETBOGGED.includes(kind)) j.nb = D.NETBOG[Math.min(2, R.live.netbog || 0)]; S.jobs.push(j); schedule(); return j; }
 const ready = j => !j.spot || ['place', 'swap', 'inc', 'chore', 'strip', 'desk'].includes(j.kind) || !!(S.sw[j.spot] && S.sw[j.spot].built);
@@ -475,7 +476,7 @@ const ACT = {
   strip(h) { if (S.phase !== 'tear') return no('Not yet. People still use it.'); if (!D.HALLS[h]) return no('No such hall.'); if (countJobs('strip', j => j.arg === h)) return no('They are packing already.'); const ss = Object.keys(S.sw).filter(x => D.SPOTS[x].hall === h), go = ss.filter(x => !((D.SPOTS[x].keep || 0) > S.t)), core = Object.keys(D.CORE_HALLS).find(c => D.CORE_HALLS[c][0] === h && S.cores[c]);
     if (!go.length && ss.length) return no(`${spotN(ss[0])} still needs it until ${clockOf(D.SPOTS[ss[0]].keep)}.`); if (!go.length && !core) return no('Nothing left to pack here.'); if (!go.length && S.links.some(l => l.b === core)) return no(`${D.CORES[core].n} still carries other switches.`);
     job('strip', `Pack up ${hallN(h)}`, .4 + go.reduce((a, x) => a + .7 + S.sw[x].ap * .07, 0), {arg:h, hall:h}); return after(); },
-  cancel(id) { const j = S.jobs.find(j => j.id === id); if (!j) return no('That job is done already.'); if (j.kind === 'place') dropSwitch(j.spot); else unjob(j);
+  cancel(id) { const j = S.jobs.find(j => j.id === id); if (!j) return no('That job is done already.'); if (['sort', 'strap'].includes(j.kind)) return no('It is all on the floor already. Somebody has to sort it now.'); if (j.kind === 'place') dropSwitch(j.spot); else unjob(j);
     if (j.kind === 'inc' && j.k === 'nut') S.vou++; if (['chore', 'desk'].includes(j.kind)) { mood(-2); say(`Called off: ${j.label}. Somebody had been promised that.`, 'info'); } return after(); },
 };
 
@@ -516,7 +517,7 @@ function tick(dt) {
   if (S.phase === 'tear') for (const c in D.CORE_HALLS) if (S.cores[c] && !S.links.some(l => l.b === c) && !Object.keys(S.sw).some(x => D.CORE_HALLS[c].includes(D.SPOTS[x].hall)) && !countJobs('strip', j => j.arg === D.CORE_HALLS[c][0])) { ACT.strip(D.CORE_HALLS[c][0]); ch = true; }
   if (S.phase === 'build' && S.t >= D.OPEN) { S.phase = 'event'; wake(1, 'the doors are open.'); ch = true; emit('phase', 'event'); }
   if (S.phase === 'event' && S.t >= D.CLOSE) { if (S.shirts && S.shirts.queue.length) say(shirtLine('none') || 'Some angels are still waiting for their shirt.', 'bad'); S.phase = 'tear'; judge(); setGoals(11); S.owed = 0; if (S.shirts) { S.shirts.queue.length && mood(-3); myShirt(); } S.vou += 10; S.beer += 24; S.mate += 24; newOffer(); wake(1, 'it is over.'); S.live = Object.values(D.SPOTS).filter(s => s.keep && Q.online(s.id)).map(s => s.id); for (const i of S.inc) if (i.state === 'open') { finishAct(i, 'end'); S.stats.fixed--; } for (const j of [...S.jobs]) if (!['inc', 'chore'].includes(j.kind)) unjob(j); for (const id of Object.keys(S.sw)) if (!S.sw[id].built) dropSwitch(id); for (const t of S.tickets) if (t.state === 'open' || t.state === 'work') t.state = 'declined'; calc(); ch = true; emit('phase', 'tear'); }
-  if (S.phase === 'tear' && (S.t >= D.TRUCK || Q.gear().out === 0)) { S.phase = 'over'; S.stats.lost = Q.gear().out; S.jobs = []; S.speed = 0; S.sleep = S.skip = 0; S.visit = S.pend = null; for (const p of S.pairs) if (p.used && !linkById(p.used)) p.used = null; wardrobe(Q.score()); ch = true; stickers(); save(); emit('phase', 'over'); }
+  if (S.phase === 'tear' && (S.t >= D.TRUCK || depot())) { S.phase = 'over'; S.stats.lost = Q.gear().out; S.jobs = []; S.speed = 0; S.sleep = S.skip = 0; S.visit = S.pend = null; for (const p of S.pairs) if (p.used && !linkById(p.used)) p.used = null; wardrobe(Q.score()); ch = true; stickers(); save(); emit('phase', 'over'); }
   schedule(); return ch;
 }
 G.step = h => { let ch = false; const was = S.phase; while (h > ON && S.phase !== 'over') { const d = Math.min(.1, h), f = S.sleep || S.skip; ch = tick(d) || ch; h -= d; if (f && !S.sleep && !S.skip) break; if (S.skip && S.t >= S.skip) S.skip = 0; } unsaved = true; if (ch) { if (S.phase !== was) save(); else saveSoon(); emit('change'); } emit('tick'); };

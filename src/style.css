@@ -504,3 +504,15 @@ button.goal{cursor:pointer}
 .row .role { font-size:12px; font-weight:700; opacity:.75; }
 
 .dp.cyp b{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}.dp.cyp b svg{max-width:100%}
+
+/* ---------- the c3lounge, much later ---------- */
+.disco{position:relative;margin-bottom:10px}
+.disco .floor{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:space-around;padding:0 6px}
+.disco .face{border-radius:50%;box-shadow:0 0 0 2.5px var(--edge)}
+.disco::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:.28;background:linear-gradient(100deg,#FF4F9A,#FFD23F,#5AD1E8,#7B61FF,#FF4F9A);background-size:400% 100%}
+.disco.lights::after{opacity:0}
+@media (prefers-reduced-motion:no-preference){.disco .dan{animation:dan .96s ease-in-out calc(var(--i)*-.17s) infinite}.disco::after{animation:disco 9s linear infinite}.disco.lights .dan{animation:none}}
+@keyframes dan{0%,100%{transform:translateY(0) rotate(-9deg)}25%{transform:translateY(-9px) rotate(0)}50%{transform:translateY(0) rotate(9deg)}75%{transform:translateY(-9px) rotate(0)}}
+@keyframes disco{to{background-position:400% 0}}
+@media (max-height:480px){.disco .scene,.disco::after{display:none}.disco .floor{position:static}}
+.tubes{margin:12px 0}

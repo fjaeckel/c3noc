@@ -7,6 +7,11 @@
 - Some people in the NOC are loud and some like it quiet. You are asked to do something about it.
 - The C3VOC is now the biggest user of bandwidth: every stage on air needs 5 Gbit/s, so give the stages a fat uplink.
 - Exactly one person understands how Netbog works. Take good care of them.
+- Teardown now ends at the storage hall: everything you pack is counted, sorted into the right box and strapped to pallets before the truck leaves.
+- New hands-on game: Into the right box. Sort optics by their clasp, spot what was never ours, and keep count.
+- Meet Netzwerg and Kassiopeia, who run the storage hall and know how many optics there should be.
+- The game now ends with the afterparty in the c3lounge. You can go home at any time. In theory.
+- When you have finished, there is a button that takes you to Series of Tubes, where you build the rest of the internet.
 
 ## [1.1.0]
 

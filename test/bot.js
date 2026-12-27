@@ -1,7 +1,7 @@
 /* Headless player: node test/bot.js SEED good|normal|lazy|awful [v|pace] [save files prefix]. Plays a whole game through ACT, minis are rolled by skill. */
 const fs = require('fs'), vm = require('vm'), path = require('path'), root = path.join(__dirname, '..', 'src');
 const seed = +process.argv[2] || 1, skill = process.argv[3] || 'good', verbose = process.argv[4] === 'v', saves = process.argv[5];
-const src = ['data', 'content', 'more', 'again', 'story', 'engine', 'life', 'teams', 'friends'].filter(f => { try { new vm.Script(fs.readFileSync(`${root}/${f}.js`, 'utf8')); return true; } catch (e) { return false; } }).map(f => fs.readFileSync(`${root}/${f}.js`, 'utf8')).join('\n') + '\n;this.X={D,C,G,Q,ACT,get S(){return S},get R(){return R},newGame,sane,who,INCT,save}';
+const src = ['data', 'content', 'more', 'again', 'story', 'engine', 'life', 'teams', 'friends', 'depot'].filter(f => { try { new vm.Script(fs.readFileSync(`${root}/${f}.js`, 'utf8')); return true; } catch (e) { return false; } }).map(f => fs.readFileSync(`${root}/${f}.js`, 'utf8')).join('\n') + '\n;this.X={D,C,G,Q,ACT,get S(){return S},get R(){return R},newGame,sane,who,INCT,save}';
 const mem = {}, ls = {getItem:k => mem[k] ?? null, setItem:(k, v) => { mem[k] = String(v); }}, ctx = {console, localStorage:ls}; const X = vm.runInNewContext(src + '\n;this.X', ctx), {D, G, Q, ACT} = X, errs = {}, ev = {};
 let rs = seed * 7919; const rnd = () => (rs = (rs * 16807 + 11) % 2147483647) / 2147483647, good = skill === 'good', lazy = skill === 'lazy', awful = skill === 'awful', normal = skill === 'normal';
 const PC = {}, short = {mate:0, food:0}; let lastNew = 9;

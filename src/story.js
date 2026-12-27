@@ -31,6 +31,8 @@ const CREW = {
   prim:{n:'Primary Key', role:'Understands Netbog', bio:'There is only one. Everybody hopes that they cross the road carefully.'},
   woc:{n:'Krümel', role:'C3WOC, waffles', bio:'The W stands for waffle. Arrives with an iron, a ladle and strong views on batter.'},
   kaefer:{n:'Sternkäfer', role:'Tschunk, day 2', bio:'Looks at every lock as a question. Looks at every lime as an answer.'},
+  zwerg:{n:'Netzwerg', role:'Storage hall', bio:'Small, blue and responsible for everything. If it has a serial number, Netzwerg has shaken its hand.'},
+  kassi:{n:'Kassiopeia', role:'Storage hall, counting', bio:'Never hurries and is always there first. If you ask a question, the answer lights up on the shell.'},
   steve:{n:'Steve', role:'Cable', bio:'Comes out of the ceiling and goes back into the ceiling. We respect that.'},
 };
 
@@ -557,6 +559,20 @@ const BEATS = [
   {label:'Accept it, and leave it in the config', out:'Flausch adds a comment: “Do not remove. Not temporary.” They do not usually write that sort of thing, and never without a date.', fx:{mood:4, energy:5}}]},
 
 /* ======== teardown ======== */
+{id:'depot1', arc:'depot', who:'zwerg', from:258.4, to:266, p:9, title:'Welcome to the storage hall', text:'At the storage hall there is a gate, a line of angels, and in front of the line, Netzwerg. The angels put things down. Netzwerg looks at each one like an old friend who owes them money.\n“Every switch, every access point, every optic,” they say. “It all goes on the list, and then into the right box. Not into any box.”\nBehind you somebody quietly takes something out of a box again.', opts:[
+  {label:'“What do the right boxes look like?”', sub:'You will need to know', out:'Netzwerg shows you. It takes twenty minutes and it is beautiful. Blue clasp, long range. Black clasp, short range. Toaster, not ours.', fx:{mood:4, energy:-3}},
+  {label:'Bring beer for the line', sub:'12 beers', out:'The line does not get shorter, but it no longer wants to. Somebody starts to sing the serial numbers.', fx:{beer:-12, mood:7}},
+  {label:'“Can we not just count the boxes?”', out:'It becomes very quiet. Somewhere an optic rolls off a table.\n“Say that again,” says Netzwerg, “but slower, and from outside.”', fx:{mood:2}}]},
+{id:'depot2', arc:'depot', who:'kassi', from:260, to:269, p:8, title:'Ninety-nine', text:'Kassiopeia has counted the long range optics. It took a while. Everything about Kassiopeia takes a while, and still they are always there before you.\nOn the shell it says: 99.\n“How many should it be?” you ask.\nOn the shell it says: 100.', opts:[
+  {label:'Count them again, together', sub:'It costs you some sleep', out:'98. You count again. 101. You agree on 99, because that was the nicest evening.', fx:{energy:-8, mood:5, set:['optic99']}},
+  {label:'Everybody empty your pockets', out:'On the table: 31 cable ties, 9 optics of the wrong kind, four pagers, a key nobody claims, and half a waffle. Not the one.', fx:{mood:5, set:['optic99']}},
+  {label:'Write down 100', out:'The shell stays dark for a long time. Then it says: I SAW THAT.', fx:{mood:2, set:['optic99']}}]},
+{id:'depot3', arc:'depot', who:'zwerg', from:262.5, to:271, p:7, title:'Strapped down', text:'“Pallets,” says Netzwerg, in the voice other people use for “holidays”. Boxes up to here, then edges, then the strap, then the ratchet. Krrk, krrk, krrk.\n“And at the end,” they say, “one of us has to slap it and say the sentence.”', opts:[
+  {label:'Slap it. “That is not going anywhere.”', out:'The pallet does not go anywhere. It would not dare. Netzwerg wipes something out of one eye. Dust, probably.', fx:{mood:6}},
+  {label:'Leave the sentence to Oma Kubik', out:'They look at the pallet, move one box by a centimetre, and say nothing at all. Everybody agrees that this was the strongest version so far.', fx:{mood:5}}]},
+{id:'depot4', arc:'depot', who:'flausch', from:263.5, to:271.5, p:8, title:'And afterwards?', text:'“Are you coming too?” asks Flausch.\nAt first it was a rumour. Then it was written on a pallet. By now every single angel who carries something past you asks the same: “c3lounge, afterwards?” The bass from hall A2 is already making the optics hum in their boxes.\n“Only for a short time,” says Flausch. Everybody nods. Nobody has ever been there for a short time.', opts:[
+  {label:'“Only for a short time”', out:'Flausch writes it down. The page is titled “Things people said”, and it is the last page.', fx:{mood:6}},
+  {label:'“When the last pallet is strapped”', out:'You have never seen people sort optics that fast.', fx:{mood:3, energy:8}}]},
 {id:'t_key', arc:'forklift', who:'gaffa', need:['!key_spare'], from:258, to:266, p:3, title:'The last metre', text:'Forty crates, one forklift, no key. Gaffa pulls the last metre from the last roll, to tape the last lid. Something falls on the floor, with a clink.\nIt was in the roll. It has been in the roll since Day −4.\n“Nobody,” says Gaffa, “has seen this.” Behind them stand thirty angels.', opts:[
   {label:'“Seen what?” say thirty angels', out:'You have never heard thirty people lie so lovingly. The forklift starts at the first try.', fx:{mood:4, angels:2, sticker:'forklift-key'}},
   {label:'Have it framed, with the tape', sub:'1 hour', out:'It hangs over the NOC door until the door goes in a crate as well. The forklift is started with a spoon.', fx:{hours:1, mood:5, sticker:'forklift-key'}}]},
@@ -627,6 +643,7 @@ const BEATS = [
 
 const STICKERS = [
 {id:'onair', n:'2160', t:'150 hours of talks on air. Zoom said a number that nobody had heard before.'},
+{id:'lastsong', n:'Same time next year', t:'Stayed in the c3lounge until somebody turned the lights on. There is still glitter in your keyboard.'},
 {id:'pager', n:'Both pagers', t:'Stayed sober on the evening of day 2. There is a lime on your desk now, and it means something.'},
 {id:'ringring', n:'1212', t:'All six phone antennas are up. You can be reached now. There is no way back.'},
 {id:'pulled', n:'DO NOT UNPLUG', t:'Five cables have been pulled out by nice people who did not mean it.'},

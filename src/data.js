@@ -162,7 +162,7 @@ D.GOALS = [
   [{k:'fixed', n:7, r:{vou:1}}, {k:'calm', n:1, r:{vou:2}}, {k:'net', n:88, r:{mate:15}}],
   [{k:'fixed', n:7, r:{mate:12}}, {k:'rec', n:55, r:{vou:1}}, {k:'net', n:90, r:{vou:2}}],
   [{k:'fixed', n:3, r:{vou:1}}, {k:'solved', n:3, r:{beer:12}}, {k:'given', n:8, r:{mate:12}}],
-  [{k:'packed', n:80, r:{mate:12}}, {k:'packed', n:200, r:{vou:2}}, {k:'handy', n:4, r:{beer:10}}],
+  [{k:'packed', n:150, r:{mate:12}}, {k:'counted', n:150, r:{vou:2}}, {k:'handy', n:4, r:{beer:10}}],
 ];
 /* looked up by id from everywhere: 'constructor' is not a switch */
 for (const k of ['HALLS', 'CORES', 'PATHS', 'UPS', 'MODELS', 'STOCK', 'SPOTS', 'SVCS', 'CORE_HALLS']) Object.setPrototypeOf(D[k], null);
