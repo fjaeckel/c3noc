@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1]
+
+- Zoom in on the big Pixelpings screen, or open it in the NOC dashboard, and it shows the canvas live.
+
 ## [1.0.0]
 
 - Build the network of a hacker congress: seven days of build-up, four days of congress, one night of teardown.

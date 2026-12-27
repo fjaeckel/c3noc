@@ -458,8 +458,8 @@ const M = {
       ${chart('Internet traffic', 1, 'Gb/s')}${chart('Wifi clients', 2, '')}
       ${pn('Wifi clients', n(d.clients))}${pn('Online APs', d.aps)}${pn('Routers', d.routers)}${pn('Switches', d.switches)}${pn('Ports', n(d.ports))}${pn('40C3', n(d.clients * .56))}${pn('40C3-open', n(d.clients * .32))}${pn('40C3-legacy', n(d.clients * .12))}${pn('NAT64 sessions', d.nat == null ? nd : n(d.nat))}${pn('NOC sauna', nd)}${pn('CYBER', cy(60, -3) + ' ' + S.cy.found, 'cyp')}${pn('Angel kitchen load', d.kitchen == null ? nd : d.kitchen + ' %')}${pn('Stages on air', q('streams', 0) + ' of 5')}${pn('Phone calls', n(S.stats.calls || 0))}${pn('Cables pulled', S.stats.pulled || 0)}${pn('Working angels', d.angels)}</div>
       <section class="pxp"><h3>Pixelpings <span class="sidenote">live from the real congress</span></h3><p class="lead">2560 × 1440 pixels by Freifunk München. One IPv6 ping paints one pixel. It also hangs on the big screen next to hall A4. Real people paint it right now, so expect anything.</p>
-      ${U.px ? `<a href="https://pixelpings.ffmuc.net/" target="_blank" rel="noopener noreferrer"><img id="pxi" src="https://pixelpings.ffmuc.net/api/canvas.png?t=${U.px}" alt="The Pixelpings canvas as it looks now" referrerpolicy="no-referrer" width="2560" height="1440"></a><p class="meta" id="pxe" hidden>The canvas did not load. It may be busy, or already over.</p>` : ''}
-      <div class="btns">${btn(U.px ? 'Load it again<small>5 MB</small>' : 'Show the live picture<small>5 MB from pixelpings.ffmuc.net</small>', 'px', [], 'sm')}<a class="b sm ghost" href="https://pixelpings.ffmuc.net/" target="_blank" rel="noopener noreferrer">Paint a pixel yourself</a></div></section>
+      ${U.px ? '<div class="pxf"><iframe id="pxi" src="https://pixelpings.ffmuc.net/full?bg=transparent" title="The Pixelpings canvas, live" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div>' : ''}
+      <div class="btns">${btn(U.px ? 'Stop' : 'Watch it live<small>about 20 MB a minute</small>', 'px', [], 'sm')}<a class="b sm ghost" href="https://pixelpings.ffmuc.net/" target="_blank" rel="noopener noreferrer">Paint a pixel yourself</a></div></section>
       <p class="meta">Modelled on the public dashboard at <a href="https://dashboard.congress.ccc.de" target="_blank" rel="noopener noreferrer">dashboard.congress.ccc.de</a>. These numbers are from your network, not the real one.</p>`;
   },
   phase() {
@@ -711,7 +711,7 @@ const H = {
   stickOn(id) { const r = act('stickOn', id); if (!r.err) { sfx('tape'); if (r.out) toast({msg:r.out, kind:'good'}); } },
   beg(k) { if (!act('beg', k).err) { sfx('mate'); closeModal(); } },
   pals:() => { H.tab('core'); setTimeout(() => { const e = document.querySelector('[data-k="pals"]'); if (e) e.scrollIntoView({block:'start'}); }, 60); },
-  menu:() => openModal('menu'), dash:() => openModal('dash'), px:() => { if (Date.now() - (U.px || 0) < 30000) return toast({msg:'Give them half a minute between two looks.', kind:'info'}); U.px = Date.now(); render(); }, help:() => openModal('help'), angels:() => openModal('angels'), review:() => { U.slide = 0; openModal('review'); }, incident:id => openModal('inc', id),
+  menu:() => openModal('menu'), dash:() => { U.px = false; openModal('dash'); }, px:() => { U.px = !U.px; render(); }, help:() => openModal('help'), angels:() => openModal('angels'), review:() => { U.slide = 0; openModal('review'); }, incident:id => openModal('inc', id),
   incmap(t, id) { closeModal(); pick(t, id, true); },
   tab(k, toggle) { const same = U.open && !U.sel && U.tab === k; if (toggle && isPhone() && same) U.open = false; else { if (isPhone()) { U.sel = null; endLink(); map('draw'); } U.open = true; U.tab = k; } render(); if (!same) top($('left')); },
   close() { if (U.sel) { endLink(); U.sel = null; U.swap = null; map('draw'); } else U.open = false; $('left').classList.remove('full'); $('panel').classList.remove('full'); render(); },
@@ -811,7 +811,6 @@ const init = () => {
   try { if (typeof SFX !== 'undefined' && localStorage.getItem('c3noc-mute')) SFX.mute(true); } catch (e) { /* private mode */ }
   G.on = on; G.start();
   U.booted = true; U.open = !isPhone(); U.resume = 0; U.before = S.speed || 1;
-  $('modal').addEventListener('error', e => { if (e.target.id === 'pxi') { e.target.hidden = true; const m = $('pxe'); if (m) m.hidden = false; } }, true);
   themeColor(); listen(); map('init', $('map'));
   const sp = S.speed; if (sp) act('speed', 0); U.resume = sp; U.modal = {k:'start'};
   render(true); $('modalCard').focus({preventScroll:true});

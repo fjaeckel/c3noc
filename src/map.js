@@ -201,9 +201,15 @@ const MAP = (() => {
 
   /* ---------- the big screen next to A4: the real Pixelpings canvas, as it looks right now ----------
      The picture has 5 MB, so it comes once at the start and then every ten minutes, never in a hidden tab, and only on tap in the dashboard for
-     people who save data. Without it (offline, or after the congress) the screen shows a small painting of our own. */
-  const WALL = [198, 414, 54, 30.375], PXURL = 'https://pixelpings.ffmuc.net/api/canvas.png';
-  let wall = null, wallAt = 0, wallLive = false, own = 0;
+     people who save data. Whoever zooms in on the screen gets the real embed on top, live: it streams about 20 MB a minute, so it goes away again
+     as soon as nobody looks. Without any of it (offline, or after the congress) the screen shows a small painting of our own. */
+  const WALL = [198, 414, 54, 30.375], PXURL = 'https://pixelpings.ffmuc.net/api/canvas.png', PXLIVE = 'https://pixelpings.ffmuc.net/full?bg=transparent';
+  let wall = null, wallAt = 0, wallLive = false, own = 0, wallOk = false, lookT = 0;
+  function wallLook() { lookT = 0; if (!wall || !wallOk) return; const r = wall.getBoundingClientRect(), f = wall.querySelector('iframe'), u = ui();
+    const near = r.width >= 200 && !document.hidden && !(u && u.modal) && Math.min(r.right, size.w) - Math.max(r.left, 0) > r.width / 2 && Math.min(r.bottom, size.h) - Math.max(r.top, 0) > r.height / 2;
+    if (near && !f) { const n = document.createElement('iframe'); n.title = 'Pixelpings, live'; n.tabIndex = -1; n.referrerPolicy = 'no-referrer'; n.setAttribute('sandbox', 'allow-scripts allow-same-origin'); n.src = PXLIVE; n.onload = () => setTimeout(() => n.classList.add('on'), 2500); wall.append(n); }
+    else if (!near && f) f.remove(); }
+  const look = () => { if (!lookT) lookT = setTimeout(wallLook, 600); };
   function wallLoad() { if (!wall) return; wallAt = Date.now(); const i = new Image(); i.referrerPolicy = 'no-referrer'; i.onerror = () => { if (!wallLive) paintOwn(); };
     i.onload = () => { const c = wall.querySelector('canvas'), x = c.getContext('2d'); clearInterval(own); own = 0; wallLive = true; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); i.src = ''; i.onload = i.onerror = null; }; i.src = PXURL + '?t=' + Math.floor(wallAt / 1000); }
   function paintOwn() { if (own || !wall) return; const W1 = 96, H1 = 54, s = document.createElement('canvas'), c = wall.querySelector('canvas'), x = c.getContext('2d'); s.width = W1; s.height = H1; const p = s.getContext('2d'), box = (a, b, w, h, f) => { p.fillStyle = f; p.fillRect(a, b, w, h); };
@@ -217,7 +223,7 @@ const MAP = (() => {
     /* it is a real link, but a finger that starts on it may still drag the map */
     wall.addEventListener('pointerdown', e => svg.dispatchEvent(new PointerEvent('pointerdown', e))); wall.addEventListener('wheel', e => { e.preventDefault(); svg.dispatchEvent(new WheelEvent('wheel', e)); }, {passive:false}); wall.addEventListener('dragstart', e => e.preventDefault());
     let from = [0, 0]; wall.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; }); wall.addEventListener('click', e => { if (e.detail && nd(from, [e.clientX, e.clientY]) > 9) e.preventDefault(); });
-    const net = navigator.connection || {}, robot = navigator.webdriver; paintOwn(); if (net.saveData || robot) return; setTimeout(wallLoad, 1500); setInterval(() => { if (!document.hidden && Date.now() - wallAt > 6e5) wallLoad(); }, 3e4); }
+    const net = navigator.connection || {}, robot = navigator.webdriver; paintOwn(); if (net.saveData || robot) return; wallOk = true; setTimeout(wallLoad, 1500); setInterval(look, 2000); document.addEventListener('visibilitychange', look); setInterval(() => { if (!document.hidden && Date.now() - wallAt > 6e5) wallLoad(); }, 3e4); }
 
   /* ---------- markers ---------- */
   const VC = {junipurr:'#3CC9A7', arrrhipster:'#4C8DFF', disco:'#FF86BE', hippie:'#FFA24A', cumuloose:'#9BE2F2', mikrowtik:'#C6D0E4', netgrrr:'#B59BFF'};
@@ -466,5 +472,5 @@ const MAP = (() => {
   function point(t, id) { const k = t ? t + ':' + id : ''; if (k === pointed || !svg) return; pointed = k; const o = t && {spot:D.SPOTS, core:D.CORES}[t], n = o && o[id]; if (n && n.lvl != null && n.lvl !== lvl) level(n.lvl); if (n) setTimeout(() => pointed === k && reveal(t, id), 60);
     sync('hand', n ? [{k:'hand', html:`<g class="ns"><circle class="p-r" r="30"/><g transform="translate(0 ${t === 'core' ? -44 : -34})"><path class="p-a ol" d="M-9-26H9V-10H18L0 8-18-10H-9z"/></g></g>`, a:{class:'point', transform:`translate(${P(n.at)})`}}] : []); }
   function linking(id) { linkFrom = id || null; valid = linkFrom ? new Set((Q.targets(id) || []).map(t => t.b)) : null; if (!svg) return; svg.classList.toggle('linking', !!linkFrom); draw(); }
-  return {wallLoad, wallLive:() => wallLive, init, draw, tick, screen, point, focus, settle, level, zoom, linking, home:() => { moved = false; fly(home()); }};
+  return {wallLoad, wallLive:() => wallLive, wallOn:() => { wallOk = true; look(); }, init, draw, tick, screen, point, focus, settle, level, zoom, linking, home:() => { moved = false; fly(home()); }};
 })();

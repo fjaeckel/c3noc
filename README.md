@@ -27,8 +27,8 @@ in the order given in `build.js`.
 | `map.js`, `crowd.js`, `art.js`, `ui.js` | what you see and hear |
 
 The game stays in the player's browser (`localStorage`). The big screen next to hall A4 loads the public picture of
-[Pixelpings](https://pixelpings.ffmuc.net/) by Freifunk München, at the start and then every ten minutes. Nothing else is
-loaded or sent.
+[Pixelpings](https://pixelpings.ffmuc.net/) by Freifunk München, at the start and then every ten minutes. Zoom in on it, or
+open it in the dashboard, and it shows their live embed. Nothing else is loaded or sent.
 
 ```bash
 npm ci
