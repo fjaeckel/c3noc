@@ -145,7 +145,7 @@ function calc() {
     const s = D.SPOTS[id], w = S.sw[id], m = D.MODELS[w.model], cap = Math.max(0, m.ports - w.ap - (S.px[id] || 0) - (S.tp[id] || 0)), seat = s.seats ? Math.min(1, cap / s.seats) : 1, air = s.ap ? Math.min(1, r.lit[id] / (s.ap + (S.ax[id] || 0))) : 1;
     r.cov[id] = s.ap ? .55 * seat + .45 * air : seat;
     if (!r.path[id].length) continue;
-    let g = s.w * f * (s.ap ? .6 * seat + .4 * air : seat); for (const l of S.loads) if (l.spot === id && l.until > S.t) g += l.g;
+    let g = s.w * f * (s.ap ? .6 * seat + .4 * air : seat); for (const l of S.loads) if (l.spot === id && l.until > S.t) g += l.g; g += video(id);
     r.want[id] = g; for (const l of r.path[id]) sumL[l] = (sumL[l] || 0) + g; core[r.up[id]] += g;
   }
   for (const l of S.links) { const w = sumL[l.id] || 0; r.load[l.id] = {g:Math.min(w, l.speed), want:w, cap:l.speed, pct:Math.min(1, w / l.speed)}; }
@@ -195,7 +195,9 @@ function stockUsed(item) {
 }
 const stockRaw = item => ((D.MODELS[item] ? D.MODELS[item].qty : D.STOCK[item]) || 0) + (S.adj[item] || 0) - stockUsed(item);
 const slotsUsed = () => Object.entries(S.svc).reduce((a, [k, n]) => a + n * D.SVCS[k].slots, 0) + S.jobs.filter(j => j.kind === 'svc').reduce((a, j) => a + D.SVCS[j.arg].slots, 0);
-const coreAwake = () => { const h = S.t % 24; return S.phase === 'build' ? (h >= 3 && h < 9 ? 0 : 2) : S.phase === 'event' ? (h >= 3 && h < 9 ? 1 : 2) : 2; };
+/* the morning after the Tschunk of day 2: until 11 the NOC lies under the table */
+const hungover = () => !!S.flags.tschunk_all && S.t >= 219 && S.t < 227;
+const coreAwake = () => { const h = S.t % 24; if (hungover()) return 0; return S.phase === 'build' ? (h >= 3 && h < 9 ? 0 : 2) : S.phase === 'event' ? (h >= 3 && h < 9 ? 1 : 2) : 2; };
 const pool = () => S.phase === 'build' ? [4, 4, 5, 6, 7, 8, 8, 8][clampN(Math.floor(S.t / 24), 0, 7)] : S.phase === 'event' ? 8 : 16;
 const isNight = () => { const h = S.t % 24; return h >= 20 || h < 6; };
 const Q = {
@@ -488,7 +490,7 @@ function tick(dt) {
   if (S.phase === 'event') desks(dt); you(dt); if (visitors()) ch = true; if (S.phase === 'event' && !S.shirts && S.t >= D.CLOSE - 6) { shirtsCome(); ch = true; }
   for (const id in S.sw) { const w = S.sw[id]; if (w.built && !w.on && !w.dead && w.boot <= S.t) { w.on = true; ch = true; } }
   schedule();
-  const busy = S.jobs.filter(j => j.run); drinks(dt, busy); const slow = slump(); if (S.angels.some(a => who(a.id).trait === 'chatty')) mood(.05 * dt);
+  const busy = S.jobs.filter(j => j.run); drinks(dt, busy); const slow = slump() * (hungover() ? .7 : 1); if (S.angels.some(a => who(a.id).trait === 'chatty')) mood(.05 * dt);
   for (const j of busy) { if (!S.jobs.includes(j) || !j.who) continue; if (j.nb > 0) { j.nb -= dt; continue; } j.left -= dt * (j.kind === 'desk' ? 1 : pace(j.who, j) * slow); if (j.left <= ON) { ch = true; if (slip(j)) continue; S.jobs = S.jobs.filter(x => x !== j); FIN[j.kind](j); if (j.kind !== 'desk') S.last = S.t; calc(); if (!S.jobs.some(x => !x.run)) halt(); } }
   /* the director: at most three open questions in the first two days, and never long silence while you are awake */
   const early = S.t < 57, dull = !S.sleep && !(early && asks() > 2) && S.t - Math.max(S.last, S.me.woke) > .95; if (dull) { const p = S.plan.slice(0, 25).find(p => (C.TICKETS.find(x => x.id === p.tpl).from || 0) <= S.t); if (p) { p.t = S.t; S.plan.sort((a, b) => a.t - b.t); } }

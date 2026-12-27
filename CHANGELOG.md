@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0]
+
+- On the evening of day 2, Sternkäfer comes to the NOC with limes, ice and rum. Say yes for everybody, and the next morning is a slow one.
+- The C3WOC bakes waffles in the NOC. Not everybody agrees about the ham.
+- Some people in the NOC are loud and some like it quiet. You are asked to do something about it.
+- The C3VOC is now the biggest user of bandwidth: every stage on air needs 5 Gbit/s, so give the stages a fat uplink.
+- Exactly one person understands how Netbog works. Take good care of them.
+
 ## [1.1.0]
 
 - Six new hands-on games: Patch from memory, Route border control, Over under, Shoo the squirrel, Talk to the console and Stack the crates.

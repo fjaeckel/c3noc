@@ -41,14 +41,21 @@ C.CHAT.push(
  {ph:'event', t:'Somebody pulled out a cable, got a fright and plugged it back in. It took four seconds. We have all aged.'},
  {ph:'event', t:'The C3POC puts a caller through who only wants to hear the hold music again.'},
  {ph:'event', t:'The talk ended four minutes ago. The recording is already online. The C3VOC sleeps in a different time zone from everybody else, namely never.'},
+ {ph:'event', t:'All five stages are on air. The top five in the traffic list are the C3VOC, the C3VOC, the C3VOC, the C3VOC and a fridge.'},
+ {ph:'event', t:'Zoom touches an optic, pulls the finger back and says “2160”. It sounds like “ouch”.'},
  {ph:'event', t:'A phone rings in the queue for the toilets. It has been a real desk phone all along, with a cable. The cable is four metres long.'},
  {ph:'event', t:'The camera of the C3VOC has filmed a person who carefully steps over a cable. The clip is shown at the morning meeting. There is applause.'});
 
-const inTalks = () => { const h = S.t % 24; return S.phase === 'event' && S.t >= D.OPEN + 1 && S.t < D.CLOSE && (h >= 11 || h < 1); };
+function inTalks() { const h = S.t % 24; return S.phase === 'event' && S.t >= D.OPEN + 1 && S.t < D.CLOSE && (h >= 11 || h < 1); }
+/* nobody on site moves more traffic: every stage sends its talk out in all resolutions at once */
+D.VIDEO = 5;
+function video(id) { return S.voc && S.voc.st[id] && inTalks() ? D.VIDEO : 0; }
 const pulledAt = (k, id) => S.inc.some(i => i.state === 'open' && i.type === 'pulled' && i[k] === id);
 Object.assign(Q, {
   /* what the stream of a stage looks like, in Zoom's own words: 0, 480, 1080 or 2160; null while there is no rack */
   stream(id) { if (!S.voc.st[id]) return null; if (!Q.online(id) || pulledAt('cam', id) || !R.out && !R.fb) return 0; const v = R.q[id] || 0; return v >= .85 ? 2160 : v >= .6 ? 1080 : v >= .25 ? 480 : 0; },
+  /* Gbit/s that the video team wants right now */
+  video() { return Object.keys(D.STAGES).reduce((a, id) => a + (Q.online(id) ? video(id) : 0), 0); },
   streams() { return Object.keys(D.STAGES).filter(id => Q.stream(id) >= 1080).length; },
   dect(id) { return !!S.poc.at[id] && Q.online(id) && !pulledAt('ant', id); },
   phones() { return D.DECT.filter(id => Q.dect(id)).length / D.DECT.length; },
@@ -100,6 +107,7 @@ function teams(dt) {
   if (n > 2 && S.phase !== 'tear') { if (on < n / 12) { mood(-.08 * dt); if (!S.poc.quiet) { S.poc.quiet = 1; say('No phone rings anywhere. Ring-Ring has come over on foot. “All our lines are currently dead. Please hold.”', 'bad'); } } else S.poc.quiet = 0; }
   if (!inTalks()) return;
   for (const id in D.STAGES) { const v = Q.stream(id), dark = !v;
+    const hot = video(id) && Q.path(id).map(linkById).find(l => l && l.speed > 1 && Q.load(l.id).pct > .9); if (hot && !S.flags['hot_' + id]) { S.flags['hot_' + id] = 1; say(`The ${hot.speed}G uplink of ${spotN(hot.a)} runs hot: the C3VOC streams “${D.STAGES[id]}” through it, in all resolutions at once. You could fry an egg on the optic. Somebody has.`, 'bad'); }
     if (v >= 1080) { S.stats.rec += dt; mood(.015 * dt); } else { S.stats.black += dt; mood((v == null ? -.05 : dark ? -.2 : -.08) * dt); }
     if (v === 0 && !S.voc.dark[id]) { S.voc.dark[id] = 1; if (!pulledAt('cam', id)) say(`“0,” says Zoom. Stage “${D.STAGES[id]}” is off air, and the whole internet has noticed.`, 'bad'); } else if (v) delete S.voc.dark[id]; }
   if (S.stats.rec >= 150) stick('onair');

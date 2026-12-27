@@ -28,6 +28,9 @@ const CREW = {
   voc:{n:'Zoom', role:'Video team', bio:'Speaks in resolutions. You learn to hear the difference between a happy 1080 and a hurt one.'},
   poc:{n:'Ring-Ring', role:'Phone team', bio:'Ends each conversation with “thank you for calling”, also at breakfast.'},
   kitchen:{n:'Suppenkelle', role:'Head of the angel kitchen', bio:'Feeds two thousand people a day and remembers who did not bring back the plate.'},
+  prim:{n:'Primary Key', role:'Understands Netbog', bio:'There is only one. Everybody hopes that they cross the road carefully.'},
+  woc:{n:'Krümel', role:'C3WOC, waffles', bio:'The W stands for waffle. Arrives with an iron, a ladle and strong views on batter.'},
+  kaefer:{n:'Sternkäfer', role:'Tschunk, day 2', bio:'Looks at every lock as a question. Looks at every lime as an answer.'},
   steve:{n:'Steve', role:'Cable', bio:'Comes out of the ceiling and goes back into the ceiling. We respect that.'},
 };
 
@@ -394,6 +397,49 @@ const BEATS = [
   {label:'Chalk its wheels', out:'At dawn there is a chalk reply on the floor: “Tyres are low. Did both.”', fx:{mood:3, set:['fork_chalk']}},
   {label:'Ask NOCturne to investigate', out:'“Certainly! The key is exactly where you will look last.” It is the first thing it has ever said that turns out to be true.', fx:{mood:2, energy:3}},
   {label:'Night watch', sub:'3 hours for one worker', out:'Nothing moved all night. In the morning three pairs of optics lay next to the night watch, wrapped in a note: “Such a cold job.”', fx:{hours:3, stock:{o10:3}, mood:-1}}]},
+{id:'woc1', arc:'waffles', who:'woc', from:106, to:136, p:4, title:'The C3WOC is on site', text:'“Waffle operations, you have an open ticket for lunch,” says Krümel, and plugs in an iron between two core routers. There is fresh batter, and there is serrano ham, which goes INTO the waffle.\nFlausch closes their eyes and says “oh”. Kaktus closes their eyes and says “no”.', opts:[
+  {label:'Serrano for everybody', out:'Half the NOC has never been so happy. The other half chews very slowly and looks at you. Kaktus asks if there is a rollback.', fx:{energy:14, mood:1, set:['woc_ham']}},
+  {label:'Two batches: with and without', sub:'1 hour at the iron', out:'You set up two queues, tagged and untagged. One waffle leaks from one into the other, and Kaktus finds it at once.', fx:{hours:1, energy:10, mood:4, set:['woc_two']}},
+  {label:'Ask Ohm about the iron first', out:'“Twelve hundred watts,” says Ohm, and closes the notebook. “I did not see this.” They leave with three waffles in the notebook.', fx:{mood:3, energy:6, set:['woc_ohm']}}]},
+{id:'nb1', arc:'netbog', who:'prim', from:88, to:118, p:4, title:'There is only one', text:'Netbog shows a cable that ends in itself. Kaktus looks at Flausch, Flausch looks at the ceiling, and then all of you walk to the last table on the left.\n“Ah, that,” says Primary Key, without looking up. “That is correct. You only have to know why.”\nNobody else in this building knows why.', opts:[
+  {label:'Ask them to explain it', sub:'3 hours', out:'There is a whiteboard, then a second one, then a window. At the end you understand one table. There are ninety. But now there is one and one ninetieth of a person.', fx:{hours:3, mood:4, set:['nb_learn']}},
+  {label:'Nod and walk away slowly', sub:'Like everybody before you', out:'You say “ah, of course”. Primary Key says “exactly”. Neither of you has believed the other, but the page loads again.', fx:{mood:2, energy:3, set:['nb_nod']}},
+  {label:'Wrap them in bubble wrap', sub:'There is no backup of this person', out:'They get a cushion, a mate, and an angel who tests the stairs for them. “Bus factor one,” says Kaktus, and moves the forklift key to another drawer.', fx:{mate:-1, mood:5, set:['nb_wrap']}}]},
+{id:'nb2', arc:'netbog', who:'kaktus', need:['nb_learn'], from:198, to:222, p:4, title:'The other one', text:'“Primary Key is asleep,” says Kaktus, “and Netbog says that hall B4 is a type of cable.”\nIt gets quiet. One head after the other turns to you. You once stood in front of the window with the drawings on it.', opts:[
+  {label:'Walk to the keyboard', sub:'1 hour', out:'It was the one table that you know. You fix it, say “you only have to know why”, and go to the toilet to shake a little.', fx:{hours:1, mood:7}},
+  {label:'Say what the master would say', out:'“That is correct.” They all nod. Some of them write it down. By the time Primary Key is awake there is a hall B4 in the cable list with a length and a colour.', fx:{mood:4, energy:4}}]},
+{id:'nb3', arc:'netbog', who:'flausch', need:['!nb_learn'], from:198, to:222, p:4, title:'They are at a talk', text:'Netbog is down, and Primary Key sits in hall A1, row 14, in the middle, with the phone switched off, as is polite.\n“We could wait,” whispers Flausch. “It is only ninety minutes. With questions.”', opts:[
+  {label:'Crawl through row 14', sub:'It costs you some dignity', out:'You crawl past 22 pairs of knees. Primary Key listens, thinks, and says one word. You crawl back and type the word. Everything works. You will never tell anyone the word.', fx:{energy:-8, mood:6}},
+  {label:'Have it put on the big screen', sub:'The video team owes you one', out:'“WOULD THE ONE WHO UNDERSTANDS NETBOG PLEASE COME TO THE NOC.” Four hundred people applaud. The speaker thinks it was for them, which is nice too.', fx:{mood:4}},
+  {label:'Work without Netbog until then', out:'For ninety minutes you simply ask each other which cable goes where. It is faster. All of you agree not to mention that.', fx:{mood:3, energy:3}}]},
+{id:'loud1', arc:'loud', who:'flausch', from:134, to:160, p:4, title:'Eighty-five decibels', text:'Flausch holds up a piece of paper, because you would not hear them. It says: “Gaffa is on the phone.”\nGaffa is indeed on the phone, with somebody in hall B4. You are not sure that they need the phone.\n“I can work with alarms,” Flausch writes below. “Alarms take a breath.”', opts:[
+  {label:'Build a quiet corner', sub:'1.5 hours, and a lot of moving blankets', out:'Four blankets, one lamp, one sign: “UDP only. No replies.” Flausch moves in at once. After an hour seven others sit there, and nobody has said a word. It is their best meeting so far.', fx:{hours:1.5, mood:5, set:['noc_quiet']}},
+  {label:'Put a decibel meter on the wall', sub:'Now there is a graph for it', out:'That was meant as a warning. By evening the loud half has set four new records and hung up a list with names.', fx:{mood:2, energy:4, set:['noc_loud']}},
+  {label:'Ask Gaffa to speak more softly', out:'“THIS IS SOFT,” says Gaffa, honestly surprised. In hall B4 somebody puts down the phone and says that they have understood.', fx:{mood:3, energy:-2, set:['noc_gaffa']}}]},
+{id:'loud2', arc:'loud', who:'kaktus', need:['noc_quiet'], from:195, to:217, p:4, title:'The quiet corner is full', text:'“There are nineteen people in the quiet corner,” says Kaktus. “I counted them with my finger, because one is not allowed to talk.”\nFrom the other side of the room comes a laugh that moves the blankets.', opts:[
+  {label:'Give the loud ones a room of their own', sub:'1 hour', out:'They get the room next to the generators. After a while the generators ask for a quiet corner.', fx:{hours:1, mood:6}},
+  {label:'Introduce hand signals', out:'Thumbs up: link up. Thumbs down: link down. Both hands over the head: somebody has touched BGP. It works so well that they keep it after the event.', fx:{mood:5, energy:3}}]},
+{id:'loud3', arc:'loud', who:'gaffa', need:['noc_loud'], from:195, to:217, p:4, title:'104', text:'“HUNDRED AND FOUR!” says Gaffa and points at the meter. The lamp on your desk goes on. It has a clap sensor.\nFlausch is sitting under the table with two pairs of headphones, one on top of the other.', opts:[
+  {label:'Move the meter to the Pixelpings wall', out:'The loud half moves with it. It gets so quiet in here that you can hear the fans, and then that one of them has a bearing problem.', fx:{mood:5, stock:{inj:1}}},
+  {label:'Join in', sub:'For the graph', out:'106. You have no voice until the evening, and for the first time everybody in the NOC is happy about your status reports.', fx:{mood:3, energy:-5}}]},
+{id:'loud4', arc:'loud', who:'gaffa', need:['noc_gaffa'], from:195, to:217, p:4, title:'Gaffa whispers', text:'Gaffa comes in on tiptoe, in safety boots, and holds up a sheet of paper.\n“FORKLIFT FREE FROM 14:00”, it says. All in capitals, underlined, in a pen as thick as a thumb.\nFlausch turns down the brightness of the paper.', opts:[
+  {label:'Write back, very small', out:'Gaffa needs a magnifying glass, reads for a long time, and nods. That was the longest talk the two of them have ever had, says Flausch.', fx:{mood:5, energy:3}},
+  {label:'“You can talk normally again”', out:'“THANK YOU,” says Gaffa. Two halls away somebody answers: “You’re welcome!”', fx:{mood:5}}]},
+{id:'woc2', arc:'waffles', who:'woc', from:186, to:208, p:4, title:'Waffles, second deployment', text:'Your graphs smell of butter. Krümel is back, and this time a queue came along. In front of the iron there are two camps.\n“Ham in a waffle is a layer violation,” says one of them. “It is tunnelling,” says the other, with a full mouth.', opts:[
+  {label:'“It is tunnelling”', sub:'And you take a second one', out:'Cheers from the left. From the right somebody asks for a waffle with sugar “like in the RFC”. You sleep on the left side from now on.', fx:{energy:14, mood:2}},
+  {label:'“It is a layer violation”', sub:'You stay hungry, but clean', out:'Kaktus shakes your hand for a long time. Krümel gives you one with cherries, without a word, and it is a very good argument too.', fx:{energy:8, mood:3}},
+  {label:'Put both camps on one table', sub:'2 vouchers for more batter', out:'After the fourth plate nobody knows any more who was against what. Somebody tries ham with cherries. It is quiet for a moment, and then there is a third camp.', fx:{vou:-2, energy:10, mood:6}}]},
+{id:'tschunk1', arc:'tschunk', who:'kaefer', from:212, to:219, p:9, title:'It is day 2', text:'The door opens. You did lock it, but that is not how doors work with Sternkäfer. They put down a crate of limes, a bucket of ice, brown sugar, a lot of rum, and look at your mate.\n“It is day 2,” says Sternkäfer.\n“Oh no,” says Kaktus, and gets the big glasses.', opts:[
+  {label:'Tschunk for the whole NOC', sub:'15 bottles of mate, and tomorrow morning', out:'The first one tastes of lime. The second one tastes of friendship. After the third, Flausch explains spanning tree to a coat stand, and the coat stand gets it.', fx:{mate:-15, mood:10, energy:-12, set:['tschunk_all']}},
+  {label:'One round, then water', sub:'6 bottles of mate', out:'One glass each. Sternkäfer nods, writes “weak, but reachable” next to your name, and moves on to the video team.', fx:{mate:-6, mood:4, energy:3, set:['tschunk_one']}},
+  {label:'Stay sober and hold the pager', sub:'Somebody has to', out:'You get a glass of mate with a lime in it and a pager for each hand. From here you can see it happen. It is like watching a firmware upgrade.', fx:{mood:3, energy:-4, set:['tschunk_dry'], sticker:'pager'}}]},
+{id:'tschunk2', arc:'tschunk', who:'flausch', need:['tschunk_all'], from:221, to:231, p:9, title:'Host unreachable', text:'The NOC is dark and smells of lime. Kaktus lies under the desk with a patch cable as a blanket. Flausch is awake, in the sense that one eye is open.\n“Please turn down the switches,” they whisper. “The LEDs. They are so loud.”', opts:[
+  {label:'Soup and vouchers for everybody', sub:'2 vouchers', out:'Suppenkelle brings the soup in person and sees the big glasses. “Ah. Day 2,” they say, and leave the whole pot.', fx:{vou:-2, mood:5, energy:12}},
+  {label:'Let them sleep, close the door quietly', out:'By eleven Kaktus stands up, says “never again”, and asks at what time Sternkäfer comes next year.', fx:{mood:3, energy:-4}},
+  {label:'Read them last night’s config changes', sub:'There were eleven', out:'Ten were comments. One says “i love you all” and is on both core routers. You leave it in.', fx:{mood:6}}]},
+{id:'tschunk3', arc:'tschunk', who:'kaktus', need:['tschunk_dry'], from:225, to:235, p:6, title:'You held both pagers', text:'“The video team is asleep in a pile,” says Kaktus. “The phone team answers with ‘mrrh’. And we have a network.”\nThey put a lime on your desk, carefully, like a medal.\n“Sternkäfer asks who you are.”', opts:[
+  {label:'Wear the lime with pride', out:'It rolls off twice. Kaktus tapes it on. Gaffa’s tape, Gaffa’s knot, a whole ceremony.', fx:{mood:5, energy:6}},
+  {label:'“Next year it is your turn”', out:'Kaktus goes pale for a green person and says that they have been on duty on day 3 since 1998.', fx:{mood:6}}]},
 {id:'e_144', arc:'zoom', who:'voc', from:214, to:235, p:2, title:'144', text:'Zoom leans in the door. They have cut 90 talks in 50 hours. Their eyes are open, though not both at the same time.\n“144,” they say, and slide down the door frame, line by line.', opts:[
   {label:'Blanket, pillow, quiet', sub:'2 hours: one of yours takes over', out:'They sleep behind your rack. The talk that your angel cuts meanwhile has a small jump in it. It improves the talk.', fx:{hours:2, mood:4}},
   {label:'Six bottles of mate', sub:'6 bottles', out:'“240... 720... 1080... 4320... 8640!” They finish all the talks by dawn, including three that have not been held yet.', fx:{mate:-6, mood:3}},
@@ -581,6 +627,7 @@ const BEATS = [
 
 const STICKERS = [
 {id:'onair', n:'2160', t:'150 hours of talks on air. Zoom said a number that nobody had heard before.'},
+{id:'pager', n:'Both pagers', t:'Stayed sober on the evening of day 2. There is a lime on your desk now, and it means something.'},
 {id:'ringring', n:'1212', t:'All six phone antennas are up. You can be reached now. There is no way back.'},
 {id:'pulled', n:'DO NOT UNPLUG', t:'Five cables have been pulled out by nice people who did not mean it.'},
 {id:'neighbours', n:'Good neighbours', t:'Six teams have done you a favour. You brought mate each time, and somehow they all knew your name already.'},
@@ -778,6 +825,10 @@ const PAPER = [
 {h:'Big red button pressed 1 900 times', s:'Nothing happened. We will press it again tomorrow.', d:[9,10], if:S => F(S, 'red_button')},
 {h:'Kaktus names a light', s:'It was the third one from the left. “Been here since before your browser,” they said.', d:[7], if:S => F(S, 'eve_two')},
 /* the squirrel, the stickers and the crowd in the racks */
+{h:'Person who understands Netbog seen without a helmet', s:'The NOC has asked the public to keep calm and to drive slowly.', d:[4,5,6,7,8,9], if:S => F(S, 'nb_learn') || F(S, 'nb_nod') || F(S, 'nb_wrap')},
+{h:'Ham in waffle: NOC divided', s:'Talks between both camps ended at 14:00, because the waffles did.', d:[4,5,6,8], if:S => F(S, 'woc_ham') || F(S, 'woc_two') || F(S, 'woc_ohm')},
+{h:'NOC staff found', s:'They were under the desk. All of them are well and would like the light off.', d:[9], if:S => F(S, 'tschunk_all')},
+{h:'World supply of limes reaches zero', s:'A person known as Sternkäfer declined to comment and asked for ice.', d:[8,9], if:S => F(S, 'tschunk_all') || F(S, 'tschunk_one') || F(S, 'tschunk_dry')},
 {h:'Fiber eaten', s:'Police are looking for a small person with a big tail. The victim was single-mode.', d:[3,4,5,6,7,8], if:S => N(S, 'squirrel') >= 1},
 {h:'“It only eats the good ones”', s:'In a blind tasting, copper came last. It was returned to the kitchen, with a note.', d:[4,5,6,7,8,9], if:S => N(S, 'squirrel') >= 2},
 {h:'Squirrel passes Heaven’s entrance exam', s:'It knew where all the emergency exits are. It had made two of them.', if:S => F(S, 'byte')},
