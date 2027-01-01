@@ -24,17 +24,17 @@ const mood = d => { S.mood = clampN(S.mood + d, 0, 100); };
 function makePairs() {
   const P = [], halls = Object.keys(D.HALLS), n = h => Object.values(D.SPOTS).filter(s => s.hall === h).length;
   for (const h of halls) {
-    const c = n(h), west = /^(A|TT|C1|B1)/.test(h), cnt = c + 2, truth = [];
+    const c = n(h), west = /^(A|TT|C1|D1)/.test(h), cnt = c + 2, truth = [];
     for (let i = 0; i < Math.max(1, Math.floor(c / 2)); i++) truth.push(i ? pick1(['ok', 'dirty']) : 'ok');
     while (truth.length < cnt) truth.push(pick1(['dirty', 'dead', 'dead', 'dead', 'other', 'other']));
-    shuf(truth).forEach((t, i) => P.push({id:`${h}-${String(i * 2 + 1 + Math.floor(rnd() * 2)).padStart(2, '0')}`, hall:h, label:rnd() < .72 ? (west ? 'cw' : 'ce') : (west ? 'ce' : 'cw'), st:'?', used:null, _t:t, ...(t === 'other' ? {_o:pick1(halls.filter(x => x !== h && x !== 'TT'))} : {})}));
+    shuf(truth).forEach((t, i) => P.push({id:`${D.HALLS[h].c}-${String(i * 2 + 1 + Math.floor(rnd() * 2)).padStart(2, '0')}`, hall:h, label:rnd() < .72 ? (west ? 'cw' : 'ce') : (west ? 'ce' : 'cw'), st:'?', used:null, _t:t, ...(t === 'other' ? {_o:pick1(halls.filter(x => x !== h && x !== 'TT'))} : {})}));
   }
   return P;
 }
 /* every field of a game with its starting value: a new field goes in here, and old saves get it from here too */
 const blank = seed => ({v:VERSION, seed, rng:seed | 0, seq:0, t:D.T0, phase:'build', speed:1, mood:70, angels:[], vou:D.START.vou, mate:D.START.mate, beer:D.START.beer, jobs:[], fb:0, evpn:0, cores:{}, paths:{}, ups:{}, sw:{}, links:[], pairs:[], svc:{}, vlans:{}, tickets:[], inc:[],
     stats:{peak:0, peakAt:0, solved:0, missed:0, loops:0, traced:0, moodSum:0, moodN:0, appPeak:0, tb:0, lost:0, thirsty:0, work:0, shifts:0, early:0, packed:0, fixed:0, handy:0, perfect:0, mateDry:0, foodDry:0, crises:0, broke:0, slept:0, showers:0, sips:0, six:0, runs:0, dishes:0, beats:0, goals:0, given:0, allnight:0, rec:0, black:0, calls:0, pulled:0, counted:0, minis:{}}, log:[], adj:{}, px:{}, tp:{}, ax:{}, loads:[], hist:[], plan:[], iplan:[], hole:{}, day:0, last:D.T0,
-    me:{energy:85, jit:0, woke:D.T0 - 1, ate:D.T0 - 1, shw:0, meals:0, slept:6}, crew:{}, off:{}, offer:{t:0, ids:[]}, flags:{}, seen:{}, visit:null, nextVisit:D.T0 + .4, owed:0, dry:{mate:0, food:0, mst:0, fst:0}, rot:{}, daily:{run:0, dish:0, beg:0, loan:0}, sleep:0, nap:0, skip:0, pend:null, stk:{}, cy:{n:1, found:0, loose:[], on:{}, next:D.T0 + .5}, shirts:null, papers:[], voc:{st:{}, dark:{}, tape:{}}, poc:{at:{}, tape:{}, quiet:0}, fav:{day:-1, next:0, on:{}, met:{}}, dep:{wait:0, ok:0, strap:0}, party:{n:0, bye:0, done:0, say:-1}, goals:null, morning:null});
+    me:{energy:85, jit:0, woke:D.T0 - 1, ate:D.T0 - 1, shw:0, meals:0, slept:6}, crew:{}, off:{}, offer:{t:0, ids:[]}, flags:{}, seen:{}, visit:null, nextVisit:D.T0 + .4, owed:0, dry:{mate:0, food:0, mst:0, fst:0}, rot:{}, daily:{run:0, dish:0, beg:0, loan:0}, sleep:0, nap:0, skip:0, pend:null, stk:{}, cy:{n:1, found:0, loose:[], on:{}, next:D.T0 + .5}, shirts:null, papers:[], voc:{st:{}, dark:{}, tape:{}}, poc:{at:{}, tape:{}, quiet:0}, fav:{day:-1, next:0, on:{}, met:{}}, signs:1, dep:{wait:0, ok:0, strap:0}, party:{n:0, bye:0, done:0, say:-1}, goals:null, morning:null});
 function newGame(seed) {
   seed = +seed | 0; S = blank(seed);
   S.pairs = makePairs();
@@ -60,12 +60,17 @@ G.flush = () => { if (unsaved) save(); };
    A new field needs no step: repair() takes it from blank(). Texts that were removed (tickets, visitors, incidents) are taken out of the save. */
 const MIGRATE = {};
 const kindOf = v => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v === 'number' ? Number.isFinite(v) ? 'number' : 'bad' : typeof v;
+/* games from before the halls had these names: fiber labels and stored texts get the new ones, ids (a bare 'A1') stay */
+const SIGNS = {A4U:'C3U', A4:'C3', AX:'M', A1:'C0', TT:'T', A2:'C2', B1U:'D1U', B2U:'D2U', B3U:'D3U', B4U:'D4U', B1:'D1', B2:'D2', B3:'D3', B4:'D4', B5:'D5', B7:'D7', C1:'MU', FEU:'EU', FE:'E'};
+const resign = s => s in SIGNS ? s : s.replace(/\b([A-F][\dETX]U?|TT|FEU)-(\d\d)\b/g, (m, h, n) => SIGNS[h] ? SIGNS[h] + '-' + n : m).replace(/\b(A[124]|B[1-57])\b(?!-\d)/g, m => SIGNS[m] || m).replace(/Central Entrance/g, 'Main Entrance').replace(/Central, upstairs/g, 'Main Entrance, upstairs').replace(/C3 conference floors/g, 'C3 upstairs').replace(/glass hall/g, 'winter garden').replace(/“zeroday”/g, '“uptime”').replace(/“rubiks”/g, '“loopback”');
+function newSigns(x) { const walk = v => { if (typeof v === 'string') return resign(v); if (v && typeof v === 'object') for (const k of Object.keys(v)) v[k] = walk(v[k]); return v; }; for (const k of ['pairs', 'links', 'jobs', 'tickets', 'inc', 'log', 'morning', 'offer', 'pend']) if (x[k]) x[k] = walk(x[k]); x.cy && Array.isArray(x.cy.loose) && (x.cy.loose = []); x.signs = 1; }
 function repair(x) {
   const o = v => kindOf(v) === 'object', num = Number.isFinite; if (!o(x) || !num(x.t) || !(x.v <= VERSION)) return null;
   while (x.v < VERSION) { if (!MIGRATE[x.v]) return null; MIGRATE[x.v](x); x.v++; }
   /* games from before the Fritten!Box and EVPN: whoever has a way out is past the first, and VLANs that worked keep working */
   if (![0, 1, 2].includes(x.fb)) x.fb = o(x.ups) && Object.keys(x.ups).length ? 2 : o(x.cores) && Object.keys(x.cores).length || o(x.sw) && Object.keys(x.sw).length ? 1 : 0;
   if (![0, 1].includes(x.evpn)) x.evpn = o(x.vlans) && Object.keys(x.vlans).length ? 1 : 0;
+  if (x.signs !== 1) newSigns(x);
   const b = blank(num(x.seed) ? x.seed : 1), fill = (a, d) => { for (const k in d) if (d[k] === null ? a[k] === undefined : kindOf(a[k]) !== kindOf(d[k])) a[k] = d[k]; };
   const lostPairs = !Array.isArray(x.pairs) || !x.pairs.length, fresh = ['day', 'rng'].filter(k => !num(x[k])); const noTeams = !o(x.voc); if (x.phase === 'over') { if (!o(x.party)) x.party = {done:1}; if (!o(x.dep)) x.dep = {ok:(x.stats || {}).packed}; } fill(x, b); for (const k of ['stats', 'me', 'dry', 'daily', 'cy', 'offer', 'voc', 'poc', 'fav', 'dep', 'party']) fill(x[k], b[k]);
   if (noTeams) for (let t = Math.max(x.t + 4, 62); t < D.CLOSE - 4; t += 19) x.iplan.push(['pulled', t]);   // games from before people pulled cables

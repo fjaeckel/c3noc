@@ -1,11 +1,11 @@
-/* The map: one SVG, our own drawing of the halls. World units are 4 per metre with y flipped; markers keep their size on
+/* The map: one SVG of an invented venue. World units are 4 per metre with y flipped; markers keep their size on
    screen through --ns. draw() is keyed (only markup that changed touches the DOM), tick() only swaps classes. */
 const MAP = (() => {
   const K = 4, TOP = 466, NS = 'http://www.w3.org/2000/svg';
   const X = x => +(x * K).toFixed(1), Y = y => +((TOP - y) * K).toFixed(1), P = p => X(p[0]) + ' ' + Y(p[1]);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot;
-  const BOX = {x0:86, x1:806, y0:134, y1:460};                  // what "the whole map" means, in metres
+  const BOX = {x0:86, x1:806, y0:126, y1:460};                  // what "the whole map" means, in metres
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ui = () => typeof UI === 'undefined' ? null : UI;
 
@@ -25,21 +25,20 @@ const MAP = (() => {
 
   /* ---------- where the labels go: [text, x, y, size, sub, rotation, outside the hall?] ---------- */
   const LAB = {
-    A4:['A4', 152, 359, 19], AX:['Central Entrance', 201.5, 306, 6.1, '', -42], A1:['A1', 249, 211, 22], TT:['Food tent', 237, 182, 8, '', 51],
-    A2:['A2', 164, 205, 12], B1:['B1', 365, 266, 17, 0, 0, 1], B2:['B2', 470, 266, 17, 0, 0, 1], B3:['B3', 546, 266, 17, 0, 0, 1],
-    B4:['B4', 623, 253, 17, 0, 0, 1], B7:['B7', 480, 144, 17, 0, 0, 1], FE:['East', 702, 269, 15, 0, 0, 1],
-    A4U:['A4 up', 152, 370, 14, 0, 0, 1], C1:['Central up', 294, 332, 10, 0, 0, 1], B1U:['B1 up', 367, 266, 15, 0, 0, 1], B2U:['B2 up', 471, 266, 15, 0, 0, 1],
-    B3U:['B3 up', 547, 266, 15, 0, 0, 1], B4U:['B4 up', 623, 256, 15, 0, 0, 1], FEU:['East up', 696, 269, 14, 0, 0, 1],
+    A4:['C3', 137, 340, 16], AX:['Main Entrance', 274, 322, 6, '', -90], A1:['C0', 166, 202, 22], TT:['Food tent', 285, 199, 5.6, ''],
+    A2:['C2', 307, 164, 11], B1:['D1', 380, 364, 15, 0, 0, 1], B2:['D2', 428, 146, 15, 0, 0, 1], B3:['D3', 516, 146, 15, 0, 0, 1],
+    B4:['D4', 591, 364, 15, 0, 0, 1], B7:['D7', 470, 364, 15, 0, 0, 1], FE:['East', 696, 188, 15, 0, 0, 1],
+    A4U:['C3 up', 140, 290, 13, 0, 0, 1], C1:['Main up', 270, 300, 6.5, '', -90], B1U:['D1 up', 380, 364, 14, 0, 0, 1], B2U:['D2 up', 428, 146, 14, 0, 0, 1],
+    B3U:['D3 up', 516, 146, 14, 0, 0, 1], B4U:['D4 up', 591, 364, 14, 0, 0, 1], FEU:['East up', 700, 190, 14, 0, 0, 1],
   };
   const UPAT = {wil:[227, 443], lol:[290, 449], mag:[352, 443], hur:[711, 447], bcx:[776, 443]};
 
   /* ---------- corridors: links walk along these, side by side ---------- */
   const N = {cw:D.CORES.cw.at, ce:D.CORES.ce.at,
-    q:[226, 360], y0:[262, 350], y1:[340, 350], y2:[414, 350], y3:[470, 350], y4:[546, 350], y5:[581, 350], y6:[623, 350], y7:[692, 348],
-    c0:[414, 276], c1:[424, 256], a0:[236, 317], a1:[212, 294], a2:[184, 268], a3:[181, 246], e0:[256, 318], e1:[276, 298]};
-  const EDGES = 'cw-y0 q-y0 y0-y1 y1-y2 y2-y3 y3-y4 y4-y5 y5-y6 y6-y7 y7-ce y2-c0 c0-c1 cw-a0 a0-a1 a1-a2 a2-a3 cw-e0 a0-e0 e0-y0 e0-e1'.split(' ').map(e => e.split('-'));
-  const GATES = {A4:['cw', 'q'], A4U:['cw', 'a0'], AX:['e0', 'e1'], C1:['e1'], A1:['a1', 'e0'], TT:['a3'], A2:['a3'], B1:['y1', 'y2'], B1U:['y1', 'y2'], B2:['y2', 'y3'],
-    B2U:['y3'], B3:['y4'], B3U:['y4'], B4:['y5', 'y6'], B4U:['y5', 'y6'], B7:['c1'], FE:['ce', 'y7'], FEU:['ce', 'y7']};
+    q:[199, 344], w1:[199, 257], s1:[246, 256], s2:[250, 206], e0:[302, 318], m0:[306, 250], m1:[366, 250], m2:[428, 250], m3:[470, 250], m4:[520, 250], m5:[591, 250], m6:[640, 250]};
+  const EDGES = 'cw-q q-w1 w1-s1 cw-s1 s1-s2 cw-e0 e0-m0 s1-m0 m0-m1 m1-m2 m2-m3 m3-m4 m4-m5 m5-m6 m6-ce'.split(' ').map(e => e.split('-'));
+  const GATES = {A4:['cw', 'q'], A4U:['cw', 'q'], AX:['cw', 'e0', 's1'], C1:['cw', 'e0', 's1'], A1:['s1', 's2', 'w1'], TT:['s2', 'm0'], A2:['s2'], B1:['m1'], B1U:['m1'], B2:['m1', 'm2'],
+    B2U:['m2'], B3:['m4'], B3U:['m4'], B4:['m5'], B4U:['m5'], B7:['m3'], FE:['ce', 'm6'], FEU:['ce', 'm6']};
   const adj = {}; for (const [a, b] of EDGES) { (adj[a] = adj[a] || []).push(b); (adj[b] = adj[b] || []).push(a); }
   const nd = (a, b) => hyp(a[0] - b[0], a[1] - b[1]);
   const walkMemo = {};
@@ -149,28 +148,24 @@ const MAP = (() => {
   const span = (n, f) => Array.from({length:n}, (_, i) => f(i));
   const man = (x, y, i, arm) => put(x, y, 1, G.man(COL[i % 6], arm));
   const DECOR = {
-    A4:() => { const u = [.777, .63], v = [.63, -.777], o = [129, 396];  // u along the stage, v away from it
-      const at2 = (a, b) => [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b];
-      return seats('A4', [...span(8, i => [at2(-27, 21 + i * 5), at2(-3, 21 + i * 5)]), ...span(8, i => [at2(3, 21 + i * 5), at2(27, 21 + i * 5)]), ...span(6, i => [at2(-27, 66 + i * 5), at2(-3, 66 + i * 5)]), ...span(6, i => [at2(3, 66 + i * 5), at2(27, 66 + i * 5)])]) + put(o[0] - 3, o[1] + 2, 1, G.stage(48, 'var(--me)'), -39); },
-    AX:() => put(275, 292, .8, G.queue, -51) + man(188, 272, 1) + man(196, 284, 3) + put(247, 336, .8, G.angel) + man(290, 268, 4),
-    A1:() => tables('A1', {keep:[[238, 262, 12], [229, 272, 9]]}) + put(238, 257, .85, G.rocket) + put(227, 271, .7, G.bar, 51) + man(246, 258, 5, 1) + man(288, 250, 0) + man(262, 236, 2) + put(309, 194, .9, G.angel),
-    TT:() => { const [a, b, c, d] = D.HALLS.TT.poly, l = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; let s = '';
-      for (let i = 0; i < 12; i += 2) s += polyD([l(a, d, i / 12), l(b, c, i / 12), l(b, c, (i + 1) / 12), l(a, d, (i + 1) / 12)]);
-      return `<path class="stripe" d="${s}"/>` + tables('TT', {round:1, sx:10, sy:9, keep:[[237, 182, 14], [229, 192, 8], [245, 172, 8], [206, 208, 14]]}); },
-    A2:() => tables('A2', {round:1, sx:11, sy:10}) + put(192, 190, .8, G.bar, 51) + put(214, 146, .9, G.ball) + man(207, 146, 0, 1) + man(219, 151, 3, 1),
-    B1:() => tables('B1', {only:p => p[0] < 398 && p[1] > 306, round:1, keep:[[351, 318, 14]]}) + put(349, 316, .95, G.pit) + put(376, 297, .85, G.bar) + man(343, 296, 4) + man(377, 289, 2),
-    B2:() => tables('B2', {keep:[[492, 312, 8], [486, 288, 7]]}) + put(494, 310, .8, G.gear) + put(486, 287, .7, G.bar) + man(453, 303, 1) + man(484, 296, 5),
-    B3:() => tables('B3', {sx:11, only:p => p[1] < 300}) + put(531, 320, .8, G.pot) + put(562, 320, .8, G.pot) + put(534, 288, .8, G.angel),
-    B4:() => tables('B4', {keep:[[608, 284, 9]]}) + put(608, 284, .8, G.bar) + man(622, 300, 0) + man(596, 296, 3),
-    B7:() => `<path class="wall" d="M${P([440, 198])}L${P([500, 198])}"/>` + seats('B7', [...span(9, i => [[459 + i * 5, 205], [459 + i * 5, 234]]), ...span(9, i => [[459 + i * 5, 164], [459 + i * 5, 192]])], 9.5) + put(509, 219, .9, G.stage(28, 'var(--t2)'), 90) + put(509, 178, .9, G.stage(28, 'var(--cdn)'), 90) + put(414, 233, .8, G.tree) + put(442, 226, .8, G.bar),
-    FE:() => put(708, 303, .85, G.queue) + put(708, 298, .85, G.queue) + man(679, 317, 2) + man(702, 311, 0) + man(690, 319, 4) + man(722, 292, 3),
-    A4U:() => seats('A4U', span(4, i => [[174 + i * 3.6, 318 - i * 4.6], [190 + i * 3.6, 330 - i * 4.6]]), 8) + tables('A4U', {only:p => p[0] > 205, round:1}) + man(200, 337, 2),
-    C1:() => tables('C1', {round:1, only:p => p[0] > 290}) + put(257, 325, .8, G.queue, 51) + man(282, 279, 0) + man(263, 299, 3) + put(239, 344, .8, G.angel),
-    B1U:() => put(350, 318, .9, G.cloud) + put(396, 296, .9, G.cloud) + put(378, 292, .7, G.cloud) + put(362, 311, .85, G.angel) + put(394, 318, .85, G.angel) + put(343, 302, .85, G.angel) + put(398, 309, .75, G.angel),
-    B2U:() => tables('B2U', {round:1}) + man(450, 306, 1),
-    B3U:() => tables('B3U', {round:1, keep:[[559, 299, 9]]}) + put(560, 297, .9, G.tea) + man(530, 316, 5),
-    B4U:() => seats('B4U', span(7, i => [[604 + i * 5, 280], [604 + i * 5, 304]])) + put(596, 291, .8, G.stage(26, 'var(--ok)'), -90) + tables('B4U', {only:p => p[1] > 310}),
-    FEU:() => tables('FEU', {round:1}) + man(676, 306, 4),
+    A4:() => seats('A4', span(13, i => { const x = 118 + i * 5, h = Math.sqrt(Math.max(0, 43 * 43 - (x - 146) ** 2)); return [[x, 352 - h], [x, 352 + h]]; }), 10) + put(104, 352, .95, G.stage(40, 'var(--me)'), -90),
+    AX:() => put(258, 276, .8, G.queue) + man(212, 306, 1) + man(270, 318, 3) + put(214, 320, .8, G.angel) + man(238, 290, 4),
+    A1:() => tables('A1', {keep:[[190, 166, 12], [116, 190, 8]]}) + put(190, 160, .85, G.rocket) + put(112, 190, .7, G.bar, 90) + man(200, 166, 5, 1) + man(150, 236, 0) + man(132, 184, 2) + put(226, 216, .9, G.angel),
+    TT:() => { const p = D.HALLS.TT.poly, c = D.HALLS.TT.at; let s = ''; for (let i = 0; i < p.length; i += 2) s += polyD([c, p[i], p[(i + 1) % p.length]]); return `<path class="stripe" d="${s}"/>` + man(270, 206, 0) + man(301, 208, 4); },
+    A2:() => tables('A2', {round:1, sx:11, sy:9}) + put(334, 149, .8, G.bar) + put(308, 180, .9, G.ball) + man(298, 149, 0, 1) + man(312, 148, 3, 1),
+    B1:() => tables('B1', {only:p => p[1] < 312, round:1, keep:[[386, 284, 14]]}) + put(386, 284, .95, G.pit) + put(374, 308, .85, G.bar) + man(344, 306, 4) + man(371, 344, 2),
+    B2:() => tables('B2', {keep:[[470, 170, 8], [394, 180, 7]]}) + put(470, 166, .8, G.gear) + put(397, 180, .7, G.bar) + man(420, 214, 1) + man(446, 190, 5),
+    B3:() => tables('B3', {sx:11, only:p => p[1] < 184}) + put(498, 214, .8, G.pot) + put(520, 214, .8, G.pot) + put(492, 186, .8, G.angel),
+    B4:() => tables('B4', {keep:[[590, 280, 9]]}) + put(590, 279, .8, G.bar) + man(592, 312, 0) + man(556, 304, 3),
+    B7:() => `<path class="wall" d="M${P([470, 300])}L${P([470, 350])}"/>` + seats('B7', span(7, i => [[430, 302 + i * 5], [465, 302 + i * 5]]).concat(span(7, i => [[475, 302 + i * 5], [510, 302 + i * 5]])), 9.5) + put(448, 342, .9, G.stage(28, 'var(--t2)')) + put(492, 342, .9, G.stage(28, 'var(--cdn)')) + put(424, 279, .8, G.tree) + put(514, 279, .8, G.tree) + put(446, 281, .8, G.bar),
+    FE:() => put(706, 276, .85, G.queue) + put(706, 271, .85, G.queue) + man(662, 212, 2) + man(690, 214, 0) + man(700, 250, 4) + man(728, 254, 3),
+    A4U:() => seats('A4U', span(4, i => [[122, 342 - i * 4.6], [144, 342 - i * 4.6]]), 8) + tables('A4U', {only:p => p[0] > 152, round:1}) + man(152, 376, 2),
+    C1:() => tables('C1', {round:1, only:p => p[1] > 300 && p[0] > 244}) + put(228, 300, .8, G.queue) + man(264, 282, 0) + man(232, 284, 3) + put(266, 334, .8, G.angel),
+    B1U:() => put(372, 342, .9, G.cloud) + put(390, 308, .9, G.cloud) + put(346, 282, .7, G.cloud) + put(372, 312, .85, G.angel) + put(391, 342, .85, G.angel) + put(345, 304, .85, G.angel) + put(386, 284, .75, G.angel),
+    B2U:() => tables('B2U', {round:1}) + man(444, 180, 1),
+    B3U:() => tables('B3U', {round:1, keep:[[528, 186, 9]]}) + put(528, 184, .9, G.tea) + man(492, 176, 5),
+    B4U:() => seats('B4U', span(6, i => [[588 + i * 5, 312], [588 + i * 5, 338]])) + put(583, 336, .7, G.stage(20, 'var(--ok)'), -90) + tables('B4U', {only:p => p[1] < 300}),
+    FEU:() => tables('FEU', {round:1}) + man(680, 214, 4),
   };
   function hallMarkup(id) { const h = D.HALLS[id], d = polyD(h.poly);
     return `<path class="h-shadow" d="${d}" transform="translate(9 9)"/><path class="h-floor f-${id[0]}" d="${d}"/><g class="h-decor">${DECOR[id] ? DECOR[id]() : ''}</g><path class="h-hatch" d="${d}"/><path class="h-line" d="${d}"/><path class="h-sel" d="${d}"/>`; }
@@ -180,22 +175,21 @@ const MAP = (() => {
   function sceneryMarkup() {
     const g = []; const x0 = -200, x1 = 1100, y0 = -90, y1 = 690; let a = '', b = '';
     for (let x = x0; x <= x1; x += 20) (x % 40 ? a += `M${P([x, y0])}V${Y(y1)}` : b += `M${P([x, y0])}V${Y(y1)}`);
-    for (let y = y0 - 2; y <= y1; y += 20) ((y - 8) % 40 ? a += `M${P([x0, y])}H${X(x1)}` : b += `M${P([x0, y])}H${X(x1)}`);
+    for (let y = y0 + 10; y <= y1; y += 20) (y % 40 ? a += `M${P([x0, y])}H${X(x1)}` : b += `M${P([x0, y])}H${X(x1)}`);
     g.push(`<path class="grid" d="${a}"/><path class="grid g2" d="${b}"/>`);
-    /* the same grid squares as on the real map: columns 11 to 45, rows C to Q, 20 metres each */
-    for (let i = 0; i < 18; i++) for (const y of [131, 461]) g.push(`<text class="g-t" x="${X(110 + i * 40)}" y="${Y(y) + 10}">${11 + i * 2}</text>`);
-    for (let i = 0; i < 8; i++) for (const x of [87, 804]) g.push(`<text class="g-t" x="${X(x)}" y="${Y(158 + i * 40) + 10}">${String.fromCharCode(81 - i * 2)}</text>`);
+    for (let i = 0; i < 18; i++) for (const y of [123, 461]) g.push(`<text class="g-t" x="${X(100 + i * 40)}" y="${Y(y) + 10}">${String.fromCharCode(65 + i)}</text>`);
+    for (let i = 0; i < 8; i++) for (const x of [81, 804]) g.push(`<text class="g-t" x="${X(x)}" y="${Y(140 + i * 40) + 10}">${8 - i}</text>`);
     for (const [n, p] of D.YARDS) g.push(`<path class="yard" d="${polyD(p)}"/>`);
-    g.push(`<path class="road" d="M${P([60, 372])}Q${P([84, 330])} ${P([104, 262])}T${P([160, 122])}"/><path class="road-l" d="M${P([60, 372])}Q${P([84, 330])} ${P([104, 262])}T${P([160, 122])}"/>`);
+    g.push(`<path class="road" d="M${P([84, 480])}Q${P([58, 380])} ${P([66, 280])}T${P([48, 90])}"/><path class="road-l" d="M${P([84, 480])}Q${P([58, 380])} ${P([66, 280])}T${P([48, 90])}"/>`);
     const rx = 400, rw = 246, ry = 418, rh = 36, oval = `<rect x="${X(rx)}" y="${Y(ry)}" width="${rw * K}" height="${rh * K}" rx="${rh * K / 2}"/>`;   // Model Citizens get a model railway
     g.push(`<g class="rail-bed">${oval}</g><g class="rail-tie">${oval}</g><g class="rail">${oval}</g>`);
     g.push(`<text class="motto" x="${X(523)}" y="${Y(396)}">Model Citizens</text>` + put(480, 417, 1, G.train) + put(622, 388, .8, G.tree) + put(425, 394, .7, G.tree));
-    for (const [x, y, s] of [[118, 330, 1], [108, 350, .8], [130, 300, 1.1], [150, 268, .9], [92, 410, 1], [112, 437, .9], [170, 425, 1], [318, 164, 1], [334, 152, .8], [346, 184, .9], [350, 236, 1], [398, 186, .9], [420, 160, .8], [540, 182, 1], [560, 200, .8], [548, 214, .9], [600, 210, .9], [640, 226, 1], [672, 236, .85], [690, 214, 1], [752, 270, .9], [768, 250, 1], [745, 226, .8], [776, 345, .9], [764, 360, .7], [380, 384, .9], [664, 424, 1], [680, 402, .8], [368, 428, .8]]) g.push(put(x, y, s, G.tree));
-    for (const [x, y] of [[386, 370], [600, 370], [738, 286], [140, 232]]) g.push(put(x, y, 1, G.lamp));
-    g.push(put(374, 172, 1, G.tower), put(436, 264, 1, G.truck('#FF8A3D')), put(433, 250, 1.05, G.truck('#22C47A')), put(664, 374, 1, G.lorry));
+    for (const [x, y, s] of [[92, 420, 1], [112, 440, .9], [172, 426, 1], [90, 300, .9], [92, 276, .8], [104, 268, 1], [172, 272, .9], [186, 292, 1], [186, 262, .8], [318, 330, .9], [326, 300, 1], [318, 290, .8], [326, 206, .9], [356, 196, .9], [362, 150, 1], [352, 132, .8], [568, 180, 1], [580, 212, .9], [566, 148, .8], [640, 216, .85], [628, 140, 1], [752, 300, .9], [768, 320, 1], [756, 188, .8], [778, 176, 1], [790, 240, .9], [788, 350, .7], [660, 330, 1], [690, 344, .8], [656, 366, .9], [380, 384, .9], [664, 424, 1], [680, 402, .8], [368, 428, .8], [246, 136, .8]]) g.push(put(x, y, s, G.tree));
+    for (const [x, y] of [[402, 374], [640, 374], [748, 286], [88, 246]]) g.push(put(x, y, 1, G.lamp));
+    g.push(put(604, 156, 1, G.tower), put(636, 178, 1, G.truck('#FF8A3D')), put(632, 196, 1.05, G.truck('#22C47A')), put(690, 380, 1, G.lorry));
     { const [x, y, w, h] = WALL, r = (a, b, c, d, f, q = 1.4) => `<rect class="ln" x="${X(a)}" y="${Y(b)}" width="${c * K}" height="${d * K}" rx="${q * K}" style="fill:${f}"/>`;      // the frame; the picture itself is #wall
       g.push(`<ellipse class="shd" cx="${X(x + w / 2)}" cy="${Y(y - h - 6.4)}" rx="${w * K * .46}" ry="${1.6 * K}"/>` + r(x + 8, y - h, 2.4, 6.6, '#AEB9D2', .4) + r(x + w - 10.4, y - h, 2.4, 6.6, '#AEB9D2', .4) + r(x - 1.6, y + 1.6, w + 3.2, h + 3.2, '#1E2640', 2) + r(x + w / 2 - 15, y + 7.4, 30, 7, 'var(--sun)', 1.6) + `<text x="${X(x + w / 2)}" y="${Y(y + 2.2)}" text-anchor="middle" font-size="${4.6 * K}" class="tiny">PIXELPINGS</text>` + man(x - 5, y - h - 5, 1, 1) + man(x + w + 4, y - h - 5.6, 4)); }
-    [[447, 263, 0], [450, 249, 2], [444, 252, 5], [566, 232, 0], [744, 306, 1], [750, 298, 0], [757, 312, 4], [742, 318, 3], [338, 222, 4], [160, 280, 2], [392, 250, 5]].forEach(p => g.push(man(p[0], p[1], p[2], p[0] % 2)));
+    [[624, 176, 0], [619, 193, 2], [648, 190, 5], [566, 230, 0], [750, 246, 1], [757, 236, 0], [766, 252, 4], [752, 226, 3], [338, 222, 4], [118, 276, 2], [356, 236, 5]].forEach(p => g.push(man(p[0], p[1], p[2], p[0] % 2)));
     return g.join('');
   }
 
@@ -331,7 +325,7 @@ const MAP = (() => {
       if (p) { const lv = D.SPOTS[i.spot], o = (lv && lv.lvl !== lvl && nodes.find(n => n.id === i.spot) || {}).off; out.push({k:i.id + 'p', html:`<g class="ns"><g${o ? ` transform="translate(${o})"` : ''}><circle class="al-r" r="24"/><circle class="al-r two" r="24"/><g class="al-i" transform="translate(${UPAT[i.up] ? '44 -24' : '22 -28'})"><path class="ol" d="M0-12 12 9H-12z" style="fill:var(--sun)"/><path d="M0-4.4v6M0 5.4v.1"/></g></g></g>`, a:{class:'al', transform:`translate(${P(p)})`}}); }
       else if (D.HALLS[i.hall]) out.push({k:i.id + 'h', html:`<path class="al-h" d="${polyD(D.HALLS[i.hall].poly)}"/>`, a:{class:'al' + (D.HALLS[i.hall].lvl === lvl ? '' : ' far')}}); }
     for (const i of S.inc || []) if (i.type === 'squirrel' && i.state === 'open') { const r = routes[i.link]; if (r) out.push({k:i.id + 'sq', html:`<g class="ns"><g class="byte">${CROWD.squirrel(0, -6, 1.25)}</g></g>`, a:{class:'al', transform:`translate(${P(mid(r.pts))})`}}); }
-    if (S.flags.byte) out.push({k:'byte', html:`<g class="ns"><g class="byte">${CROWD.squirrel(0, 0, .95, 1)}</g></g>`, a:{class:'', transform:`translate(${P([254, 352])})`}});
+    if (S.flags.byte) out.push({k:'byte', html:`<g class="ns"><g class="byte">${CROWD.squirrel(0, 0, .95, 1)}</g></g>`, a:{class:'', transform:`translate(${P([266, 352])})`}});
     for (const c of S.cy.loose) out.push({k:'cy' + c.id, html:`<g class="ns"><g class="cyb">${CROWD.cyber(0, 0, c.r, 1.25)}</g></g>`, a:{class:'', transform:`translate(${P([c.x, c.y])})`, 'data-t':'cyber', 'data-id':c.id, role:'button', 'aria-label':'A CYBER sticker, pick it up'}});
     sync('alarm', out);
   }
@@ -372,7 +366,7 @@ const MAP = (() => {
   function show(b, f, k) { const cx = (X(b.x0) + X(b.x1)) / 2, cy = (Y(b.y0) + Y(b.y1)) / 2; return bound({k, x:(f.l + f.r) / 2 - cx * k, y:(f.t + f.b) / 2 - cy * k}); }
   function home() { const f = free(true), phone = size.w <= 760 && size.h > size.w;
     if (!phone && size.h >= 500) return show(BOX, f, fitK(f, BOX));
-    const b = {x0:94, x1:362, y0:134, y1:460}, k = phone ? (f.r - f.l) / ((b.x1 - b.x0) * K) : Math.max(.38, fitK(f, BOX)), v = show(b, f, k), tall = (b.y1 - b.y0) * K * k;
+    const b = {x0:92, x1:358, y0:130, y1:460}, k = phone ? (f.r - f.l) / ((b.x1 - b.x0) * K) : Math.max(.38, fitK(f, BOX)), v = show(b, f, k), tall = (b.y1 - b.y0) * K * k;
     if (!phone) v.x = f.l + 14 - X(b.x0) * k;
     if (tall > f.b - f.t) v.y = f.t - Y(b.y1) * k; return bound(v); }
   function fly(to, ms = 420) { cancelAnimationFrame(anim); bound(to); if (calm() || !ms) { Object.assign(view, to); return paint(); }

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.0]
+
+- New hall map, with new hall names. Saved games keep working.
+- A note says that the game goes offline on 10 January 2027, with a link to Series of Tubes.
+
 ## [1.2.1]
 
 - When a new version is out while you play, the game tells you and offers to reload. Your saved game stays.
@@ -32,5 +37,4 @@
 - Build the network of a hacker congress: seven days of build-up, four days of congress, one night of teardown.
 - The C3VOC brings video racks to five stages and the C3POC hangs up six phone antennas. Both depend on your network, and both help you back.
 - Ten more long-standing teams live on the map, from the LOC to the Seidenstraße. Bring them online, and ask one of them for a favour each day.
-- The stages, bars, helpdesks and teams stand where the real congress map has them, on the same grid.
 - Angels and visitors pull out cables by accident. Plug them back in, tape them down, or turn the culprit into an angel.

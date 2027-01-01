@@ -165,7 +165,7 @@ function byteDone(i, k) {
 }
 function loose(dt) {
   const c = S.cy; if (S.t < c.next || S.phase === 'over') return false; c.next = S.t + between(1, 2.4); if (c.loose.length > 7) return false;
-  const h = pick1(Object.values(D.SPOTS)), y = rnd() < .3; c.loose.push({id:S.seq = S.seq + 1, x:y ? between(330, 650) : h.at[0] + between(-16, 16), y:y ? between(341, 372) : h.at[1] + between(9, 17) * (rnd() < .5 ? -1 : 1), r:Math.round(between(-24, 24))}); return true;
+  const h = pick1(Object.values(D.SPOTS)), y = rnd() < .3; c.loose.push({id:S.seq = S.seq + 1, x:y ? between(320, 640) : h.at[0] + between(-16, 16), y:y ? between(236, 264) : h.at[1] + between(9, 17) * (rnd() < .5 ? -1 : 1), r:Math.round(between(-24, 24))}); return true;
 }
 
 /* ---------------- days ---------------- */
@@ -255,7 +255,7 @@ Object.assign(ACT, {
   run() { const e = live() || need1(S.daily.run !== dayIdx() + 1, 'One mate run a day. The bar still talks about the last one.') || need1(S.me.energy >= 10, 'You are too tired to steer a cargo bike.'); if (e) return e; S.daily.run = dayIdx() + 1; S.me.energy -= 10; return playNow('materun', {kind:'run', title:'Mate run', ctx:{a:'the NOC', b:'the bar', text:'Mate run'}}); },
   /* the way out when today's run is used up: once a day, and it is remembered */
   beg(k) { const e = live() || need1(k === 'mate' || k === 'food', 'Ask for what?') || need1(S.daily.beg !== dayIdx() + 1, 'You asked once today. There is a word for asking twice.'); if (e) return e; S.daily.beg = dayIdx() + 1;
-    if (k === 'mate') { S.mate += 16; mood(-3); say('The bar “zeroday” lends you 16 bottles and writes it on the wall, where everybody can read it.', 'info'); } else { S.vou += 5; S.daily.loan = 6; say('Petra lends you five vouchers. Tomorrow morning Petra wants six. They smile the whole time.', 'info'); }
+    if (k === 'mate') { S.mate += 16; mood(-3); say('The bar “uptime” lends you 16 bottles and writes it on the wall, where everybody can read it.', 'info'); } else { S.vou += 5; S.daily.loan = 6; say('Petra lends you five vouchers. Tomorrow morning Petra wants six. They smile the whole time.', 'info'); }
     after(); return ok(); },
   dish() { const e = live() || need1(S.daily.dish !== dayIdx() + 1, 'The kitchen says you did enough for today, and that you missed a spot.') || need1(S.me.energy >= 8, 'You are too tired. You would dry your hands on the soup.'); if (e) return e; S.daily.dish = dayIdx() + 1; S.me.energy -= 8; return playNow('dishes', {kind:'dish', title:'Dishes in the angel kitchen', ctx:{a:'the NOC', b:'the angel kitchen', text:'Dishes'}}); },
   miniDone(r = {}) { const p = S.pend; if (!p) return no('Nothing to finish.'); S.pend = null; const x = endMini(p, r && typeof r === 'object' ? r : {}); after(); return x || ok(); },

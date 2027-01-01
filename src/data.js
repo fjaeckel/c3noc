@@ -1,5 +1,5 @@
-/* Fixed data: the halls, the spots that want a switch, the loan pool. The map is our own simplified drawing of the
-   Hamburg Messe halls (metres, y up). Who sits where follows the public congress map at https://40c3.c3nav.de. */
+/* Fixed data: the halls, the spots that want a switch, the loan pool. The venue is invented:
+   no such building exists, and nobody sits there in real life. Metres, y up. */
 const D = {};
 const VERSION = 2;
 
@@ -9,38 +9,38 @@ D.OPEN = 7 * 24 + 10;     // 27 Dec, 10:00: doors
 D.CLOSE = 10 * 24 + 18;   // 30 Dec, 18:00: closing event over
 D.TRUCK = 11 * 24 + 8;    // 31 Dec, 08:00: the loan pool's truck leaves
 
-/* ---- halls. poly in metres (x right, y up). lvl 0 or 1. opens = day index when we may enter ---- */
+/* ---- halls. poly in metres (x right, y up). c = short name on signs and fiber labels (the key is only an id, saves use it).
+   lvl 0 or 1. opens = day index when we may enter ---- */
 D.HALLS = {
-  A4: {n:'Hall A4', sub:'Stage “access”', lvl:0, opens:0, poly:[[167,290],[225,337],[156,422],[98,375]], at:[160,357]},
-  AX: {n:'Central Entrance', sub:'Atrium and NOC', lvl:0, opens:0, poly:[[170,287],[186,263],[250,312],[297,254],[310,265],[232,361],[214,346],[227,337]], at:[214,304]},
-  A1: {n:'Hall A1', sub:'Habitats', lvl:0, opens:0, poly:[[273,156],[335,205],[250,311],[188,262]], at:[262,233]},
-  TT: {n:'Food Court Tent', sub:'Between A1 and A2', lvl:0, opens:2, poly:[[242,152],[268,155],[186,257],[180,238]], at:[214,207]},
-  A2: {n:'Hall A2', sub:'c3lounge', lvl:0, opens:1, poly:[[209,129],[236,151],[172,229],[144,208]], at:[190,179]},
-  B1: {n:'Hall B1', sub:'Kidspace', lvl:0, opens:1, poly:[[340,281],[406,281],[406,332],[324,332],[324,309]], at:[368,308]},
-  B2: {n:'Hall B2', sub:'Making and hacking', lvl:0, opens:1, poly:[[422,281],[519,281],[519,331],[422,331]], at:[470,306]},
-  B3: {n:'Hall B3', sub:'Angel kitchen', lvl:0, opens:2, poly:[[519,281],[573,281],[573,331],[519,331]], at:[546,306]},
-  B4: {n:'Hall B4', sub:'Assemblies', lvl:0, opens:2, poly:[[589,268],[656,268],[656,335],[589,335]], at:[623,304]},
-  B7: {n:'Hall B7', sub:'“distribute” and “fork”', lvl:0, opens:1, poly:[[402,240],[516,240],[516,158],[443,158]], at:[475,199]},
-  FE: {n:'Entrance East', sub:'Cash desk and core east', lvl:0, opens:0, poly:[[672,283],[730,283],[730,331],[672,331]], at:[702,307]},
-  A4U:{n:'A4 conference floors', sub:'“modify” and NOC helpdesk', lvl:1, opens:3, poly:[[190,288],[232,322],[209,350],[167,316]], at:[199,319]},
-  C1: {n:'Central, upstairs', sub:'Infodesk', lvl:1, opens:0, poly:[[296,256],[309,266],[290,290],[290,296],[338,296],[338,309],[277,309],[232,361],[219,351]], at:[262,309]},
-  B1U:{n:'B1 upstairs', sub:'Heaven and awareness', lvl:1, opens:3, poly:[[338,283],[406,283],[406,331],[328,331],[328,309]], at:[369,307]},
-  B2U:{n:'B2 upstairs', sub:'Civil society', lvl:1, opens:3, poly:[[422,290],[521,290],[521,329],[422,329]], at:[471,309]},
-  B3U:{n:'B3 upstairs', sub:'House of Tea', lvl:1, opens:4, poly:[[521,290],[573,290],[573,329],[521,329]], at:[547,309]},
-  B4U:{n:'B4 upstairs', sub:'Stage “inspect”', lvl:1, opens:3, poly:[[589,274],[656,274],[656,334],[589,334]], at:[622,303]},
-  FEU:{n:'East, upstairs', sub:'CERT', lvl:1, opens:4, poly:[[660,300],[724,300],[724,330],[660,330]], at:[692,315]},
+  A4: {n:'Hall C3', c:'C3', sub:'Stage “access”', lvl:0, opens:0, poly:[[194.7,363.1],[185.1,383.2],[167.7,397],[146,402],[124.3,397],[106.9,383.2],[97.3,363.1],[97.3,340.9],[106.9,320.8],[124.3,307],[146,302],[167.7,307],[185.1,320.8],[194.7,340.9]], at:[146,352]},
+  AX: {n:'Main Entrance', c:'M', sub:'Foyer and NOC', lvl:0, opens:0, poly:[[202,262],[280,262],[280,350],[222,350],[202,330]], at:[241,306]},
+  A1: {n:'Hall C0', c:'C0', sub:'Habitats', lvl:0, opens:0, poly:[[112,148],[222,148],[238,164],[238,236],[222,252],[112,252],[96,236],[96,164]], at:[168,200]},
+  TT: {n:'Food Court Tent', c:'T', sub:'Between C0 and C2', lvl:0, opens:2, poly:[[308.4,219.3],[302.6,230.3],[292.1,236.9],[279.7,237.4],[268.7,231.6],[262.1,221.1],[261.6,208.7],[267.4,197.7],[277.9,191.1],[290.3,190.6],[301.3,196.4],[307.9,206.9]], at:[285,214]},
+  A2: {n:'Hall C2', c:'C2', sub:'c3lounge', lvl:0, opens:1, poly:[[262,142],[338,142],[352,156],[352,170],[338,184],[262,184]], at:[306,163]},
+  B1: {n:'Hall D1', c:'D1', sub:'Kidspace', lvl:0, opens:1, poly:[[334,272],[398,272],[398,350],[362,350],[362,316],[334,316]], at:[376,304]},
+  B2: {n:'Hall D2', c:'D2', sub:'Making and hacking', lvl:0, opens:1, poly:[[388,158],[480,158],[480,228],[372,228],[372,174]], at:[428,193]},
+  B3: {n:'Hall D3', c:'D3', sub:'Angel kitchen', lvl:0, opens:2, poly:[[480,158],[536,158],[554,193],[536,228],[480,228]], at:[514,193]},
+  B4: {n:'Hall D4', c:'D4', sub:'Assemblies', lvl:0, opens:2, poly:[[542,311],[562,272],[620,272],[640,311],[620,350],[562,350]], at:[591,311]},
+  B7: {n:'Hall D7', c:'D7', sub:'“distribute” and “fork”', lvl:0, opens:1, poly:[[412,272],[528,272],[514,350],[426,350]], at:[470,311]},
+  FE: {n:'Entrance East', c:'E', sub:'Cash desk and core east', lvl:0, opens:0, poly:[[652,200],[722,200],[740,222],[740,264],[722,286],[652,286]], at:[696,243]},
+  A4U:{n:'C3 upstairs', c:'C3U', sub:'“modify” and NOC helpdesk', lvl:1, opens:3, poly:[[187,358.5],[177.9,375.8],[161.2,386.3],[141.5,387],[124.2,377.9],[113.7,361.2],[113,341.5],[122.1,324.2],[138.8,313.7],[158.5,313],[175.8,322.1],[186.3,338.8]], at:[150,350]},
+  C1: {n:'Main Entrance, upstairs', c:'MU', sub:'Infodesk', lvl:1, opens:0, poly:[[210,266],[276,266],[276,344],[228,344],[210,326]], at:[243,305]},
+  B1U:{n:'D1 upstairs', c:'D1U', sub:'Heaven and awareness', lvl:1, opens:3, poly:[[338,276],[398,276],[398,346],[364,346],[364,314],[338,314]], at:[376,304]},
+  B2U:{n:'D2 upstairs', c:'D2U', sub:'Civil society', lvl:1, opens:3, poly:[[394,164],[480,164],[480,224],[378,224],[378,178]], at:[430,194]},
+  B3U:{n:'D3 upstairs', c:'D3U', sub:'House of Tea', lvl:1, opens:4, poly:[[480,164],[532,164],[547,193],[532,222],[480,222]], at:[512,193]},
+  B4U:{n:'D4 upstairs', c:'D4U', sub:'Stage “inspect”', lvl:1, opens:3, poly:[[550,311],[567,278],[615,278],[632,311],[615,344],[567,344]], at:[591,311]},
+  FEU:{n:'East, upstairs', c:'EU', sub:'CERT', lvl:1, opens:4, poly:[[670,206],[718,206],[732,224],[732,250],[670,250]], at:[700,228]},
 };
-/* Outdoor areas, scenery only: [label, polygon] */
+/* Outdoor areas, scenery only */
 D.YARDS = [
-  ['Yard', [[320,345],[665,345],[665,335],[320,335]]],
-  ['Courtyard', [[430,281],[540,281],[540,240],[402,240]]],
-  ['Messeplatz', [[730,283],[760,283],[775,331],[730,331]]],
+  ['Yard', [[312,230],[650,230],[650,270],[312,270]]],
+  ['Forecourt', [[740,210],[772,216],[780,262],[740,276]]],
 ];
 
 /* ---- core sites. on:'map' sites sit in the halls, 'edge' ones are drawn at the edge of the map ---- */
 D.CORES = {
-  cw: {n:'Core West', hw:'Junipurr MX960 Maine Coon', where:'NOC, Central Entrance', at:[232,340], lvl:0, asks:3},
-  ce: {n:'Core East', hw:'Junipurr MX480 Tomcat', where:'Entrance East', at:[695,299], lvl:0, asks:3},
+  cw: {n:'Core West', hw:'Junipurr MX960 Maine Coon', where:'NOC, Main Entrance', at:[236,326], lvl:0, asks:3},
+  ce: {n:'Core East', hw:'Junipurr MX480 Tomcat', where:'Entrance East', at:[682,262], lvl:0, asks:3},
   hh: {n:'PoP Hamburg', hw:'Junipurr MX204 Kitten', where:'a data center on Wendenstraße', at:[290,395], lvl:0, edge:1, asks:4},
   ber:{n:'PoP Berlin', hw:'Junipurr MX204 Other Kitten', where:'a rack in Berlin', at:[745,395], lvl:0, edge:1, asks:5},
 };
@@ -83,40 +83,40 @@ D.EVPN = {n:'EVPN fabric', asks:3};
    seats = wired ports wanted, ap = access points wanted, w = Gbit/s at a busy hour, keep = still needed during teardown until t ---- */
 const sp = (id, hall, x, y, n, seats, ap, w, o = {}) => ({id, hall, at:[x, y], n, seats, ap, w, lvl:D.HALLS[hall].lvl, ...o});
 D.SPOTS = Object.fromEntries([
-  sp('a4s','A4',135,385,'Stage “access”',20,4,3.0,{keep:D.CLOSE+4}),
-  sp('a4f','A4',165,330,'“access” front of house',18,4,2.0),
-  sp('a4b','A4',190,352,'“access” back rows',4,10,2.2),
-  sp('axd','AX',262,309,'Cash desk and phone helpdesk',22,5,1.2,{early:1}),
-  sp('yol','AX',285,285,'YOLOCOLO',24,0,9.0,{ten:1}),
-  sp('a1n','A1',246,281,'A1 north: lockpicks and solder',34,6,3.2),
-  sp('a1w','A1',220,236,'A1 west: capture the flag',40,4,4.6),
-  sp('a1e','A1',300,212,'A1 east: hackspaces',36,6,3.6),
-  sp('a1s','A1',280,175,'A1 south: cold north',34,6,3.2),
-  sp('tta','TT',206,208,'Food court tent',6,6,0.8),
-  sp('a2l','A2',200,160,'c3lounge stage',14,4,1.6),
-  sp('a2b','A2',180,184,'Bar “rubiks”',6,5,0.9,{keep:D.CLOSE+7}),
-  sp('b1k','B1',384,322,'Kidspace',16,5,1.2),
-  sp('b1b','B1',362,304,'Bar “zeroday”',18,5,1.6),
-  sp('b2w','B2',437,316,'B2 west: Pixelflut and arcade',36,4,2.6),
-  sp('b2c','B2',470,296,'B2 middle: robots and trains',34,5,2.6),
-  sp('b2e','B2',506,293,'B2 east: hardware hacking',32,4,3.4),
-  sp('b3k','B3',553,296,'Angel kitchen',8,6,0.8,{early:1,keep:D.CLOSE+8}),
-  sp('b4w','B4',612,319,'B4 west: retro corner',38,5,3.4),
-  sp('b4e','B4',639,311,'B4 east: 3D printers',36,5,3.4),
-  sp('b7d','B7',480,216,'Stage “distribute”',20,8,3.0),
-  sp('b7f','B7',484,176,'Stage “fork”',20,8,3.0),
-  sp('b7g','B7',427,219,'Glass hall',6,5,1.0),
-  sp('fec','FE',717,317,'Cash desk east',18,5,1.0,{early:1}),
-  sp('a4m','A4U',204,320,'Stage “modify”',14,5,1.6),
-  sp('a4w','A4U',176,302,'Workshops and NOC helpdesk',20,6,1.4),
-  sp('c1i','C1',281,282,'Infodesk',24,6,1.4,{early:1}),
-  sp('b1h','B1U',384,321,'Heaven',28,5,1.2,{early:1,keep:D.CLOSE+10}),
-  sp('b1a','B1U',368,292,'Awareness and quiet rooms',12,4,0.6),
-  sp('b2u','B2U',436,300,'Digital rights corner',34,6,2.2),
-  sp('b3t','B3U',537,318,'House of Tea',16,5,1.2),
-  sp('b4i','B4U',622,289,'Stage “inspect”',18,6,2.4),
-  sp('b4o','B4U',643,313,'Workshop tables',22,5,1.6),
-  sp('feu','FEU',672,322,'CERT',14,3,0.6,{early:1,keep:D.CLOSE+9}),
+  sp('a4s','A4',126,372,'Stage “access”',20,4,3.0,{keep:D.CLOSE+4}),
+  sp('a4f','A4',152,316,'“access” front of house',18,4,2.0),
+  sp('a4b','A4',172,362,'“access” back rows',4,10,2.2),
+  sp('axd','AX',258,296,'Cash desk and phone helpdesk',22,5,1.2,{early:1}),
+  sp('yol','AX',222,280,'YOLOCOLO',24,0,9.0,{ten:1}),
+  sp('a1n','A1',190,234,'C0 north: lockpicks and solder',34,6,3.2),
+  sp('a1w','A1',122,222,'C0 west: capture the flag',40,4,4.6),
+  sp('a1e','A1',216,184,'C0 east: hackspaces',36,6,3.6),
+  sp('a1s','A1',146,166,'C0 south: the sofa republic',34,6,3.2),
+  sp('tta','TT',285,220,'Food court tent',6,6,0.8),
+  sp('a2l','A2',278,166,'c3lounge stage',14,4,1.6),
+  sp('a2b','A2',334,164,'Bar “loopback”',6,5,0.9,{keep:D.CLOSE+7}),
+  sp('b1k','B1',380,334,'Kidspace',16,5,1.2),
+  sp('b1b','B1',360,292,'Bar “uptime”',18,5,1.6),
+  sp('b2w','B2',396,206,'D2 west: 3D printers',36,4,2.6),
+  sp('b2c','B2',430,176,'D2 middle: trains and old computers',34,5,2.6),
+  sp('b2e','B2',462,208,'D2 east: Pixelflut and arcade',32,4,3.4),
+  sp('b3k','B3',522,190,'Angel kitchen',8,6,0.8,{early:1,keep:D.CLOSE+8}),
+  sp('b4w','B4',570,322,'D4 west: hardware hacking',38,5,3.4),
+  sp('b4e','B4',614,300,'D4 east: robots and lasers',36,5,3.4),
+  sp('b7d','B7',444,312,'Stage “distribute”',20,8,3.0),
+  sp('b7f','B7',496,312,'Stage “fork”',20,8,3.0),
+  sp('b7g','B7',470,286,'Winter garden',6,5,1.0),
+  sp('fec','FE',716,226,'Cash desk east',18,5,1.0,{early:1}),
+  sp('a4m','A4U',134,360,'Stage “modify”',14,5,1.6),
+  sp('a4w','A4U',166,334,'Workshops and NOC helpdesk',20,6,1.4),
+  sp('c1i','C1',246,288,'Infodesk',24,6,1.4,{early:1}),
+  sp('b1h','B1U',382,328,'Heaven',28,5,1.2,{early:1,keep:D.CLOSE+10}),
+  sp('b1a','B1U',362,294,'Awareness and quiet rooms',12,4,0.6),
+  sp('b2u','B2U',416,198,'Digital rights corner',34,6,2.2),
+  sp('b3t','B3U',506,200,'House of Tea',16,5,1.2),
+  sp('b4i','B4U',608,322,'Stage “inspect”',18,6,2.4),
+  sp('b4o','B4U',574,298,'Workshop tables',22,5,1.6),
+  sp('feu','FEU',700,226,'CERT',14,3,0.6,{early:1,keep:D.CLOSE+9}),
 ].map(s => [s.id, s]));
 
 /* ---- services we run ourselves: slots = how many of the 8 server slots one copy takes ---- */

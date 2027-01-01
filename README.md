@@ -7,7 +7,7 @@ mate, food vouchers and volunteers.
 Play it at **https://c3noc.seriesoftub.es**, on a phone or a computer. It lives there around 40C3 and goes away some
 time after. The real thing, all year round, is [Series of Tubes](https://seriesoftub.es).
 
-This is a fan game. It is not run by the CCC or the C3NOC. The map of the halls is our own simplified drawing; who sits where, and the grid squares, follow the public map at [40c3.c3nav.de](https://40c3.c3nav.de). The names of
+This is a fan game. It is not run by the CCC or the C3NOC. The venue on the map is invented. The names of
 vendors and networks are puns; the real gear at the congress comes from pools such as [eventinfra.org](https://eventinfra.org/equipment).
 
 ## How it is made

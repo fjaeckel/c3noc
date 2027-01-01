@@ -10,7 +10,7 @@ C.TICKETS.push(
 {id:'mp05', team:'Kidspace', kind:'patch', spots:['b1k'], n:3, from:30, to:120, hrs:24, title:'Three ports and one adult', text:'We built a network from string and paper cups. Please send three real ports, and an adult who can explain what a VLAN is without looking at the floor.', done:'Three ports live. The adult now understands VLANs, too.', missed:'String and paper cups are in use in two halls. They have had fewer outages than you.'},
 {id:'mp06', team:'Model railway', kind:'patch', spots:['b2c'], n:3, from:36, to:58, hrs:24, title:'Our trains are too punctual', text:'Three ports: one for the trains, one for the signals and one for the delays. Ours run on time, so we have to import the delays from the real railway.', done:'All trains run. The delays arrive in real time.', missed:'The 9:42 is cancelled. It is 60 centimetres long.'},
 {id:'mp07', team:'Microscope people', kind:'patch', spots:['b2e'], n:1, from:50, to:140, hrs:24, title:'Our electron microscope is on a pallet', text:'It needs one port, a calm floor and no vibration at all. Your plan has put us between the dance workshop and the forklift route.', done:'First picture: a dust cap, 4 000 times enlarged. It looks angry.', missed:'Every picture shows the forklift, in a way.'},
-{id:'mp08', team:'Bar “zeroday”', kind:'patch', spots:['b1b'], n:1, from:44, to:150, hrs:24, title:'The bottle counter is still a person', text:'Our deposit machine needs a port. Until then a person counts the empty mate bottles, and that person has begun to look at your team differently.', done:'The machine does not look up when it sees the size of your crate. You are grateful.', missed:'The person has published the numbers. Per team.'},
+{id:'mp08', team:'Bar “uptime”', kind:'patch', spots:['b1b'], n:1, from:44, to:150, hrs:24, title:'The bottle counter is still a person', text:'Our deposit machine needs a port. Until then a person counts the empty mate bottles, and that person has begun to look at your team differently.', done:'The machine does not look up when it sees the size of your crate. You are grateful.', missed:'The person has published the numbers. Per team.'},
 {id:'mp09', team:'Workshop rooms', kind:'patch', spots:['a4w'], n:3, from:76, to:160, hrs:22, title:'The embroidery machine got half a file', text:'Our embroidery machines load patterns over the network. One lost its connection in the middle and has been stitching the same very confident rectangle since then.', done:'The rectangle is finished. It has a collar now, so we call it a shirt.', missed:'The rectangle is four metres long and is sold by the metre.'},
 {id:'mp10', team:'Speaker desk', kind:'patch', spots:['a4m'], n:2, from:82, to:166, hrs:22, title:'The laptop of last hope', text:'We keep one laptop for speakers whose own laptop dies on the way to the stage. It has every adapter ever made. It only lacks two ports, and looks like a shipwreck.', done:'Ready. The first speaker asked for an adapter from 1997 and got two.', missed:'Speakers in trouble are given a flip chart and a hug.'},
 {id:'mp11', team:'Postcard team', kind:'patch', spots:['b1h'], n:2, from:86, to:166, hrs:20, title:'We move packets, too', text:'Ours have stamps. We need two ports to print addresses. Our packet loss is below one percent and our latency is about a week.', done:'A postcard arrives at the NOC. It says “ACK”.', missed:'They wrote you a sad postcard about it. It will arrive in March.'},
@@ -33,13 +33,13 @@ C.TICKETS.push(
 
 /* ---- vlan ---- */
 {id:'mv01', team:'Radio team', kind:'vlan', spots:['fec','a4f'], vlan:{id:446,name:'radio-repeaters'}, from:16, to:96, hrs:28, title:'East cannot hear West', text:'Our radios work in the west and in the east, but not from one to the other. People say “over” and then start walking. One VLAN between the two repeaters would save many shoes.', done:'East hears West. West asks who has the ladder. Over.', missed:'Messages are repeated by hand. We should have known from the name.'},
-{id:'mv02', team:'Kidspace', kind:'vlan', spots:['b1k','c1i'], vlan:{id:1000,name:'found-parents'}, from:32, to:140, hrs:28, title:'A hotline for lost parents', text:'Children do not get lost here, they know c3nav by heart. Their parents do. We want a line to the Infodesk, so that we can report the grown-ups we find.', done:'First case: one parent, found near the synthesizers. They ask for ten more minutes.', missed:'Found parents wait in a corner with crayons. Most do not want to leave.'},
-{id:'mv03', team:'Music people', kind:'vlan', spots:['b7g','a2l'], vlan:{id:440,name:'two-pianos'}, from:42, to:158, hrs:28, title:'Two pianos, 250 metres apart', text:'One piano stands in the glass hall and one in the lounge. They can play together over the network if the delay stays below 10 milliseconds. Above 20 it is jazz.', done:'Four hands, two halls, one waltz. The delay was 2 milliseconds.', missed:'It is jazz.'},
+{id:'mv02', team:'Kidspace', kind:'vlan', spots:['b1k','c1i'], vlan:{id:1000,name:'found-parents'}, from:32, to:140, hrs:28, title:'A hotline for lost parents', text:'Children do not get lost here, they know the building by heart. Their parents do. We want a line to the Infodesk, so that we can report the grown-ups we find.', done:'First case: one parent, found near the synthesizers. They ask for ten more minutes.', missed:'Found parents wait in a corner with crayons. Most do not want to leave.'},
+{id:'mv03', team:'Music people', kind:'vlan', spots:['b7g','a2l'], vlan:{id:440,name:'two-pianos'}, from:42, to:158, hrs:28, title:'Two pianos, 250 metres apart', text:'One piano stands in the winter garden and one in the lounge. They can play together over the network if the delay stays below 10 milliseconds. Above 20 it is jazz.', done:'Four hands, two halls, one waltz. The delay was 2 milliseconds.', missed:'It is jazz.'},
 {id:'mv04', team:'The fridge table', kind:'vlan', spots:['b2c','b4w'], vlan:{id:273,name:'fridge'}, from:54, to:120, hrs:26, title:'Our fridge would like a VLAN', text:'Our fridge publishes what is in it. So the whole hall knows when there is pudding, and then there is none. We want the fridge and our phones in a private network.', done:'The pudding is confidential. It still disappears, but with privacy.', missed:'The pudding is now open source. It has been forked. With forks.'},
 {id:'mv05', team:'Power team', kind:'vlan', spots:['a1w','b4w','b2e'], vlan:{id:230,name:'power-meters'}, from:58, to:154, hrs:28, title:'Boxes that know who makes toast', text:'Our new power boxes measure each table, once per second. We can see who boils water, and when. For this we need one VLAN, and a strong character.', done:'Every table is metered. Table 14 makes toast at 3 in the morning.', missed:'Power use is estimated by smell.'},
 {id:'mv06', team:'Laser sculpture', kind:'vlan', spots:['axd','c1i'], vlan:{id:532,name:'laser'}, from:68, to:160, hrs:24, title:'A laser that draws your graph', text:'Our laser draws the network traffic on the ceiling of the atrium, live. If the network is down, it draws a flat line above everyone who comes in. So we thought you might like to help.', done:'Your graph is twelve metres wide now. No pressure.', missed:'The laser draws a flat line. Three people have brought flowers.'},
 {id:'mv07', team:'Stage managers', kind:'vlan', spots:['a4s','b7f','b4i'], vlan:{id:1200,name:'stage-clocks'}, from:80, to:160, hrs:24, title:'Three stages, three times', text:'Each stage has its own clock and each clock says it is right. They are 40 seconds apart. A runner left “access” at 14:00 and arrived at “fork” before they had left.', done:'One time for everybody. The runner wants their 40 seconds back.', missed:'The building has three time zones. The NOC is in the middle one.'},
-{id:'mv08', team:'Republic of Table 23', kind:'vlan', spots:['b4e','a1n'], vlan:{id:1848,name:'embassy'}, from:104, to:168, hrs:20, title:'Our embassy has no line home', text:'Our table is a republic, you may have heard. We opened an embassy in hall A1, next to the lockpickers, so it is always open. It needs a secure line to the capital, which is the end with the power strip.', done:'Diplomatic traffic flows. It is mostly about who brings snacks.', missed:'The ambassador commutes on a scooter, with a folder.'},
+{id:'mv08', team:'Republic of Table 23', kind:'vlan', spots:['b4e','a1n'], vlan:{id:1848,name:'embassy'}, from:104, to:168, hrs:20, title:'Our embassy has no line home', text:'Our table is a republic, you may have heard. We opened an embassy in hall C0, next to the lockpickers, so it is always open. It needs a secure line to the capital, which is the end with the power strip.', done:'Diplomatic traffic flows. It is mostly about who brings snacks.', missed:'The ambassador commutes on a scooter, with a folder.'},
 
 /* ---- choice ---- */
 {id:'mc01', team:'Sign team', kind:'choice', spots:['axd'], from:14, to:60, hrs:20, title:'We have signs and no tape', text:'We have 400 signs and no tape. You have tape and no signs. One of us could be happy by lunch.', opts:[
@@ -99,7 +99,7 @@ C.TICKETS.push(
   done:'The clock has been slowed.', missed:'Checkmate, on the first evening. They are devastated.'},
 {id:'mc12', team:'Balloon group', kind:'choice', spots:['b2e'], from:92, to:166, hrs:20, title:'Our balloon will cross your hall', text:'It carries a camera, a small computer and eleven metres of string. It floats at the height of your access points. It is friendly. It cannot steer.', opts:[
   {label:'Use it to hang access points', sub:'No ladder needed, in theory', out:'Four are up without a ladder. One is up without a wall.', fx:{energy:8,mood:3,stock:{ap:-1}}},
-  {label:'Tie it to something heavy', sub:'An hour of knots', out:'It hangs over B2 like a question that nobody wants to ask.', fx:{mood:1,hours:1}},
+  {label:'Tie it to something heavy', sub:'An hour of knots', out:'It hangs over D2 like a question that nobody wants to ask.', fx:{mood:1,hours:1}},
   {label:'No balloons in the halls', out:'They let it go in the yard. It is Denmark’s balloon now.', fx:{mood:-1}}],
   done:'The balloon has a flight plan.', missed:'It is stuck to the ceiling. The stream has 900 viewers. One of them says they saw Steve.'},
 {id:'mc13', team:'A speaker', kind:'choice', spots:['a4m'], from:112, to:168, hrs:20, title:'In minute 12, please go down', text:'My talk is about resilience. In minute 12 the network fails and in minute 14 it comes back. Could you do that, only for my room, and look worried?', opts:[
@@ -120,10 +120,10 @@ C.TICKETS.push(
 {id:'mp16', team:'c3lounge bar', kind:'patch', spots:['a2b'], n:1, from:188, to:248, hrs:3, title:'The beer tap fails closed', text:'Our tap checks with a server before it pours. The port is dead, so the tap assumes the worst and gives nothing. People stand around it and speak softly.', done:'It pours. The new firmware fails open, which nobody has reported as a bug.', missed:'The tap has denied service to 200 people. All of them were authenticated.'},
 {id:'mp17', team:'Assembly robot', kind:'patch', spots:['b4w'], n:1, from:194, to:246, hrs:6, title:'A ticket from the robot itself', text:'Good evening. My humans said that I should ask politely. I have read your documentation, found 14 mistakes and attached the corrections. I would like one port. Please.', done:'The robot says thank you and closes its own ticket.', missed:'The robot has fixed it without you. It says you should rest.'},
 {id:'mp18', team:'Kidspace', kind:'patch', spots:['b1k'], n:2, from:202, to:248, hrs:6, title:'We have outgrown our uplink', text:'We run a game server now, with 60 players, a status page and a support line that closes for nap time. We need two more ports. The order form is attached. It is in crayon.', done:'You get a receipt and a drawing of you with three arms.', missed:'They have escalated. The escalation has a dinosaur on it.'},
-{id:'mp19', team:'Retro corner', kind:'patch', spots:['b4w'], n:2, from:182, to:232, hrs:6, title:'Our mailbox is always busy', text:'We run a bulletin board from 1991, with modems, and it has one line. People wait for an hour to read that there is one new message. The message says “hello?”. Two more ports for more lines?', done:'Three lines. It sounds like a fax machine falling down the stairs.', missed:'Still one line. There are two new messages. The second is “anyone?”.'},
+{id:'mp19', team:'Retro corner', kind:'patch', spots:['b2c'], n:2, from:182, to:232, hrs:6, title:'Our mailbox is always busy', text:'We run a bulletin board from 1991, with modems, and it has one line. People wait for an hour to read that there is one new message. The message says “hello?”. Two more ports for more lines?', done:'Three lines. It sounds like a fax machine falling down the stairs.', missed:'Still one line. There are two new messages. The second is “anyone?”.'},
 {id:'mp20', team:'House of Tea', kind:'patch', spots:['b3t'], n:1, from:208, to:250, hrs:7, title:'The tea is late and so is the reason', text:'There is a ten minute wait for tea, and a screen that explains why. The screen is offline. It would have said that tea takes ten minutes.', done:'The screen says that tea takes time. People read it and nod.', missed:'People have to find it out by themselves. It takes ten minutes.'},
 {id:'mp21', team:'Phone helpdesk', kind:'patch', spots:['c1i'], n:1, from:186, to:226, hrs:5, title:'Our phone has stopped ringing', text:'The helpdesk phone can call out, but nobody can call in. It has been the finest day of our lives. Then somebody noticed. One new port, please, if you must.', done:'It rings. You can hear the sigh from here.', missed:'Second day of silence. They have taken up watercolours.'},
-{id:'mp22', team:'Workshop', kind:'patch', spots:['b4o'], n:3, from:214, to:250, hrs:3, title:'Thirty first cables', text:'Our crimping workshop is over. Thirty beginners hold their first own cable and want to plug it in somewhere. We suggest three ports, and that you stand close by.', done:'Twenty-seven worked, two whistled, and one opened a door in hall A2.', missed:'They found some ports by themselves. All of them.'},
+{id:'mp22', team:'Workshop', kind:'patch', spots:['b4o'], n:3, from:214, to:250, hrs:3, title:'Thirty first cables', text:'Our crimping workshop is over. Thirty beginners hold their first own cable and want to plug it in somewhere. We suggest three ports, and that you stand close by.', done:'Twenty-seven worked, two whistled, and one opened a door in hall C2.', missed:'They found some ports by themselves. All of them.'},
 
 /* ---- ten ---- */
 {id:'mt04', team:'YOLOCOLO', kind:'ten', spots:['yol'], n:2, from:180, to:226, hrs:7, load:2, title:'The rack on wheels is back', text:'Our rack on the skateboard rolled off during an update and got as far as the lounge. It has seen things. We have taken off the wheels. Two 10G ports, please, for a quieter life.', done:'Docked for good. The wheels are kept in a different hall.', missed:'It has its wheels back. Nobody saw how.'},
@@ -149,7 +149,7 @@ C.TICKETS.push(
   {label:'More bread', sub:'Costs a voucher', out:'The first scaling problem that was ever solved with butter.', fx:{mood:4,vou:-1}},
   {label:'Put a rate limit on perfection', out:'One perfect toast per minute. People have started to dress for it.', fx:{mood:1,hours:1}}],
   done:'The toaster scales.', missed:'The toaster is overloaded. It serves everyone level 11.'},
-{id:'mc16', team:'Gallery “Glass hall”', kind:'choice', spots:['b7g'], from:181, to:234, hrs:6, title:'Your switch is in our exhibition', text:'We found your switch very moving, so we put a frame and a warm light around it. 300 people have signed the guest book. It is called “Layer 2”. Please do not touch it.', opts:[
+{id:'mc16', team:'Gallery “Winter garden”', kind:'choice', spots:['b7g'], from:181, to:234, hrs:6, title:'Your switch is in our exhibition', text:'We found your switch very moving, so we put a frame and a warm light around it. 300 people have signed the guest book. It is called “Layer 2”. Please do not touch it.', opts:[
   {label:'Leave it as it is', sub:'And work around it for a while', out:'The guest book says: “I felt seen, and then forwarded.”', fx:{mood:4,hours:1}},
   {label:'Do maintenance as a performance', sub:'Costs you some nerves', out:'You replace one cable, in silence. There is applause, and one sob.', fx:{mood:3,energy:-8}},
   {label:'Take the frame off', out:'A critic calls it “the courage to remove”. You are in the catalogue.', fx:{mood:-1}}],
@@ -184,7 +184,7 @@ C.TICKETS.push(
   {label:'Make them an angel for a shift', sub:'One hour to show them around', out:'They work strictly by the book. We had to go and find the book.', fx:{angels:1,mood:2,hours:1}},
   {label:'Dare them to break one', out:'They walked through an empty hall against the arrow. They came back glowing.', fx:{mood:3,energy:-3}}],
   done:'It has been noticed.', missed:'They have opened a second ticket, correctly, with a reference number.'},
-{id:'mc23', team:'Bar “zeroday”', kind:'choice', spots:['b1b'], from:200, to:248, hrs:3, title:'Karaoke without any words', text:'The server with the lyrics is down. Eighty people are now singing the only song they all know by heart. This is round nine. The bar staff ask you to hurry, in writing, with underlining.', opts:[
+{id:'mc23', team:'Bar “uptime”', kind:'choice', spots:['b1b'], from:200, to:248, hrs:3, title:'Karaoke without any words', text:'The server with the lyrics is down. Eighty people are now singing the only song they all know by heart. This is round nine. The bar staff ask you to hurry, in writing, with underlining.', opts:[
   {label:'Host the lyrics ourselves', sub:'Deployments have side effects', out:'40 000 songs are on their way. Round ten has begun.', fx:{hours:1,deploy:'the karaoke lyrics',mood:4}},
   {label:'Give them an RFC to sing', sub:'You have to sing the first verse', out:'The verse about MUST and MUST NOT works very well as a canon.', fx:{mood:3,energy:-8}},
   {label:'Cut the power to the box', out:'They go on without it. It is louder now.', fx:{mood:-2}}],
@@ -208,7 +208,7 @@ C.TICKETS.push(
   {label:'Sign a treaty, with a ceremony', sub:'One hour, bring a pen', out:'Article 1: we share the power strip. There is no article 2.', fx:{mood:4,hours:1}},
   {label:'Send a crate of mate first', sub:'Twenty bottles', out:'The crate crosses the border at noon. Two citizens defect to your crew.', fx:{mate:-20,mood:3,angels:2}},
   {label:'Ask for their flag', out:'It hangs in the NOC now. It is a pillowcase, and still in use.', fx:{mood:0}}],
-  done:'Table 23 is a table again.', missed:'They have joined hall B7 instead. Their first act there was to ask for a border.'},
+  done:'Table 23 is a table again.', missed:'They have joined hall D7 instead. Their first act there was to ask for a border.'},
 
 /* ================= teardown ================= */
 {id:'mc28', team:'The queue', kind:'choice', spots:['a1s'], from:258, to:262, hrs:4, title:'The queue does not want to end', text:'The event is over, but nobody has told us, and we are not the kind of group that asks. There are 40 of us, all facing the same way. Do you have anything for us?', opts:[
@@ -355,7 +355,7 @@ mtu:{w:2, ph:['build','event'], at:'spot', hits:'spot', hit:.4, life:9, title:'O
    {k:'short', label:'Ask people to be brief', sub:'Instant', hrs:0, out:'Emails have become very kind and very short. Downloads have not.', fx:{mood:-2}}]},
 future:{w:2, ph:['build','event'], at:'none', hits:'all', hit:.6, life:7, title:'It is 2038 already',
   text:()=>'Our servers ask one time server on the internet, and that one says it is 2038. Every certificate has expired, all shifts are twelve years late and the coffee machine asks to be descaled 600 times.',
-  fixed:'It is this year again. We checked with a newspaper.', late:'It is still 2038. There is still no hall B5.',
+  fixed:'It is this year again. We checked with a newspaper.', late:'It is still 2038. There is still no hall D5.',
   acts:[
    {k:'four', label:'Ask four time servers, not one', sub:'1 hour', hrs:1, out:'Three of them agree. The fourth is still in the future and sounds happy there.', fx:{mood:3}},
    {k:'hand', label:'Set the clock by hand', sub:'Instant, more or less', hrs:0, out:'It is now about ten past. Encryption had hoped for more detail.', fx:{mood:-1}},
@@ -490,7 +490,7 @@ clones:{w:1, ph:['event'], at:'spot', hits:'spot', hit:.5, life:8, title:'Two hu
 
 C.HOGS.push(
   'a folder called “stuff”, which is somebody’s whole life','a smart mirror that streams to a second smart mirror','a person who is saving their life to the cloud and has just reached 2009','an aquarium in virtual reality, one stream per fish',
-  'a cluster that has rendered the same frame since Day −2','a digital twin of hall A1, which contains a digital twin','a slow motion camera that films a loading bar','a radio that records all frequencies, to be safe',
+  'a cluster that has rendered the same frame since Day −2','a digital twin of hall C0, which contains a digital twin','a slow motion camera that films a loading bar','a radio that records all frequencies, to be safe',
   'a language model that learns German from railway announcements','a time lapse of a cheese toast at 120 frames per second','an update for a game that nobody here admits to playing','an uncompressed choir of 64 kazoos',
   'a very honest speed test with 900 friends','a picture frame that asks the cloud which way is up, in 8K');
 
@@ -500,10 +500,10 @@ C.ROGUES.push(
   'an e-reader that has read too much about routing','a bathroom scale that is generous for once');
 
 C.CHAT.push(...[
-/* the angel who looks for hall B5 */
-'The angel who is looking for hall B5 has found hall B6. We do not have a hall B6 either.',
-'The angel who is looking for hall B5 has asked c3nav. It said “12 minutes on foot”. We are looking into it.',
-'We have sent a second angel to find the angel who is looking for hall B5. They have waved to each other.',
+/* the angel who looks for hall D5 */
+'The angel who is looking for hall D5 has found hall B6. We do not have a hall B6 either.',
+'The angel who is looking for hall D5 has asked an app. It said “12 minutes on foot”. We are looking into it.',
+'We have sent a second angel to find the angel who is looking for hall D5. They have waved to each other.',
 /* the forklift */
 'The forklift and the catering cart have met in a narrow corridor. Each wants to let the other go first. That was an hour ago.',
 '“Who has a licence for the forklift?” “I do.” “And who is driving it?” “That is a different question.”',
@@ -517,7 +517,7 @@ C.CHAT.push(...[
 'We replaced the temporary cable with a proper one. The proper one lasted until lunch.',
 /* Netbog and the dashboard */
 'Netbog finished loading while we were at lunch. We missed it and pressed reload.',
-'We asked Netbog for all cables in hall A1. It has started with the oldest one.',
+'We asked Netbog for all cables in hall C0. It has started with the oldest one.',
 'An angel typed a rack height of 42 metres into Netbog. Netbog believes it. The rack ends above the roof.',
 'Netbog lists this port as “planned”. It has carried the phone network since yesterday.',
 'The new dashboard is all green. We have not connected it to anything yet. We let it have this moment.',
@@ -566,17 +566,17 @@ C.CHAT.push(...[
 'Rey Reflector tells everybody everything exactly once. An angel came in late, so we had to ask for a route refresh.',
 'Grandma Token was asked to share the cable. She will pass it on when it is your turn, she says, and not before.',
 'Kiwi has pushed another SFP off the table. Xe looked us in the eye the whole time.',
-'Kassandra says the power in B3 will fail on Day 1, at five. We wrote it down and have lost the note.',
+'Kassandra says the power in D3 will fail on Day 1, at five. We wrote it down and have lost the note.',
 'We asked Professor Uplink why he needs a 100G port. That was two hours ago. He is on slide 31.',
 'We took down six CYBER stickers. When we came back for the ladder, there were seven.',
 'There is a CYBER sticker on the forklift. Gaffa parks it with that side to the wall.',
 'Byte the squirrel was seen reading the print on a cable jacket. It put the cable back. It was copper.',
-'Ladder report, hall B2: one hazelnut, one patch cable with a bite in it, one angel who was “just listening”.',
+'Ladder report, hall D2: one hazelnut, one patch cable with a bite in it, one angel who was “just listening”.',
 ].map(t => ({ph:'build', t})), ...[
-/* hall B5, continued */
-'Somebody saw the B5 angel behind a door between B4 and B7. We went to look. The door is painted on.',
-'A postcard has arrived from hall B5. “Very nice here. Good wifi.” We have no access points there.',
-'Monitoring shows one client in hall B5. The signal is excellent.',
+/* hall D5, continued */
+'Somebody saw the D5 angel behind a door between D4 and D7. We went to look. The door is painted on.',
+'A postcard has arrived from hall D5. “Very nice here. Good wifi.” We have no access points there.',
+'Monitoring shows one client in hall D5. The signal is excellent.',
 /* the forklift, asleep */
 'The forklift is parked for the event. Somebody has put a blanket over it and a sign: “Please let it sleep.”',
 'People have started to leave small gifts for the sleeping forklift. So far: two stickers and a mandarin.',
@@ -584,7 +584,7 @@ C.CHAT.push(...[
 /* dust caps, 380 left */
 'Somebody needed a dust cap. There was cheering. Four of us walked them to the pallet.',
 'The kids play draughts with our dust caps. They ask if we have more. We had to sit down for a moment.',
-'A trader in hall B2 offers one mate for fifty dust caps. We offer one mate if they take three hundred.',
+'A trader in hall D2 offers one mate for fifty dust caps. We offer one mate if they take three hundred.',
 /* the temporary cable */
 'Somebody asked what runs over the temporary cable. We had a look, and then agreed not to look again.',
 'The temporary cable has a better uptime than anything we planned.',
@@ -597,7 +597,7 @@ C.CHAT.push(...[
 'A note from the night shift: “Whatever you do, do NOT touch the”. It ends there.',
 '“Was it a quiet night?” “It is quiet now.”',
 'Half past five. A person in a dressing gown asks if breakfast is included.',
-'The night shift has learned to tell the switches apart by their fans. B4 hums in F.',
+'The night shift has learned to tell the switches apart by their fans. D4 hums in F.',
 /* dashboard */
 'The dashboard went blank. We had to open the door and look at the people to see if the network was up.',
 'One graph has been going up for two days without a break. We have found out what it shows. It is the date.',
@@ -639,7 +639,7 @@ C.CHAT.push(...[
 '“Do you block any ports?” “No.” “None at all?” “None.” “Then it is me.” We gave them a chair and some tea.',
 /* addresses and names */
 'It was not DNS. We checked three times. Everybody has come to the NOC, and nobody knows what to say.',
-'An IPv4 address was found on the floor of hall A1. If it is yours, please describe it.',
+'An IPv4 address was found on the floor of hall C0. If it is yours, please describe it.',
 'We have wasted one IPv6 address. There are 340 undecillion left. There is now a form for the next one.',
 '“My address ends in cafe.” “Mine ends in beef.” They have been talking for an hour.',
 'DNS was slow for four seconds. Eleven people have already written a replacement.',
@@ -648,7 +648,7 @@ C.CHAT.push(...[
 'The big talk has begun, and traffic in the hall drops by half. Either it is very good or the speaker looks strict.',
 'The bass from the lounge is visible on our light meter. We have stopped measuring and begun to nod.',
 'Someone hugged an access point. The signal in that corner fell by 12 dB and nobody has complained.',
-'A switch in B4 has 48 ports and 61 cables. We have left it alone, because it works.',
+'A switch in D4 has 48 ports and 61 cables. We have left it alone, because it works.',
 '“Whose table is this?” “It belongs to the cables.”',
 'Someone sleeps under table 40 with a patch cable plugged into their hood. The link light is green.',
 '“I have lost a /24.” “What does it look like?” “Like one address, but 256 times.”',
@@ -672,7 +672,7 @@ C.CHAT.push(...[
 'Byte and a pigeon sat on the same cable tray for an hour. We have seen peering meetings with less on the table.',
 'Somebody put a CYBER sticker over the camera that was meant to find out who puts up the CYBER stickers.',
 ].map(t => ({ph:'event', t})), ...[
-'The B5 angel is back. They are tanned, and they carry a switch that is not on our list.',
+'The D5 angel is back. They are tanned, and they carry a switch that is not on our list.',
 'The blanket is off. The forklift has work to do. Somebody kept the mandarin for it.',
 'We thanked the forklift driver. Then we thanked the forklift. It beeped, once.',
 'We counted the dust caps before loading them. There are 431. We had given away 200.',

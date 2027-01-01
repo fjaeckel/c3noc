@@ -38,7 +38,7 @@ C.CHAT.push(
  {ph:'build', t:'The Power team would like to know what “it is only a small heater” means in ampere.'},
  {ph:'event', t:'c3lingo has translated a pun live. The booth gets its own applause.'},
  {ph:'event', t:'The LOC has found a pallet that nobody ordered. By the evening three teams cannot live without it.'},
- {ph:'event', t:'The Seidenstraße reports a jam near B4. It is a real one. Strawberry.'},
+ {ph:'event', t:'The Seidenstraße reports a jam near D4. It is a real one. Strawberry.'},
  {ph:'event', t:'A first-timer asks a Chaospat:in when the congress really starts. It started when they asked.'},
  {ph:'tear', t:'The LOC has a plan for the teardown. It is one page long, and everybody is a little afraid of it.'});
 

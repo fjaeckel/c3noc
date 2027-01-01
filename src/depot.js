@@ -18,7 +18,7 @@ function depot() {
 
 /* t is absolute, like S.t, but the party has its own clock: the game is over and nothing in it moves any more */
 const PARTY = [
-  {t:11 * 24 + 8.2, who:'zwerg', h:'The truck has left', p:'Netzwerg waves after it until it is around the corner. Then for a while longer.\nYou should go home now. You have a train. From hall A2 comes a bass line, and everybody in the NOC looks at their shoes, which are already moving.', go:'Just one song'},
+  {t:11 * 24 + 8.2, who:'zwerg', h:'The truck has left', p:'Netzwerg waves after it until it is around the corner. Then for a while longer.\nYou should go home now. You have a train. From hall C2 comes a bass line, and everybody in the NOC looks at their shoes, which are already moving.', go:'Just one song'},
   {t:11 * 24 + 10.5, who:'flausch', h:'Just one song', p:'It was a long one. It is still the same one.\nThe c3lounge is the only place in the whole building that nobody has dared to take down. Flausch, who likes it quiet, stands directly in front of the speaker. “It is so loud that it is quiet again,” they shout.', go:'One more'},
   {t:11 * 24 + 13.6, who:'kaktus', h:'The wifi is back', p:'Two hundred people, no network. That worked for eleven minutes.\nThen Kaktus came in with something small and red under one arm. The Fritten!Box is standing on the bar now. It started all of this, and it is not going to miss the end.', go:'To the Fritten!Box'},
   {t:11 * 24 + 17, who:'petra', h:'Petra dances', p:'Petra dances exactly like Petra files. On the beat, in triplicate.\n“This is not a shift,” they say. “There are no hours for this.” They write it down anyway. Old habits.', go:'Dance in triplicate'},
